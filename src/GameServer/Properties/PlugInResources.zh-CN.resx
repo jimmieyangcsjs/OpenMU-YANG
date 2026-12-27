@@ -2652,4 +2652,196 @@
   <data name="DuelStopRequestHandlerPlugInSeason3_Description" xml:space="preserve">
     <value>处理第四季之前客户端的停止决斗请求数据包，该数据包使用单独的代码。</value>
   </data>
+  <data name="ChaosCastleScoreTableViewPlugin_Name" xml:space="preserve">
+    <value>赤色要塞积分表视图</value>
+  </data>
+  <data name="ChaosCastleScoreTableViewPlugin_Description" xml:space="preserve">
+    <value>IChaosCastleScoreTableViewPlugin 的默认实现，通过特定数据包向游戏客户端转发信息。</value>
+  </data>
+  <data name="CastleSiegeCommandHandlerPlugIn_Name" xml:space="preserve">
+    <value>攻城战战盟指挥处理器</value>
+  </data>
+  <data name="CastleSiegeCommandHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理攻城战联盟盟主发出的方向性战盟指挥指令。</value>
+  </data>
+  <data name="CastleSiegeCommandPlugIn_Name" xml:space="preserve">
+    <value>攻城战战盟指挥视图</value>
+  </data>
+  <data name="CastleSiegeCommandPlugIn_Description" xml:space="preserve">
+    <value>将联盟盟主的方向性战盟指挥指令转发给同阵营玩家。</value>
+  </data>
+  <data name="CastleSiegeMiniMapPlugIn_Name" xml:space="preserve">
+    <value>攻城战小地图视图</value>
+  </data>
+  <data name="CastleSiegeMiniMapPlugIn_Description" xml:space="preserve">
+    <value>向联盟盟主发送攻城战玩家和 NPC 的小地图位置。</value>
+  </data>
+  <data name="CrywolfEventViewPlugIn_Name" xml:space="preserve">
+    <value>狼魂要塞活动视图</value>
+  </data>
+  <data name="CrywolfEventViewPlugIn_Description" xml:space="preserve">
+    <value>向客户端发送狼魂要塞活动状态、祭坛状态及活动结果。</value>
+  </data>
+  <data name="CrywolfGroupHandlerPlugIn_Name" xml:space="preserve">
+    <value>狼魂要塞分组处理器</value>
+  </data>
+  <data name="CrywolfGroupHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理狼魂要塞活动相关数据包。</value>
+  </data>
+  <data name="CrywolfInfoRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>狼魂要塞信息请求处理器</value>
+  </data>
+  <data name="CrywolfInfoRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理客户端对狼魂要塞活动状态的查询请求。</value>
+  </data>
+  <data name="CrywolfContractRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>狼魂要塞契约请求处理器</value>
+  </data>
+  <data name="CrywolfContractRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理弓箭手与狼魂要塞祭坛缔结契约的请求。</value>
+  </data>
+  <data name="CrywolfChaosRateBenefitRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>狼魂要塞玛雅合成概率加成请求处理器</value>
+  </data>
+  <data name="CrywolfChaosRateBenefitRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理客户端对玛雅哥布林额外成功率的查询请求。</value>
+  </data>
+  <data name="CashShopGroupHandlerPlugIn_Name" xml:space="preserve">
+    <value>商城分组处理器</value>
+  </data>
+  <data name="CashShopGroupHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理商城相关数据包（0xD2 标识）。</value>
+  </data>
+  <data name="CashShopOpenStateHandlerPlugIn_Name" xml:space="preserve">
+    <value>商城开关状态处理器</value>
+  </data>
+  <data name="CashShopOpenStateHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理打开和关闭商城的数据包（0xD2, 0x02 标识）。</value>
+  </data>
+  <data name="CashShopPointInfoRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>商城点数信息请求处理器</value>
+  </data>
+  <data name="CashShopPointInfoRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理查询商城点数信息的数据包（0xD2, 0x01 标识）。</value>
+  </data>
+  <data name="CashShopStorageListRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>商城仓库列表请求处理器</value>
+  </data>
+  <data name="CashShopStorageListRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理查询商城仓库列表的数据包（0xD2, 0x05 标识）。</value>
+  </data>
+  <data name="CashShopViewPlugIn_Name" xml:space="preserve">
+    <value>商城视图</value>
+  </data>
+  <data name="CashShopViewPlugIn_Description" xml:space="preserve">
+    <value>ICashShopViewPlugIn 的默认实现，通过特定数据包向游戏客户端转发信息。</value>
+  </data>
+  <data name="CashShopItemBuyRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>商城购买请求处理器</value>
+  </data>
+  <data name="CashShopItemBuyRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理商城购买请求的数据包（0xD2, 0x03 标识）。</value>
+  </data>
+  <data name="CashShopStorageItemConsumeRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>商城仓库物品使用请求处理器</value>
+  </data>
+  <data name="CashShopStorageItemConsumeRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理使用商城仓库中物品的数据包（0xD2, 0x0B 标识）。</value>
+  </data>
+  <data name="CashShopItemGiftRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>商城赠送请求处理器</value>
+  </data>
+  <data name="CashShopItemGiftRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理商城赠送礼物请求的数据包（0xD2, 0x04 标识）。</value>
+  </data>
+  <data name="PlayerShopSetItemPriceExtendedPacketHandlerPlugIn_Name" xml:space="preserve">
+    <value>个人商店 - 设置价格（含货币）</value>
+  </data>
+  <data name="PlayerShopSetItemPriceExtendedPacketHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理为个人商店物品设置指定货币价格的数据包（3F 09）。</value>
+  </data>
+  <data name="ShowShopCurrenciesExtendedPlugIn_Name" xml:space="preserve">
+    <value>显示商店货币（扩展）</value>
+  </data>
+  <data name="ShowShopCurrenciesExtendedPlugIn_Description" xml:space="preserve">
+    <value>IShowShopCurrenciesPlugIn 的扩展实现，通过特定数据包向游戏客户端转发信息。</value>
+  </data>
+  <data name="DiscordIntegrationInfoRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Discord 集成信息请求处理器</value>
+  </data>
+  <data name="DiscordIntegrationInfoRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理查询 Discord 集成信息的请求（F5 02）。</value>
+  </data>
+  <data name="DiscordLinkCodeRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Discord 绑定验证码请求处理器</value>
+  </data>
+  <data name="DiscordLinkCodeRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理获取将账号绑定至 Discord 用户所需验证码的请求（F5 04）。</value>
+  </data>
+  <data name="DiscordUnlinkRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Discord 解绑请求处理器</value>
+  </data>
+  <data name="DiscordUnlinkRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理解除账号与 Discord 用户绑定的请求（F5 06）。</value>
+  </data>
+  <data name="DiscordIntegrationViewPlugIn_Name" xml:space="preserve">
+    <value>Discord 集成视图</value>
+  </data>
+  <data name="DiscordIntegrationViewPlugIn_Description" xml:space="preserve">
+    <value>向游戏客户端发送 Discord 集成信息、绑定验证码及 Discord 中发送的消息。</value>
+  </data>
+  <data name="RoundTripRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>往返延迟请求处理器</value>
+  </data>
+  <data name="RoundTripRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>响应客户端用于测量延迟（Ping）的往返请求（F5 0C）。</value>
+  </data>
+  <data name="RoundTripViewPlugIn_Name" xml:space="preserve">
+    <value>往返延迟视图</value>
+  </data>
+  <data name="RoundTripViewPlugIn_Description" xml:space="preserve">
+    <value>响应游戏客户端的往返延迟请求。</value>
+  </data>
+  <data name="CastleSiegeOwnerLogoHandlerPlugIn_Name" xml:space="preserve">
+    <value>攻城战城主徽章请求处理器</value>
+  </data>
+  <data name="CastleSiegeOwnerLogoHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理客户端进入攻城战地图时请求的城主战盟徽章。</value>
+  </data>
+  <data name="CastleSiegeOwnerLogoPlugIn_Name" xml:space="preserve">
+    <value>攻城战城主徽章视图</value>
+  </data>
+  <data name="CastleSiegeOwnerLogoPlugIn_Description" xml:space="preserve">
+    <value>向游戏客户端发送城主战盟徽章。</value>
+  </data>
+  <data name="CastleSiegeWeaponExplosionHandlerPlugIn_Name" xml:space="preserve">
+    <value>攻城战武器爆炸处理器</value>
+  </data>
+  <data name="CastleSiegeWeaponExplosionHandlerPlugIn_Description" xml:space="preserve">
+    <value>接收客户端的武器爆炸请求。攻城器械的命中伤害由服务端在弹道落地时结算，因此该请求无实际效果。</value>
+  </data>
+  <data name="CastleSiegeStatusHandlerPlugIn_Name" xml:space="preserve">
+    <value>攻城战状态请求处理器</value>
+  </data>
+  <data name="CastleSiegeStatusHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理客户端打开守卫窗口时发送的攻城战状态请求。</value>
+  </data>
+  <data name="CastleSiegeStatusPlugIn_Name" xml:space="preserve">
+    <value>攻城战状态视图</value>
+  </data>
+  <data name="CastleSiegeStatusPlugIn_Description" xml:space="preserve">
+    <value>向游戏客户端发送攻城战状态、日程及城主信息。</value>
+  </data>
+  <data name="ShowWarpListExtendedPlugIn_Name" xml:space="preserve">
+    <value>显示传送列表（扩展）</value>
+  </data>
+  <data name="ShowWarpListExtendedPlugIn_Description" xml:space="preserve">
+    <value>向开源客户端发送服务端传送列表（替代客户端数据文件列表），并附带需要的大师等级和转生要求。</value>
+  </data>
+  <data name="InventoryRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>背包 - 请求背包快照</value>
+  </data>
+  <data name="InventoryRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理背包刷新请求（0xF3, 0x10），返回当前背包快照，支持按玩家配置限流。</value>
+  </data>
 </root>

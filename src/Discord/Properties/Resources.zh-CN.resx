@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Bind_AllianceBound" xml:space="preserve">
+    <value>此频道现已绑定至 {0} 所在联盟的聊天。消息将双向同步。</value>
+  </data>
+  <data name="Bind_ChannelInUse" xml:space="preserve">
+    <value>此频道已绑定至其他战盟或联盟的聊天。</value>
+  </data>
+  <data name="Bind_Created" xml:space="preserve">
+    <value>{1} 是 {0} 的专属聊天频道。已绑定 Discord 账号的成员可见。</value>
+  </data>
+  <data name="Bind_GuildBound" xml:space="preserve">
+    <value>此频道现已绑定至战盟 {0} 的聊天。消息将双向同步。</value>
+  </data>
+  <data name="Bind_HostedServerUnavailable" xml:space="preserve">
+    <value>机器人当前无法访问游戏对应的 Discord 服务器。</value>
+  </data>
+  <data name="Bind_ManageChannelRequired" xml:space="preserve">
+    <value>你需要拥有管理此频道的权限。</value>
+  </data>
+  <data name="Bind_ModeNotAllowed" xml:space="preserve">
+    <value>服务器管理员不允许此类绑定方式。</value>
+  </data>
+  <data name="Bind_NotAllianceMaster" xml:space="preserve">
+    <value>仅联盟盟主可以绑定联盟聊天。</value>
+  </data>
+  <data name="Bind_NotBound" xml:space="preserve">
+    <value>此频道未绑定任何游戏内聊天。</value>
+  </data>
+  <data name="Bind_NotGuildMaster" xml:space="preserve">
+    <value>仅战盟盟主可执行此操作。请先使用 /character 选择你的盟主角色。</value>
+  </data>
+  <data name="Bind_NotInChannel" xml:space="preserve">
+    <value>请在 Discord 服务器的文字频道中使用此命令。</value>
+  </data>
+  <data name="Bind_ServerNotAllowed" xml:space="preserve">
+    <value>服务器管理员不允许在此 Discord 服务器上进行绑定。</value>
+  </data>
+  <data name="Bind_Title" xml:space="preserve">
+    <value>战盟聊天</value>
+  </data>
+  <data name="Bind_TooManyMembers" xml:space="preserve">
+    <value>Discord 每个频道最多允许 {0} 名成员，因此部分已绑定成员可能无法看到该频道。</value>
+  </data>
+  <data name="Bind_Unbound" xml:space="preserve">
+    <value>已解除此频道的绑定。</value>
+  </data>
+  <data name="Bind_UseCreate" xml:space="preserve">
+    <value>在游戏官方 Discord 服务器上，请改用 /guildchat create。</value>
+  </data>
+  <data name="BossKilled_Description" xml:space="preserve">
+    <value>**{0}** 在 {2} 击败了 **{1}**！</value>
+  </data>
+  <data name="BossKilled_Title" xml:space="preserve">
+    <value>首领已被击败</value>
+  </data>
+  <data name="CastleSiege_Title" xml:space="preserve">
+    <value>攻城战</value>
+  </data>
+  <data name="CastleSiegeEndedWithoutOwner_Description" xml:space="preserve">
+    <value>攻城战已结束，目前没有战盟占领城堡。</value>
+  </data>
+  <data name="CastleSiegeEndedWithOwner_Description" xml:space="preserve">
+    <value>攻城战已结束，**{0}** 成功占领城堡。</value>
+  </data>
+  <data name="CastleSiegeReady_Description" xml:space="preserve">
+    <value>攻城战将于 {0} 开始。</value>
+  </data>
+  <data name="CastleSiegeRegistration_Description" xml:space="preserve">
+    <value>攻城战战盟报名已开放，截止时间为 {0}。</value>
+  </data>
+  <data name="CastleSiegeStarted_Description" xml:space="preserve">
+    <value>攻城战已开始！结束时间为 {0}。</value>
+  </data>
+  <data name="Character_Level" xml:space="preserve">
+    <value>等级 {0}</value>
+  </data>
+  <data name="Character_MasterLevel" xml:space="preserve">
+    <value>大师等级 {0}</value>
+  </data>
+  <data name="Character_NotFound" xml:space="preserve">
+    <value>不存在名为 **{0}** 的角色。</value>
+  </data>
+  <data name="Character_NotOfAccount" xml:space="preserve">
+    <value>你的账号下没有名为 {0} 的角色。</value>
+  </data>
+  <data name="Character_Offline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="Character_OnlineOn" xml:space="preserve">
+    <value>在线（{0}）</value>
+  </data>
+  <data name="Character_Resets" xml:space="preserve">
+    <value>转生 {0}</value>
+  </data>
+  <data name="Character_Selected" xml:space="preserve">
+    <value>你当前的发言身份已切换为 **{0}**。</value>
+  </data>
+  <data name="Chat_ChatBanned" xml:space="preserve">
+    <value>你已被禁言。</value>
+  </data>
+  <data name="Chat_Empty" xml:space="preserve">
+    <value>消息不能为空。</value>
+  </data>
+  <data name="Chat_Filtered" xml:space="preserve">
+    <value>该消息不符合游戏内发言规范。</value>
+  </data>
+  <data name="Chat_NoCharacter" xml:space="preserve">
+    <value>请先使用 /character 选择账号下的一个角色。</value>
+  </data>
+  <data name="Chat_NotBridged" xml:space="preserve">
+    <value>此频道未绑定任何游戏内聊天。</value>
+  </data>
+  <data name="Chat_NotMember" xml:space="preserve">
+    <value>你的角色 {0} 不属于此频道对应的战盟或联盟。请使用 /character 选择其他角色。</value>
+  </data>
+  <data name="Chat_Sent" xml:space="preserve">
+    <value>已以 {0} 的身份发送消息。</value>
+  </data>
+  <data name="Chat_Title" xml:space="preserve">
+    <value>聊天</value>
+  </data>
+  <data name="Chat_TooFast" xml:space="preserve">
+    <value>发送消息过快，请稍候再试。</value>
+  </data>
+  <data name="Command_Announce_Description" xml:space="preserve">
+    <value>向游戏内所有玩家及公告频道发送公告（仅限 GM）。</value>
+  </data>
+  <data name="Command_Announce_TextOption" xml:space="preserve">
+    <value>公告内容。</value>
+  </data>
+  <data name="Command_Ban_Description" xml:space="preserve">
+    <value>封禁指定在线角色所属的账号（仅限 GM）。</value>
+  </data>
+  <data name="Command_Character_Description" xml:space="preserve">
+    <value>选择你要在 Discord 中代表发言的角色。</value>
+  </data>
+  <data name="Command_Character_NameOption" xml:space="preserve">
+    <value>角色名称。</value>
+  </data>
+  <data name="Command_Events_Description" xml:space="preserve">
+    <value>显示未来 24 小时内的活动。</value>
+  </data>
+  <data name="Command_Failed" xml:space="preserve">
+    <value>抱歉，操作失败，请稍后重试。</value>
+  </data>
+  <data name="Command_Guild_Description" xml:space="preserve">
+    <value>显示指定战盟的信息。</value>
+  </data>
+  <data name="Command_Guild_GuildOption" xml:space="preserve">
+    <value>战盟名称。</value>
+  </data>
+  <data name="Command_GuildChat_Bind_Description" xml:space="preserve">
+    <value>将此频道绑定至你的战盟或联盟聊天。</value>
+  </data>
+  <data name="Command_GuildChat_Create_Description" xml:space="preserve">
+    <value>在游戏 Discord 服务器上为你的战盟或联盟创建聊天频道。</value>
+  </data>
+  <data name="Command_GuildChat_Description" xml:space="preserve">
+    <value>将战盟或联盟聊天绑定至 Discord 频道。</value>
+  </data>
+  <data name="Command_GuildChat_ScopeAlliance" xml:space="preserve">
+    <value>联盟</value>
+  </data>
+  <data name="Command_GuildChat_ScopeGuild" xml:space="preserve">
+    <value>战盟</value>
+  </data>
+  <data name="Command_GuildChat_ScopeOption" xml:space="preserve">
+    <value>选择战盟聊天或联盟聊天。</value>
+  </data>
+  <data name="Command_GuildChat_Unbind_Description" xml:space="preserve">
+    <value>解除此频道与游戏内聊天的绑定。</value>
+  </data>
+  <data name="Command_Kick_Description" xml:space="preserve">
+    <value>将指定角色踢下线（仅限 GM）。</value>
+  </data>
+  <data name="Command_Link_CodeOption" xml:space="preserve">
+    <value>在游戏内使用 /discord link 获取的绑定码。</value>
+  </data>
+  <data name="Command_Link_Description" xml:space="preserve">
+    <value>将你的 Discord 账号与游戏账号绑定。</value>
+  </data>
+  <data name="Command_Notify_Description" xml:space="preserve">
+    <value>开启或关闭关于游戏账号的私信通知。</value>
+  </data>
+  <data name="Command_Notify_EnabledOption" xml:space="preserve">
+    <value>开启或关闭。</value>
+  </data>
+  <data name="Command_Notify_TypeOption" xml:space="preserve">
+    <value>私信通知类型。</value>
+  </data>
+  <data name="Command_Online_Description" xml:space="preserve">
+    <value>显示当前在线人数。</value>
+  </data>
+  <data name="Command_OpenMu_Description" xml:space="preserve">
+    <value>管理此 Discord 服务器的 OpenMU 集成设置。</value>
+  </data>
+  <data name="Command_Rank_Description" xml:space="preserve">
+    <value>显示角色排行榜。</value>
+  </data>
+  <data name="Command_Say_Description" xml:space="preserve">
+    <value>从此频道向游戏内聊天发送消息。</value>
+  </data>
+  <data name="Command_Say_MessageOption" xml:space="preserve">
+    <value>消息内容。</value>
+  </data>
+  <data name="Command_Setup_Description" xml:space="preserve">
+    <value>为此 Discord 服务器创建缺失的频道和身份组。</value>
+  </data>
+  <data name="Command_Unlink_Description" xml:space="preserve">
+    <value>解除与游戏账号的绑定。</value>
+  </data>
+  <data name="Command_Who_CharacterOption" xml:space="preserve">
+    <value>角色名称。</value>
+  </data>
+  <data name="Command_Who_Description" xml:space="preserve">
+    <value>显示指定角色的信息。</value>
+  </data>
+  <data name="Dm_FriendOnline" xml:space="preserve">
+    <value>你的好友 {0} 上线了。</value>
+  </data>
+  <data name="Dm_LetterReceived" xml:space="preserve">
+    <value>{0} 收到来自 {1} 的信件：{2}</value>
+  </data>
+  <data name="Dm_LoginAttempt" xml:space="preserve">
+    <value>你在线期间，有人尝试在 {0} 登录你的账号。如非本人操作，请及时修改密码。</value>
+  </data>
+  <data name="Event_CastleSiege_Description" xml:space="preserve">
+    <value>游戏内的攻城战，各战盟需在游戏内报名参加。</value>
+  </data>
+  <data name="Event_CastleSiege_Name" xml:space="preserve">
+    <value>攻城战</value>
+  </data>
+  <data name="Event_Location" xml:space="preserve">
+    <value>游戏内</value>
+  </data>
+  <data name="Events_None" xml:space="preserve">
+    <value>未来 24 小时内暂无活动。</value>
+  </data>
+  <data name="Events_Title" xml:space="preserve">
+    <value>即将开始的活动</value>
+  </data>
+  <data name="GlobalNotice_Title" xml:space="preserve">
+    <value>公告</value>
+  </data>
+  <data name="Gm_Announced" xml:space="preserve">
+    <value>公告已发送：{0}</value>
+  </data>
+  <data name="Gm_AnnouncedPartially" xml:space="preserve">
+    <value>公告已发送至 {1}/{2} 个游戏服务器：{0}</value>
+  </data>
+  <data name="Gm_AnnouncementTooLong" xml:space="preserve">
+    <value>公告最多包含 {0} 个字符。</value>
+  </data>
+  <data name="Gm_Banned" xml:space="preserve">
+    <value>已封禁 {0} 的账号。</value>
+  </data>
+  <data name="Gm_Kicked" xml:space="preserve">
+    <value>已将 {0} 踢下线。</value>
+  </data>
+  <data name="Gm_NotAllowed" xml:space="preserve">
+    <value>仅 GM 可使用此命令。你需要拥有 GM 身份组，并通过 /character 选择已绑定账号下的 GM 角色。</value>
+  </data>
+  <data name="Gm_NotOnline" xml:space="preserve">
+    <value>{0} 当前不在线。</value>
+  </data>
+  <data name="Gm_Title" xml:space="preserve">
+    <value>游戏管理员</value>
+  </data>
+  <data name="Guild_Master" xml:space="preserve">
+    <value>盟主：{0}</value>
+  </data>
+  <data name="Guild_Members" xml:space="preserve">
+    <value>成员：{0}</value>
+  </data>
+  <data name="Guild_NotFound" xml:space="preserve">
+    <value>不存在名为 **{0}** 的战盟。</value>
+  </data>
+  <data name="Guild_OnlineMembers" xml:space="preserve">
+    <value>在线：{0}</value>
+  </data>
+  <data name="InvasionEnded_Description" xml:space="preserve">
+    <value>怪物入侵已结束。</value>
+  </data>
+  <data name="InvasionStarted_Description" xml:space="preserve">
+    <value>怪物正在入侵 {0}！</value>
+  </data>
+  <data name="ItemDropped_Description" xml:space="preserve">
+    <value>**{0}** 在 {3} 击败 {2} 获得了 **{1}**。</value>
+  </data>
+  <data name="ItemDropped_Title" xml:space="preserve">
+    <value>稀有掉落</value>
+  </data>
+  <data name="ItemQuality_Ancient" xml:space="preserve">
+    <value>套装</value>
+  </data>
+  <data name="ItemQuality_Excellent" xml:space="preserve">
+    <value>卓越</value>
+  </data>
+  <data name="LevelMilestone_Description" xml:space="preserve">
+    <value>**{0}**（{1}）达到了 {2} 级！</value>
+  </data>
+  <data name="LevelMilestone_Title" xml:space="preserve">
+    <value>里程碑</value>
+  </data>
+  <data name="Link_InvalidCode" xml:space="preserve">
+    <value>绑定码无效或已过期，请在游戏内使用 /discord link 重新获取。</value>
+  </data>
+  <data name="Link_Linked" xml:space="preserve">
+    <value>你的 Discord 账号已成功绑定游戏账号。当前发言身份为 **{0}**，可使用 /character 切换角色。</value>
+  </data>
+  <data name="Link_NotLinked" xml:space="preserve">
+    <value>你的 Discord 账号尚未绑定游戏账号。请在游戏内使用 /discord link 获取绑定码，并在此处使用 /link 输入绑定。</value>
+  </data>
+  <data name="Link_Title" xml:space="preserve">
+    <value>游戏账号</value>
+  </data>
+  <data name="Link_Unlinked" xml:space="preserve">
+    <value>你的 Discord 账号已解除游戏账号绑定。</value>
+  </data>
+  <data name="MasterLevelMilestone_Description" xml:space="preserve">
+    <value>**{0}**（{1}）达到了大师等级 {2}！</value>
+  </data>
+  <data name="MiniGameEntranceOpened_Description" xml:space="preserve">
+    <value>入口将于 {0} 关闭。</value>
+  </data>
+  <data name="MiniGameEntranceOpened_Title" xml:space="preserve">
+    <value>{0} 已开启</value>
+  </data>
+  <data name="MiniGameWon_Description" xml:space="preserve">
+    <value>**{0}** 赢得了 {1}！</value>
+  </data>
+  <data name="Notify_Changed" xml:space="preserve">
+    <value>你当前接收以下私信通知：{0}</value>
+  </data>
+  <data name="Notify_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Notify_Type_Friend" xml:space="preserve">
+    <value>好友上线</value>
+  </data>
+  <data name="Notify_Type_Letter" xml:space="preserve">
+    <value>信件通知</value>
+  </data>
+  <data name="Notify_Type_Login" xml:space="preserve">
+    <value>登录尝试</value>
+  </data>
+  <data name="Online_ServerLine" xml:space="preserve">
+    <value>{0}：**{1}** / {2}</value>
+  </data>
+  <data name="Online_ServerOffline" xml:space="preserve">
+    <value>{0}：离线</value>
+  </data>
+  <data name="Online_Title" xml:space="preserve">
+    <value>在线玩家</value>
+  </data>
+  <data name="Online_Total" xml:space="preserve">
+    <value>总计：**{0}** 名玩家</value>
+  </data>
+  <data name="Presence" xml:space="preserve">
+    <value>{0} 名玩家在线</value>
+  </data>
+  <data name="Rank_Empty" xml:space="preserve">
+    <value>暂无角色数据。</value>
+  </data>
+  <data name="Rank_Title" xml:space="preserve">
+    <value>排行榜</value>
+  </data>
+  <data name="ServerFooter" xml:space="preserve">
+    <value>服务器：{0}</value>
+  </data>
+  <data name="Setup_AdministratorRequired" xml:space="preserve">
+    <value>仅管理员可配置此 Discord 服务器。</value>
+  </data>
+  <data name="Setup_Adopted" xml:space="preserve">
+    <value>**已存在：** {0}</value>
+  </data>
+  <data name="Setup_Created" xml:space="preserve">
+    <value>**已创建：** {0}</value>
+  </data>
+  <data name="Setup_Failed" xml:space="preserve">
+    <value>**失败：** {0}</value>
+  </data>
+  <data name="Setup_FailedHint" xml:space="preserve">
+    <value>请确认机器人拥有“管理频道”和“管理身份组”权限，且其身份组位置高于需要管理的身份组。</value>
+  </data>
+  <data name="Setup_PublicCategories" xml:space="preserve">
+    <value>**所有人可见：** {0}（因未能创建对应身份组）。</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Discord 服务器配置</value>
+  </data>
+  <data name="StaffAlert_Text" xml:space="preserve">
+    <value>{0}（{1}）使用了 /{2} {3}</value>
+  </data>
+  <data name="StaffAlert_Title" xml:space="preserve">
+    <value>游戏管理员命令</value>
+  </data>
+  <data name="Status_NoServers" xml:space="preserve">
+    <value>当前没有运行中的游戏服务器。</value>
+  </data>
+  <data name="Status_Offline" xml:space="preserve">
+    <value>🔴 **{0}**：离线</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>🟢 **{0}**：{1} / {2} 名玩家</value>
+  </data>
+  <data name="Status_Title" xml:space="preserve">
+    <value>服务器状态</value>
+  </data>
+  <data name="Test_Description" xml:space="preserve">
+    <value>此频道用于接收 {0} 分类的通知。本消息由管理面板发送，用于测试连通性。</value>
+  </data>
+  <data name="Test_Title" xml:space="preserve">
+    <value>测试消息</value>
+  </data>
+  <data name="Setup_PrivateRolesMissing" xml:space="preserve">
+    <value>由于缺少所需身份组，已跳过创建私密频道。</value>
+  </data>
+  <data name="Bind_AlreadyBound" xml:space="preserve">
+    <value>{0} 的聊天已绑定至 {1}。请先在该频道使用 /guildchat unbind。</value>
+  </data>
+</root>

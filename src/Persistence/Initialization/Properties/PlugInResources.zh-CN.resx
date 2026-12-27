@@ -564,4 +564,70 @@
   <data name="FixSkillBehaviorUpdatePlugInBase_Description" xml:space="preserve">
     <value>更新狂战士技能及其大师技能的元素修正和移动设置。</value>
   </data>
+  <data name="AddShieldRatioAttributesPlugIn_Name" xml:space="preserve">
+    <value>添加护盾比例属性</value>
+  </data>
+  <data name="AddShieldRatioAttributesPlugIn_Description" xml:space="preserve">
+    <value>添加可配置的护盾伤害比例与破盾爆发阈值属性。</value>
+  </data>
+  <data name="SetIntroducedGameVersionsPlugInBase_Name" xml:space="preserve">
+    <value>设置内容所属游戏版本</value>
+  </data>
+  <data name="SetIntroducedGameVersionsPlugInBase_Description" xml:space="preserve">
+    <value>此更新用于设置地图、职业、怪物、物品和小游戏各自在原版游戏中的引入版本，便于批量启用或停用特定版本的内容。已设置的版本将予以保留。</value>
+  </data>
+  <data name="FixFlameOfCondorDropLevelUpdatePlugIn_Name" xml:space="preserve">
+    <value>修复秃鹰之炎掉落等级</value>
+  </data>
+  <data name="FixFlameOfCondorDropLevelUpdatePlugIn_Description" xml:space="preserve">
+    <value>此更新移除秃鹰之炎的掉落等级限制。此前该等级高于巴卡斯兵营怪物的等级，导致该物品无法掉落。</value>
+  </data>
+  <data name="ConfigureIllusionTempleNpcTalkPlugInsUpdatePlugIn_Name" xml:space="preserve">
+    <value>配置幻影寺院 NPC</value>
+  </data>
+  <data name="ConfigureIllusionTempleNpcTalkPlugInsUpdatePlugIn_Description" xml:space="preserve">
+    <value>幻影寺院更新未在对话插件配置中指定石像和两个物品存储 NPC，导致与其对话无反应。此更新会补全尚未设置的 NPC。</value>
+  </data>
+  <data name="AddItemPriceDefinitionsPlugIn_Name" xml:space="preserve">
+    <value>添加物品价格定义</value>
+  </data>
+  <data name="AddItemPriceDefinitionsPlugIn_Description" xml:space="preserve">
+    <value>此更新为宝石、药水和活动门票等此前硬编码的特殊物品添加价格定义。若不应用此更新，这些物品将按普通装备定价。</value>
+  </data>
+  <data name="RestrictWarpsOutsideOfOriginalWarpWindowPlugIn_Name" xml:space="preserve">
+    <value>限制原版传送窗口外的传送</value>
+  </data>
+  <data name="RestrictWarpsOutsideOfOriginalWarpWindowPlugIn_Description" xml:space="preserve">
+    <value>将原版客户端传送窗口中未提供的传送点（狼魂要塞、罗兰市场和第二个冰霜之城传送点）限制为仅管理员(GM)可用。</value>
+  </data>
+  <data name="UpdateWingAndPetHitTollsPlugIn_Name" xml:space="preserve">
+    <value>更新翅膀与宠物耐久损耗</value>
+  </data>
+  <data name="UpdateWingAndPetHitTollsPlugIn_Description" xml:space="preserve">
+    <value>更新 Season 6 的翅膀飞行属性、宠物受击耐久损耗以及特定技能的耐久损耗。</value>
+  </data>
+  <data name="AdjustIceArrowFreezeDurationUpdatePlugIn_Name" xml:space="preserve">
+    <value>调整冰封箭冻结持续时间</value>
+  </data>
+  <data name="AdjustIceArrowFreezeDurationUpdatePlugIn_Description" xml:space="preserve">
+    <value>延长冰封箭的默认冻结时间，并增加命中成功时的时间缩减。已自定义的持续时间保持不变。同时使冰封箭强化、连环冲锋强化、毁灭之击强化和毒炎强化与其基础技能的魔法效果保持一致。</value>
+  </data>
+  <data name="AddRentalItemRulesUpdatePlugIn_Name" xml:space="preserve">
+    <value>启用商城时限物品出售</value>
+  </data>
+  <data name="AddRentalItemRulesUpdatePlugIn_Description" xml:space="preserve">
+    <value>此更新将商城中的限时宠物、戒指、项链和小翅膀设为可售（交付为会过期的物品），并允许其在过期后按客户端显示的固定低价出售给 NPC。</value>
+  </data>
+  <data name="SecondClassItemRequirementUpdatePlugIn_Name" xml:space="preserve">
+    <value>二转物品要求二转职业</value>
+  </data>
+  <data name="SecondClassItemRequirementUpdatePlugIn_Description" xml:space="preserve">
+    <value>此更新将魔法师、剑士、弓箭手和召唤术师的一转职业从要求二转的物品（如飞龙之翼）的可用职业中移除。</value>
+  </data>
+  <data name="MoveInitialItemsToConfigurationPlugIn_Name" xml:space="preserve">
+    <value>将初始物品移至插件配置</value>
+  </data>
+  <data name="MoveInitialItemsToConfigurationPlugIn_Description" xml:space="preserve">
+    <value>此更新将新角色的初始物品（如剑士的小斧）移至初始物品插件配置中以便编辑。原先各自添加单个固定物品的插件将被移除；已停用插件的物品不会被添加。已配置的物品将予以保留。</value>
+  </data>
 </root>

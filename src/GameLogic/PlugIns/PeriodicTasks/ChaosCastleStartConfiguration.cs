@@ -16,8 +16,10 @@ public class ChaosCastleStartConfiguration : MiniGameStartConfiguration
         new()
         {
             PreStartMessageDelay = TimeSpan.Zero,
-            EntranceOpenedMessage = "Chaos Castle entrance is open and closes in {0} minute(s).",
-            EntranceClosedMessage = "Chaos Castle entrance closed.",
+
+            // OpenMU-YANG: Add zh-CN default event announcement.
+            EntranceOpenedMessage = "Chaos Castle entrance is open and closes in {0} minute(s).||zh-CN=赤色要塞入口已开放，将在 {0} 分钟后关闭。",
+            EntranceClosedMessage = "Chaos Castle entrance closed.||zh-CN=赤色要塞入口已关闭。",
             TaskDuration = TimeSpan.FromMinutes(15),
             Timetable = PeriodicTaskConfiguration.GenerateTimeSequence(TimeSpan.FromMinutes(240), startLimit: new TimeOnly(2, 0)).ToList(),
         };

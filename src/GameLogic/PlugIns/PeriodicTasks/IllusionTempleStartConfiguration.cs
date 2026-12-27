@@ -16,8 +16,10 @@ public class IllusionTempleStartConfiguration : MiniGameStartConfiguration
         new()
         {
             PreStartMessageDelay = TimeSpan.Zero,
-            EntranceOpenedMessage = "Illusion Temple entrance is open and closes in {0} minute(s).",
-            EntranceClosedMessage = "Illusion Temple entrance closed.",
+
+            // OpenMU-YANG: Add zh-CN default event announcement.
+            EntranceOpenedMessage = "Illusion Temple entrance is open and closes in {0} minute(s).||zh-CN=幻影寺院入口已开放，将在 {0} 分钟后关闭。",
+            EntranceClosedMessage = "Illusion Temple entrance closed.||zh-CN=幻影寺院入口已关闭。",
             TaskDuration = TimeSpan.FromMinutes(15),
             Timetable = GenerateTimeSequence(TimeSpan.FromHours(4), startLimit: new TimeOnly(3, 30)).ToList(),
         };

@@ -128,4 +128,43 @@
   <data name="KanturuState_NightmareBattle_Caption" xml:space="preserve"><value>咒怨魔王战斗</value></data>
   <data name="KanturuState_Tower_Caption" xml:space="preserve"><value>提炼之塔开放</value></data>
   <data name="KanturuState_End_Caption" xml:space="preserve"><value>结束</value></data>
+  <data name="PlayerShopCurrenciesConfiguration_TypeCaption" xml:space="preserve">
+    <value>个人商店货币配置</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_PriceItems_Caption" xml:space="preserve">
+    <value>计价物品</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_PriceItems_Description" xml:space="preserve">
+    <value>可用于标价支付的物品，例如宝石。</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_IsWCoinCAllowed_Caption" xml:space="preserve">
+    <value>允许使用 WCoin (C)</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_IsWCoinCAllowed_Description" xml:space="preserve">
+    <value>允许使用 WCoin (C) 标价。</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_IsWCoinPAllowed_Caption" xml:space="preserve">
+    <value>允许使用 WCoin (P)</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_IsWCoinPAllowed_Description" xml:space="preserve">
+    <value>允许使用 WCoin (P) 标价。</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_IsGoblinPointsAllowed_Caption" xml:space="preserve">
+    <value>允许使用哥布林点数</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_IsGoblinPointsAllowed_Description" xml:space="preserve">
+    <value>允许使用哥布林点数标价。</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_MaximumItemAmount_Caption" xml:space="preserve">
+    <value>最大物品数量</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_MaximumItemAmount_Description" xml:space="preserve">
+    <value>单次标价允许的最大物品数量；上限为 65535。</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_MaximumCoinAmount_Caption" xml:space="preserve">
+    <value>最大货币数量</value>
+  </data>
+  <data name="PlayerShopCurrenciesConfiguration_MaximumCoinAmount_Description" xml:space="preserve">
+    <value>单次标价允许的最大账号货币数量。</value>
+  </data>
 </root>

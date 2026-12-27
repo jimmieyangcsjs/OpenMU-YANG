@@ -2164,4 +2164,1246 @@
   <data name="ImperialGuardianContextFactoryPlugIn_Description" xml:space="preserve">
     <value>按照帝国军要塞活动自身的规则运行该活动。如果停用且没有其他插件替代，活动将在没有这些规则的情况下运行。</value>
   </data>
+  <data name="AttackerHitTollPlugIn_Name" xml:space="preserve">
+    <value>攻击者生命消耗</value>
+  </data>
+  <data name="AttackerHitTollPlugIn_Description" xml:space="preserve">
+    <value>在攻击者命中目标时扣除其需支付的生命消耗。</value>
+  </data>
+  <data name="WeaponDurabilityPlugIn_Name" xml:space="preserve">
+    <value>武器耐久度</value>
+  </data>
+  <data name="WeaponDurabilityPlugIn_Description" xml:space="preserve">
+    <value>降低玩家攻击时所使用武器的耐久度。</value>
+  </data>
+  <data name="MaceMasteryStunPlugIn_Name" xml:space="preserve">
+    <value>锤类精通眩晕</value>
+  </data>
+  <data name="MaceMasteryStunPlugIn_Description" xml:space="preserve">
+    <value>按锤类精通的触发概率在命中时眩晕目标。</value>
+  </data>
+  <data name="DamageReflectionPlugIn_Name" xml:space="preserve">
+    <value>伤害反射</value>
+  </data>
+  <data name="DamageReflectionPlugIn_Description" xml:space="preserve">
+    <value>根据受击玩家的反射属性，将部分受击伤害反射给攻击者。</value>
+  </data>
+  <data name="DefensiveItemDurabilityPlugIn_Name" xml:space="preserve">
+    <value>防具耐久度</value>
+  </data>
+  <data name="DefensiveItemDurabilityPlugIn_Description" xml:space="preserve">
+    <value>降低玩家受击时防具的耐久度。</value>
+  </data>
+  <data name="PetDurabilityPlugIn_Name" xml:space="preserve">
+    <value>宠物耐久度</value>
+  </data>
+  <data name="PetDurabilityPlugIn_Description" xml:space="preserve">
+    <value>降低玩家受击时宠物的耐久度并触发相应效果。</value>
+  </data>
+  <data name="RespawnAfterDeathPlugIn_Name" xml:space="preserve">
+    <value>死亡后复活</value>
+  </data>
+  <data name="RespawnAfterDeathPlugIn_Description" xml:space="preserve">
+    <value>为死亡的玩家安排复活。</value>
+  </data>
+  <data name="SlideNoticeChatCommandPlugIn_Name" xml:space="preserve">
+    <value>滚动公告聊天命令</value>
+  </data>
+  <data name="SlideNoticeChatCommandPlugIn_Description" xml:space="preserve">
+    <value>处理聊天命令 '/slidenotice message'，向所有在线玩家发送在屏幕顶部滚动的全服公告。</value>
+  </data>
+  <data name="PeriodicTaskConfiguration_AllowedServerIds_Name" xml:space="preserve">
+    <value>生效服务器</value>
+  </data>
+  <data name="PeriodicTaskConfiguration_AllowedServerIds_Description" xml:space="preserve">
+    <value>将活动限制在所选的游戏服务器上。留空表示在所有服务器上运行。</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_ExplosionChancePercent_Caption" xml:space="preserve">
+    <value>爆炸概率（%）</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_ExplosionChancePercent_Description" xml:space="preserve">
+    <value>怪物死亡后发生爆炸并击退周围玩家的百分比概率。默认值为 50，设为 0 则关闭爆炸。</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_Push0Min_Caption" xml:space="preserve">
+    <value>贴身怪物最小击退距离</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_Push0Max_Caption" xml:space="preserve">
+    <value>贴身怪物最大击退距离</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_Push1Min_Caption" xml:space="preserve">
+    <value>距离 1 时最小击退距离</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_Push1Max_Caption" xml:space="preserve">
+    <value>距离 1 时最大击退距离</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_Push2Min_Caption" xml:space="preserve">
+    <value>距离 2 时最小击退距离</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_Push2Max_Caption" xml:space="preserve">
+    <value>距离 2 时最大击退距离</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_Push3Min_Caption" xml:space="preserve">
+    <value>距离 3 时最小击退距离</value>
+  </data>
+  <data name="ChaosCastleExplosionConfiguration_Push3Max_Caption" xml:space="preserve">
+    <value>距离 3 时最大击退距离</value>
+  </data>
+  <data name="ChaosCastleExplosionFeaturePlugIn_Description" xml:space="preserve">
+    <value>配置赤色要塞中怪物死亡爆炸的概率及击退玩家的距离。默认值为原版游戏数值。</value>
+  </data>
+  <data name="ChaosCastleExplosionFeaturePlugIn_Name" xml:space="preserve">
+    <value>赤色要塞爆炸</value>
+  </data>
+  <data name="PKClearConfiguration_MaximumZenCost_Name" xml:space="preserve">
+    <value>洗红最大金币费用</value>
+  </data>
+  <data name="PKClearConfiguration_MaximumZenCost_Description" xml:space="preserve">
+    <value>普通玩家清除 PK 状态需支付的最大金币数量，与 PK 次数无关。默认值表示不设上限。</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_SkillHitAreaRangeSlack_Caption" xml:space="preserve">
+    <value>技能命中范围容差</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_SkillHitCounterReplayWindowMs_Caption" xml:space="preserve">
+    <value>技能命中计数重放窗口（毫秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_SkillHitMaxAreaToHitDelaySeconds_Caption" xml:space="preserve">
+    <value>技能范围到命中最大延迟（秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_EnforceWalkSpeed_Caption" xml:space="preserve">
+    <value>强制校验移动速度</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_WalkSpeedWindowSeconds_Caption" xml:space="preserve">
+    <value>移动速度检测窗口（秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_ObserveOnly_Caption" xml:space="preserve">
+    <value>仅观察模式</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_ViolationScoreRejectThreshold_Caption" xml:space="preserve">
+    <value>违规分数拒绝阈值</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_ViolationScoreHalfLifeMinutes_Caption" xml:space="preserve">
+    <value>违规分数半衰期（分钟）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_MagicSpeedBaseDelayMs_Caption" xml:space="preserve">
+    <value>魔法速度基础延迟（毫秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_MagicSpeedScalingFactor_Caption" xml:space="preserve">
+    <value>魔法速度缩放系数</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_MagicSpeedMinIntervalMs_Caption" xml:space="preserve">
+    <value>魔法速度最小间隔（毫秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_PingClockToleranceMs_Caption" xml:space="preserve">
+    <value>Ping 时钟容差（毫秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_PingAttackSpeedTolerance_Caption" xml:space="preserve">
+    <value>Ping 攻击速度容差</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_AttackSpeedProfiles_Caption" xml:space="preserve">
+    <value>单技能攻速配置</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_AttackSpeedProfiles_Description" xml:space="preserve">
+    <value>针对单个技能的可选覆盖设置。配置项将替代该技能通用的攻击速度或魔法速度检测参数。</value>
+  </data>
+  <data name="AttackSpeedProfile_SkillId_Caption" xml:space="preserve">
+    <value>技能 ID</value>
+  </data>
+  <data name="AttackSpeedProfile_SpeedSource_Caption" xml:space="preserve">
+    <value>速度来源</value>
+  </data>
+  <data name="AttackSpeedProfile_SpeedSource_Description" xml:space="preserve">
+    <value>决定延迟缩放所依据的速度属性：物理技能使用攻击速度，法师与诅咒技能使用魔法速度。</value>
+  </data>
+  <data name="AttackSpeedProfile_BaseDelayMs_Caption" xml:space="preserve">
+    <value>基础延迟（毫秒）</value>
+  </data>
+  <data name="AttackSpeedProfile_ScalingFactor_Caption" xml:space="preserve">
+    <value>缩放系数</value>
+  </data>
+  <data name="AttackSpeedProfile_MinimumIntervalMs_Caption" xml:space="preserve">
+    <value>最小间隔（毫秒）</value>
+  </data>
+  <data name="AttackSpeedSource_AttackSpeed" xml:space="preserve">
+    <value>攻击速度</value>
+  </data>
+  <data name="AttackSpeedSource_MagicSpeed" xml:space="preserve">
+    <value>魔法速度</value>
+  </data>
+  <data name="CrywolfPlugIn_Name" xml:space="preserve">
+    <value>狼魂要塞活动</value>
+  </data>
+  <data name="CrywolfPlugIn_Description" xml:space="preserve">
+    <value>狼魂要塞守卫战：玩家需保护圣狼雕像抵御巴卡斯大军的进攻，活动结果将保留至下次活动开始。</value>
+  </data>
+  <data name="CrywolfChatCommandPlugIn_Name" xml:space="preserve">
+    <value>聊天命令：/crywolf</value>
+  </data>
+  <data name="CrywolfChatCommandPlugIn_Description" xml:space="preserve">
+    <value>推进狼魂要塞活动流程：未开始时启动活动，战斗中若巴卡斯尚未登场则召唤其现身，否则结束当前阶段。</value>
+  </data>
+  <data name="CashShopVersionPlugIn_Name" xml:space="preserve">
+    <value>商城版本信息</value>
+  </data>
+  <data name="CashShopVersionPlugIn_Description" xml:space="preserve">
+    <value>在玩家进入游戏时发送商城（X店）脚本和横幅的版本号。</value>
+  </data>
+  <data name="CashShopFeaturePlugIn_Name" xml:space="preserve">
+    <value>商城（X店）</value>
+  </data>
+  <data name="CashShopFeaturePlugIn_Description" xml:space="preserve">
+    <value>游戏内商城（X店）。停用后无法打开商城，其配置中包含赠礼、储物栏大小等设置。</value>
+  </data>
+  <data name="GoblinPointsForPlayTimePlugIn_Name" xml:space="preserve">
+    <value>在线时长奖励哥布林点数</value>
+  </data>
+  <data name="GoblinPointsForPlayTimePlugIn_Description" xml:space="preserve">
+    <value>根据玩家的在线游戏时长发放商城哥布林点数。</value>
+  </data>
+  <data name="ClientSerialCheckFeaturePlugIn_Name" xml:space="preserve">
+    <value>客户端序列号校验</value>
+  </data>
+  <data name="ClientSerialCheckFeaturePlugIn_Description" xml:space="preserve">
+    <value>拒绝未发送指定序列号的客户端登录，以强制玩家更新至当前版本。客户端将提示需要更新游戏版本。该校验默认关闭。</value>
+  </data>
+  <data name="GuildMasterInactivityPlugIn_Name" xml:space="preserve">
+    <value>战盟盟主不活跃处理</value>
+  </data>
+  <data name="GuildMasterInactivityPlugIn_Description" xml:space="preserve">
+    <value>若战盟盟主在指定天数内未登录，则撤销其盟主职位并移交给资历最深的活跃成员；若无活跃成员，则解散该战盟。该检查默认关闭。</value>
+  </data>
+  <data name="VaultExtensionDeliveryPlugIn_Name" xml:space="preserve">
+    <value>商城：仓库扩展券</value>
+  </data>
+  <data name="VaultExtensionDeliveryPlugIn_Description" xml:space="preserve">
+    <value>玩家从商城储物栏使用仓库扩展券时，为该账号扩展仓库空间。</value>
+  </data>
+  <data name="InventoryExtensionDeliveryPlugIn_Name" xml:space="preserve">
+    <value>商城：魔法背包</value>
+  </data>
+  <data name="InventoryExtensionDeliveryPlugIn_Description" xml:space="preserve">
+    <value>玩家从商城储物栏使用魔法背包时，为该角色增加背包扩展栏位。</value>
+  </data>
+  <data name="SummonerCharacterCardDeliveryPlugIn_Name" xml:space="preserve">
+    <value>商城：召唤术师角色卡</value>
+  </data>
+  <data name="SummonerCharacterCardDeliveryPlugIn_Description" xml:space="preserve">
+    <value>玩家从商城储物栏使用召唤术师角色卡时，为该账号解锁召唤术师职业。</value>
+  </data>
+  <data name="RageFighterCharacterCardDeliveryPlugIn_Name" xml:space="preserve">
+    <value>商城：格斗家角色卡</value>
+  </data>
+  <data name="RageFighterCharacterCardDeliveryPlugIn_Description" xml:space="preserve">
+    <value>玩家从商城储物栏使用格斗家角色卡时，为该账号解锁格斗家职业。</value>
+  </data>
+  <data name="PlayerShopCurrenciesFeaturePlugIn_Name" xml:space="preserve">
+    <value>个人商店多币种</value>
+  </data>
+  <data name="PlayerShopCurrenciesFeaturePlugIn_Description" xml:space="preserve">
+    <value>允许玩家使用配置的物品（如宝石）或账号代币为个人商店中的商品定价。仅开源客户端可直接显示这些价格，其他客户端可通过聊天命令设置。</value>
+  </data>
+  <data name="ShowShopCurrenciesAfterEnterWorldPlugIn_Name" xml:space="preserve">
+    <value>进服后显示个人商店币种</value>
+  </data>
+  <data name="ShowShopCurrenciesAfterEnterWorldPlugIn_Description" xml:space="preserve">
+    <value>在玩家进入游戏时，告知客户端个人商店可用的定价币种。</value>
+  </data>
+  <data name="ShopPriceChatCommandPlugIn_Name" xml:space="preserve">
+    <value>商店定价聊天命令</value>
+  </data>
+  <data name="ShopPriceChatCommandPlugIn_Description" xml:space="preserve">
+    <value>使用已启用的币种为自己个人商店中的物品定价，例如 '/shopprice 1 10 bless'。不带参数时列出当前价格。</value>
+  </data>
+  <data name="ServerAnnouncementsPlugIn_Name" xml:space="preserve">
+    <value>服务器定时公告</value>
+  </data>
+  <data name="ServerAnnouncementsPlugIn_Description" xml:space="preserve">
+    <value>按固定间隔向游戏服务器的所有玩家循环显示配置的公告列表。</value>
+  </data>
+  <data name="ServerAnnouncementsConfiguration_Interval_Name" xml:space="preserve">
+    <value>间隔时间</value>
+  </data>
+  <data name="ServerAnnouncementsConfiguration_Interval_Description" xml:space="preserve">
+    <value>相邻两条公告之间的时间间隔，最小为 10 秒。</value>
+  </data>
+  <data name="ServerAnnouncementsConfiguration_Messages_Name" xml:space="preserve">
+    <value>公告列表</value>
+  </data>
+  <data name="ServerAnnouncementsConfiguration_Messages_Description" xml:space="preserve">
+    <value>按顺序轮播的公告内容，最后一条播完后从第一条重新开始。</value>
+  </data>
+  <data name="ServerAnnouncementsConfiguration_Text_Name" xml:space="preserve">
+    <value>公告文本</value>
+  </data>
+  <data name="ServerAnnouncementsConfiguration_Type_Name" xml:space="preserve">
+    <value>消息类型</value>
+  </data>
+  <data name="ServerAnnouncementsConfiguration_Type_Description" xml:space="preserve">
+    <value>公告的显示方式，例如屏幕中央的金色消息或蓝色系统消息。</value>
+  </data>
+  <data name="CastleSiegeGuardsmanTalkPlugIn_Name" xml:space="preserve">
+    <value>攻城战守卫</value>
+  </data>
+  <data name="CastleSiegeGuardsmanTalkPlugIn_Description" xml:space="preserve">
+    <value>显示魔炼之地的开放状态及适用的入场费用。</value>
+  </data>
+  <data name="DiscordChatCommandPlugIn_Name" xml:space="preserve">
+    <value>Discord 命令</value>
+  </data>
+  <data name="DiscordChatCommandPlugIn_Description" xml:space="preserve">
+    <value>将账号与 Discord 用户绑定：'/discord link' 生成用于在 Discord 中输入的绑定码，'/discord unlink' 解除绑定，'/discord notify letter' 开启或关闭信件私信提醒（同样支持 'login' 和 'friend'）。</value>
+  </data>
+  <data name="WorldChatChatCommandPlugIn_Name" xml:space="preserve">
+    <value>世界聊天命令</value>
+  </data>
+  <data name="WorldChatChatCommandPlugIn_Description" xml:space="preserve">
+    <value>向世界聊天频道发送所有游戏服务器玩家均可看到的消息，例如 '/world Hello!'。可桥接至 Discord。</value>
+  </data>
+  <data name="GuildChatBridgeNoticePlugIn_Name" xml:space="preserve">
+    <value>聊天桥接提醒</value>
+  </data>
+  <data name="GuildChatBridgeNoticePlugIn_Description" xml:space="preserve">
+    <value>当玩家进入游戏时，若其战盟或联合战盟的聊天已同步至 Discord，则给予提示。</value>
+  </data>
+  <data name="DiscordIntegrationFeaturePlugIn_Name" xml:space="preserve">
+    <value>客户端 Discord 集成</value>
+  </data>
+  <data name="DiscordIntegrationFeaturePlugIn_Description" xml:space="preserve">
+    <value>向发起请求的游戏客户端告知服务器的 Discord 连接信息（邀请链接、Rich Presence 应用、账号绑定、同步聊天频道），支持玩家在客户端内绑定账号，并将 Discord 中的消息转发给玩家。</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_OptionType_Name" xml:space="preserve">
+    <value>属性类型</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_OptionType_Description" xml:space="preserve">
+    <value>要升级的物品属性类型：生命宝石对应追加属性，再生宝石与进化宝石对应再生属性。</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_AddsOption_Name" xml:space="preserve">
+    <value>新增属性</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_AddsOption_Description" xml:space="preserve">
+    <value>当物品尚未拥有该属性时，是否可通过消耗源物品为其添加该属性。</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_IncreasesOption_Name" xml:space="preserve">
+    <value>提升属性</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_IncreasesOption_Description" xml:space="preserve">
+    <value>是否可提升物品已有属性的等级。</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_SuccessChance_Name" xml:space="preserve">
+    <value>成功率</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_SuccessChance_Description" xml:space="preserve">
+    <value>单次强化的成功概率（0 到 1 之间）。生命宝石使用 0.5。</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_FailResult_Name" xml:space="preserve">
+    <value>失败处理方式</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_FailResult_Description" xml:space="preserve">
+    <value>随机判定失败时对该属性的处理：无变化、重置为基础等级，或直接移除该属性。</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_BoostOptionType_Name" xml:space="preserve">
+    <value>加成属性类型</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_BoostOptionType_Description" xml:space="preserve">
+    <value>可提高成功率的物品附加属性类型，例如幸运属性。</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_SuccessChanceBoost_Name" xml:space="preserve">
+    <value>成功率加成</value>
+  </data>
+  <data name="ItemUpgradeConfiguration_SuccessChanceBoost_Description" xml:space="preserve">
+    <value>目标物品拥有加成属性类型时额外增加的成功率。</value>
+  </data>
+  <data name="BotChatPlugIn_Name" xml:space="preserve">
+    <value>机器人聊天</value>
+  </data>
+  <data name="BotChatPlugIn_Description" xml:space="preserve">
+    <value>让服务端机器人发言：使用可配置的台词通过 /post 播报活动与入侵、评论等级里程碑并回复私聊。</value>
+  </data>
+  <data name="BotChatLine_Text_Name" xml:space="preserve">
+    <value>台词文本</value>
+  </data>
+  <data name="BotChatLine_Text_Description" xml:space="preserve">
+    <value>机器人说出的内容。列表提供的花括号占位符会被自动填充，详见对应列表的说明。</value>
+  </data>
+  <data name="BotChatConfiguration_EventPostChancePercent_Name" xml:space="preserve">
+    <value>活动播报概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_EventPostChancePercent_Description" xml:space="preserve">
+    <value>满足入场条件的机器人使用 /post 播报已开放的血色城堡、恶魔广场或赤色要塞的概率。每次活动开放按类型判定一次，0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_InvasionPostChancePercent_Name" xml:space="preserve">
+    <value>入侵播报概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_InvasionPostChancePercent_Description" xml:space="preserve">
+    <value>可传送至被入侵地图的机器人使用 /post 播报入侵开始的概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_MinTimeBetweenPosts_Name" xml:space="preserve">
+    <value>播报最小间隔</value>
+  </data>
+  <data name="BotChatConfiguration_MinTimeBetweenPosts_Description" xml:space="preserve">
+    <value>同一游戏服务器上机器人两次发送 /post 消息之间的最小间隔。</value>
+  </data>
+  <data name="BotChatConfiguration_MaxPostDelay_Name" xml:space="preserve">
+    <value>播报最大延迟</value>
+  </data>
+  <data name="BotChatConfiguration_MaxPostDelay_Description" xml:space="preserve">
+    <value>机器人在播报活动前会随机等待不超过此值的时间。</value>
+  </data>
+  <data name="BotChatConfiguration_LevelMilestoneStep_Name" xml:space="preserve">
+    <value>等级里程碑间隔</value>
+  </data>
+  <data name="BotChatConfiguration_LevelMilestoneStep_Description" xml:space="preserve">
+    <value>机器人每隔多少级可能对升级发表感言。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_LevelMilestoneChancePercent_Name" xml:space="preserve">
+    <value>等级里程碑概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_LevelMilestoneChancePercent_Description" xml:space="preserve">
+    <value>机器人在达到等级里程碑时于普通聊天中发言的概率。</value>
+  </data>
+  <data name="BotChatConfiguration_BotChatCooldown_Name" xml:space="preserve">
+    <value>单机器人聊天冷却</value>
+  </data>
+  <data name="BotChatConfiguration_BotChatCooldown_Description" xml:space="preserve">
+    <value>同一机器人两次普通聊天发言之间的最小间隔。</value>
+  </data>
+  <data name="BotChatConfiguration_WhisperReplyChancePercent_Name" xml:space="preserve">
+    <value>私聊回复概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_WhisperReplyChancePercent_Description" xml:space="preserve">
+    <value>机器人回复玩家悄悄话的概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_WhisperReplyCooldown_Name" xml:space="preserve">
+    <value>私聊回复冷却</value>
+  </data>
+  <data name="BotChatConfiguration_WhisperReplyCooldown_Description" xml:space="preserve">
+    <value>同一机器人两次回复悄悄话之间的最小间隔。</value>
+  </data>
+  <data name="BotChatConfiguration_GreetingChancePercent_Name" xml:space="preserve">
+    <value>问候概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_GreetingChancePercent_Description" xml:space="preserve">
+    <value>距离最近的机器人在普通聊天中问候刚进入游戏玩家的概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_GreetingCooldown_Name" xml:space="preserve">
+    <value>单玩家问候冷却</value>
+  </data>
+  <data name="BotChatConfiguration_GreetingCooldown_Description" xml:space="preserve">
+    <value>对同一玩家两次问候之间的最小间隔，避免反复上下线连续触发问候。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyChatChancePercent_Name" xml:space="preserve">
+    <value>组队聊天概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_PartyChatChancePercent_Description" xml:space="preserve">
+    <value>机器人在玩家组队聊天中发言（如感谢邀请、活动结束后说 "gg"）的概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_KilledByPlayerChancePercent_Name" xml:space="preserve">
+    <value>被玩家击杀发言概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_KilledByPlayerChancePercent_Description" xml:space="preserve">
+    <value>机器人在活动外被玩家击杀后、复活前在普通聊天中发言的概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatReply_Keywords_Name" xml:space="preserve">
+    <value>关键词</value>
+  </data>
+  <data name="BotChatReply_Keywords_Description" xml:space="preserve">
+    <value>以逗号分隔的玩家消息词或短语，用于触发此回复（如 "how are you, how r u"）。按整词匹配，忽略大小写和标点。无关键词的回复用作未匹配时的兜底。</value>
+  </data>
+  <data name="BotChatConfiguration_EventLines_Name" xml:space="preserve">
+    <value>活动播报台词</value>
+  </data>
+  <data name="BotChatConfiguration_EventLines_Description" xml:space="preserve">
+    <value>血色城堡、恶魔广场或赤色要塞开放入口时通过 /post 发送；机器人随后会在集合点等待玩家。占位符：{event}、{map}（集合点地图）、{location}（含坐标的集合点）、{level}。</value>
+  </data>
+  <data name="BotChatConfiguration_InvasionLines_Name" xml:space="preserve">
+    <value>入侵播报台词</value>
+  </data>
+  <data name="BotChatConfiguration_InvasionLines_Description" xml:space="preserve">
+    <value>入侵开始时通过 /post 发送。占位符：{event}、{map}、{location}（仅地图名）、{level}。</value>
+  </data>
+  <data name="BotChatConfiguration_LevelMilestoneLines_Name" xml:space="preserve">
+    <value>等级里程碑台词</value>
+  </data>
+  <data name="BotChatConfiguration_LevelMilestoneLines_Description" xml:space="preserve">
+    <value>机器人达到等级里程碑时在普通聊天中发言。占位符：{level}、{map}、{location}（机器人所在地图与坐标，如 "冰风谷 215, 40"）。</value>
+  </data>
+  <data name="BotChatConfiguration_WhisperReplies_Name" xml:space="preserve">
+    <value>私聊回复台词</value>
+  </data>
+  <data name="BotChatConfiguration_WhisperReplies_Description" xml:space="preserve">
+    <value>回复私聊机器人或在附近普通聊天中提到其名字的玩家。最佳关键词匹配优先；无关键词的回复作为兜底。占位符：{player}、{level}、{map}、{location}（机器人所在地图与坐标，如 "冰风谷 215, 40"）、{wings}（机器人的翅膀；无翅膀的机器人会改用无翅膀回复）。</value>
+  </data>
+  <data name="BotChatConfiguration_GreetingLines_Name" xml:space="preserve">
+    <value>问候台词</value>
+  </data>
+  <data name="BotChatConfiguration_GreetingLines_Description" xml:space="preserve">
+    <value>玩家进入游戏时由最近的机器人在普通聊天中说出。占位符：{player}、{level}、{map}、{location}（机器人所在地图与坐标，如 "冰风谷 215, 40"）。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyJoinedLines_Name" xml:space="preserve">
+    <value>组队：加入队伍台词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyJoinedLines_Description" xml:space="preserve">
+    <value>机器人接受玩家组队邀请后在组队聊天中说出。占位符：{player}（邀请者）、{level}、{map}、{location}（机器人所在地图与坐标，如 "冰风谷 215, 40"）。</value>
+  </data>
+  <data name="BotChatConfiguration_EventFinishedLines_Name" xml:space="preserve">
+    <value>组队：活动结束台词</value>
+  </data>
+  <data name="BotChatConfiguration_EventFinishedLines_Description" xml:space="preserve">
+    <value>机器人随玩家队伍完成活动后，每支队伍由一名机器人在组队聊天中说出。占位符：{event}、{level}。</value>
+  </data>
+  <data name="BotChatConfiguration_KilledLines_Name" xml:space="preserve">
+    <value>被玩家击杀台词</value>
+  </data>
+  <data name="BotChatConfiguration_KilledLines_Description" xml:space="preserve">
+    <value>机器人在活动外被玩家击杀时在普通聊天中说出。占位符：{player}（击杀者）、{level}、{map}、{location}（机器人所在地图与坐标，如 "冰风谷 215, 40"）。</value>
+  </data>
+  <data name="BotChatConfiguration_KilledAgainLines_Name" xml:space="preserve">
+    <value>再次被击杀台词</value>
+  </data>
+  <data name="BotChatConfiguration_KilledAgainLines_Description" xml:space="preserve">
+    <value>短时间内再次被同一玩家击杀时，替代“被玩家击杀”台词。占位符：{player}、{level}、{map}、{location}。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyVolunteerCount_Name" xml:space="preserve">
+    <value>组队招募：响应机器人数</value>
+  </data>
+  <data name="BotChatConfiguration_PartyVolunteerCount_Description" xml:space="preserve">
+    <value>当玩家使用 /post 寻找队友（如 "/post party 300-350 bk dw"）时，有多少名机器人会私聊响应。重复发布同一招募将由其他机器人响应。0 = 关闭。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyRequestKeywords_Name" xml:space="preserve">
+    <value>组队招募：关键词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyRequestKeywords_Description" xml:space="preserve">
+    <value>以逗号分隔的词语，用于将 /post 识别为组队招募。消息还需包含等级（如 "300-350"、"300+"、"min 300" 或 "300"）或带层数的活动名（如 "bc7"）。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyBloodCastleKeywords_Name" xml:space="preserve">
+    <value>组队招募：血色城堡关键词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyBloodCastleKeywords_Description" xml:space="preserve">
+    <value>组队招募中用于指代血色城堡的逗号分隔词语。后接活动层数（如 "party bc7"）即可召集可进入该层血色城堡的机器人。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyDevilSquareKeywords_Name" xml:space="preserve">
+    <value>组队招募：恶魔广场关键词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyDevilSquareKeywords_Description" xml:space="preserve">
+    <value>组队招募中用于指代恶魔广场的逗号分隔词语。后接活动层数（如 "party ds5"）即可召集可进入该层恶魔广场的机器人。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyChaosCastleKeywords_Name" xml:space="preserve">
+    <value>组队招募：赤色要塞关键词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyChaosCastleKeywords_Description" xml:space="preserve">
+    <value>组队招募中用于指代赤色要塞的逗号分隔词语。后接活动层数（如 "party cc3"）即可召集可进入该层赤色要塞的机器人。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyHereKeywords_Name" xml:space="preserve">
+    <value>组队招募：“这里”关键词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyHereKeywords_Description" xml:space="preserve">
+    <value>以逗号分隔的词语，玩家可用其指示响应的机器人直接前往自己当前位置，而无需指定地图和坐标。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyOfferTimeout_Name" xml:space="preserve">
+    <value>组队招募：响应超时</value>
+  </data>
+  <data name="BotChatConfiguration_PartyOfferTimeout_Description" xml:space="preserve">
+    <value>响应组队招募的机器人等待玩家私聊告知集合地点（如 "devias 215 40"）的最长时间。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyMeetingWaitTime_Name" xml:space="preserve">
+    <value>组队招募：集合等待时间</value>
+  </data>
+  <data name="BotChatConfiguration_PartyMeetingWaitTime_Description" xml:space="preserve">
+    <value>机器人到达集合点后等待组队邀请的最长时间，超时后返回练级。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyVolunteerLines_Name" xml:space="preserve">
+    <value>组队招募：响应台词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyVolunteerLines_Description" xml:space="preserve">
+    <value>私聊发送给发起组队招募的玩家。占位符：{player}、{level}、{class}、{map}、{location}。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyAskWhereLines_Name" xml:space="preserve">
+    <value>组队招募：询问地点台词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyAskWhereLines_Description" xml:space="preserve">
+    <value>机器人未理解集合地点时私聊发送。占位符：{player}、{level}、{class}。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyOnTheWayLines_Name" xml:space="preserve">
+    <value>组队招募：正在前往台词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyOnTheWayLines_Description" xml:space="preserve">
+    <value>机器人出发前往集合点时私聊发送。占位符：{player}、{map} 和 {location}（集合点）。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyCantGoLines_Name" xml:space="preserve">
+    <value>组队招募：无法前往台词</value>
+  </data>
+  <data name="BotChatConfiguration_PartyCantGoLines_Description" xml:space="preserve">
+    <value>机器人无法前往指定地图（等级不足或无法传送）时私聊发送。占位符：{player}、{map}（目标地图）、{level}。</value>
+  </data>
+  <data name="BotChatConfiguration_PartyClassAliases_Name" xml:space="preserve">
+    <value>组队招募：职业别称</value>
+  </data>
+  <data name="BotChatConfiguration_PartyClassAliases_Description" xml:space="preserve">
+    <value>玩家在组队招募中使用的职业简称，如 "dk, bk, bm"。职业编号代表该职业整条转职线。</value>
+  </data>
+  <data name="BotClassAlias_Keywords_Name" xml:space="preserve">
+    <value>关键词</value>
+  </data>
+  <data name="BotClassAlias_Keywords_Description" xml:space="preserve">
+    <value>该职业线的逗号分隔关键词，如 "dk, bk, bm, knight"。按整词匹配，忽略大小写和标点。</value>
+  </data>
+  <data name="BotClassAlias_ClassNumber_Name" xml:space="preserve">
+    <value>职业编号</value>
+  </data>
+  <data name="BotClassAlias_ClassNumber_Description" xml:space="preserve">
+    <value>该转职线中某一职业的编号，例如 4 代表剑士，表示整条职业线（剑士、骑士、神骑士）。</value>
+  </data>
+  <data name="BotChatConfiguration_ConversationInterval_Name" xml:space="preserve">
+    <value>单玩家对话间隔</value>
+  </data>
+  <data name="BotChatConfiguration_ConversationInterval_Description" xml:space="preserve">
+    <value>玩家多久可能听到附近两名机器人交谈一次。按玩家分别计算：站在两名机器人旁的每位玩家大约每间隔触发一次。</value>
+  </data>
+  <data name="BotChatConfiguration_ConversationChancePercent_Name" xml:space="preserve">
+    <value>对话触发概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_ConversationChancePercent_Description" xml:space="preserve">
+    <value>间隔结束后玩家附近两名机器人开始对话的概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_Conversations_Name" xml:space="preserve">
+    <value>机器人对话列表</value>
+  </data>
+  <data name="BotChatConfiguration_Conversations_Description" xml:space="preserve">
+    <value>玩家附近两名机器人之间的简短对话，类似 RPG 中的城镇居民：一人开场，另一人应答，抽取时不重复。占位符：{map}、{location}、{level}、说话机器人的 {class}、{partner}（另一名机器人）。</value>
+  </data>
+  <data name="BotConversation_Opener_Name" xml:space="preserve">
+    <value>开场白</value>
+  </data>
+  <data name="BotConversation_Opener_Description" xml:space="preserve">
+    <value>第一名机器人说出的内容。</value>
+  </data>
+  <data name="BotConversation_Reply_Name" xml:space="preserve">
+    <value>应答</value>
+  </data>
+  <data name="BotConversation_Reply_Description" xml:space="preserve">
+    <value>第二名机器人在几秒后回复的内容。</value>
+  </data>
+  <data name="BotConversation_Where_Name" xml:space="preserve">
+    <value>触发地点</value>
+  </data>
+  <data name="BotConversation_Where_Description" xml:space="preserve">
+    <value>机器人可进行此对话的地点：城镇（双方均在安全区）、练级区（双方均在安全区外）或任意地点。</value>
+  </data>
+  <data name="BotChatConfiguration_MerchantTalkInterval_Name" xml:space="preserve">
+    <value>摆摊吆喝：间隔时间</value>
+  </data>
+  <data name="BotChatConfiguration_MerchantTalkInterval_Description" xml:space="preserve">
+    <value>每台游戏服务器上，在市场摆摊（机器人商人插件）的机器人多久可吆喝宣传一次。仅在有玩家看到时触发。</value>
+  </data>
+  <data name="BotChatConfiguration_MerchantTalkChancePercent_Name" xml:space="preserve">
+    <value>摆摊吆喝：概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_MerchantTalkChancePercent_Description" xml:space="preserve">
+    <value>间隔结束后机器人吆喝的概率。仅在市场开启商店的机器人会吆喝，停用机器人商人插件时不会触发。</value>
+  </data>
+  <data name="BotChatConfiguration_MerchantLines_Name" xml:space="preserve">
+    <value>摆摊吆喝台词</value>
+  </data>
+  <data name="BotChatConfiguration_MerchantLines_Description" xml:space="preserve">
+    <value>在市场摆摊的机器人不时在普通聊天中喊出的内容。占位符：{level}、{map}、{location}、{store}（商店名称）。</value>
+  </data>
+  <data name="BotChatConfiguration_MerchantWhisperReplies_Name" xml:space="preserve">
+    <value>摆摊私聊回复台词</value>
+  </data>
+  <data name="BotChatConfiguration_MerchantWhisperReplies_Description" xml:space="preserve">
+    <value>在市场摆摊的机器人对询问售卖内容（如“卖什么？”）的私聊或附近普通聊天点名的回复，引导玩家查看商店。仅在关键词匹配时优先于普通私聊回复使用，其余消息按普通私聊回复。占位符同私聊回复，另支持 {store}（商店名称）。</value>
+  </data>
+  <data name="BotChatConfiguration_CongratulationChancePercent_Name" xml:space="preserve">
+    <value>祝贺概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_CongratulationChancePercent_Description" xml:space="preserve">
+    <value>最近的机器人在普通聊天中祝贺玩家升级或转生（如 "gz"）的概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_CongratulationCooldown_Name" xml:space="preserve">
+    <value>单玩家祝贺冷却</value>
+  </data>
+  <data name="BotChatConfiguration_CongratulationCooldown_Description" xml:space="preserve">
+    <value>同一玩家连续两次因升级（或分别因转生）收到祝贺之间的最小间隔。</value>
+  </data>
+  <data name="BotChatConfiguration_CongratulationLines_Name" xml:space="preserve">
+    <value>祝贺：升级台词</value>
+  </data>
+  <data name="BotChatConfiguration_CongratulationLines_Description" xml:space="preserve">
+    <value>玩家升级时由最近的机器人说出。占位符：{player}、玩家的 {level} 与 {resets}、{map}。</value>
+  </data>
+  <data name="BotChatConfiguration_ResetCongratulationLines_Name" xml:space="preserve">
+    <value>祝贺：转生台词</value>
+  </data>
+  <data name="BotChatConfiguration_ResetCongratulationLines_Description" xml:space="preserve">
+    <value>玩家转生时由最近的机器人说出。占位符：{player}、玩家的 {level} 与 {resets}、{map}。</value>
+  </data>
+  <data name="BotChatLine_When_Name" xml:space="preserve">
+    <value>触发时段</value>
+  </data>
+  <data name="BotChatLine_When_Description" xml:space="preserve">
+    <value>按服务器本地时间允许发言的时段：任意时间、早晨（5-11）、白天（11-18）、傍晚（18-23）或夜晚（23-5）。</value>
+  </data>
+  <data name="BotChatConfiguration_DeclineReplyChancePercent_Name" xml:space="preserve">
+    <value>拒绝交易/决斗：私聊概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_DeclineReplyChancePercent_Description" xml:space="preserve">
+    <value>机器人私聊说明拒绝交易或决斗原因的概率。机器人始终会拒绝这类请求（无交易窗口且不参与决斗）。</value>
+  </data>
+  <data name="BotChatConfiguration_TradeDeclineLines_Name" xml:space="preserve">
+    <value>拒绝交易台词</value>
+  </data>
+  <data name="BotChatConfiguration_TradeDeclineLines_Description" xml:space="preserve">
+    <value>玩家向机器人发起交易时私聊发送。占位符：{player}、{level}、{map}、{location}。</value>
+  </data>
+  <data name="BotChatConfiguration_DuelDeclineLines_Name" xml:space="preserve">
+    <value>拒绝决斗台词</value>
+  </data>
+  <data name="BotChatConfiguration_DuelDeclineLines_Description" xml:space="preserve">
+    <value>玩家向机器人发起决斗时私聊发送。占位符：{player}、{level}、{map}、{location}。</value>
+  </data>
+  <data name="BotChatConfiguration_BusyChatMessageCount_Name" xml:space="preserve">
+    <value>玩家热聊时保持安静：消息数</value>
+  </data>
+  <data name="BotChatConfiguration_BusyChatMessageCount_Description" xml:space="preserve">
+    <value>在下方时间窗口内，机器人附近玩家的普通聊天消息达到此数量时，机器人将停止主动插话（不触发对话、问候、祝贺或评论），但仍会回复对它的提问。0 = 关闭。</value>
+  </data>
+  <data name="BotChatConfiguration_BusyChatWindow_Name" xml:space="preserve">
+    <value>玩家热聊时保持安静：时间窗口</value>
+  </data>
+  <data name="BotChatConfiguration_BusyChatWindow_Description" xml:space="preserve">
+    <value>上述设置中玩家消息的统计时间窗口。</value>
+  </data>
+  <data name="BotChatConfiguration_MessageLanguages_Name" xml:space="preserve">
+    <value>消息语言识别</value>
+  </data>
+  <data name="BotChatConfiguration_MessageLanguages_Description" xml:space="preserve">
+    <value>用于让机器人识别玩家消息语言的典型词与字母：机器人会使用该语言回复，即使玩家账号语言不同；无法识别时使用玩家自身账号语言。</value>
+  </data>
+  <data name="BotChatLanguageHint_Language_Name" xml:space="preserve">
+    <value>语言代码</value>
+  </data>
+  <data name="BotChatLanguageHint_Language_Description" xml:space="preserve">
+    <value>语言代码，例如 pl。</value>
+  </data>
+  <data name="BotChatLanguageHint_Words_Name" xml:space="preserve">
+    <value>典型词</value>
+  </data>
+  <data name="BotChatLanguageHint_Words_Description" xml:space="preserve">
+    <value>该语言以逗号分隔的典型词语。消息中命中数最多的语言胜出；平局则视为未定。</value>
+  </data>
+  <data name="BotChatLanguageHint_Letters_Name" xml:space="preserve">
+    <value>特征字母</value>
+  </data>
+  <data name="BotChatLanguageHint_Letters_Description" xml:space="preserve">
+    <value>仅该语言使用的字母，例如 ąćęłńóśźż。消息中出现一个即计为一次典型词命中。</value>
+  </data>
+  <data name="BotChatLine_Gesture_Name" xml:space="preserve">
+    <value>动作表情</value>
+  </data>
+  <data name="BotChatLine_Gesture_Description" xml:space="preserve">
+    <value>机器人伴随发言做出的动作（类似玩家输入 /hello）：问候、告别、鼓掌、欢呼、胜利、微笑、敬意、敬礼、哭泣、尴尬或挑衅。机器人会转向对话玩家。</value>
+  </data>
+  <data name="BotConversation_Riposte_Name" xml:space="preserve">
+    <value>接话</value>
+  </data>
+  <data name="BotConversation_Riposte_Description" xml:space="preserve">
+    <value>第一名机器人在几秒后针对回复再说的话。留空则为两句式对话。</value>
+  </data>
+  <data name="BotChatConfiguration_ConversationJoinLines_Name" xml:space="preserve">
+    <value>对话：玩家插话回复台词</value>
+  </data>
+  <data name="BotChatConfiguration_ConversationJoinLines_Description" xml:space="preserve">
+    <value>两名机器人刚结束对话后，若附近玩家立刻在普通聊天中发言（且未匹配私聊回复关键词），则由其中一名机器人说出。占位符：{player}、{map}、{level}、{class}。</value>
+  </data>
+  <data name="BotChatConfiguration_EventReminderChancePercent_Name" xml:space="preserve">
+    <value>城内活动提醒概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_EventReminderChancePercent_Description" xml:space="preserve">
+    <value>血色城堡、恶魔广场或赤色要塞开放时，位于有玩家城镇中的机器人在普通聊天中提醒的概率。每次开放每座城镇仅提醒一次，且仅由满足入场条件的机器人发言，独立于 /post 概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_EventReminderLines_Name" xml:space="preserve">
+    <value>城内活动提醒台词</value>
+  </data>
+  <data name="BotChatConfiguration_EventReminderLines_Description" xml:space="preserve">
+    <value>活动入口开放时，城内机器人在普通聊天中说出。占位符：{event}、{map}、{location}、{level}。</value>
+  </data>
+  <data name="BotChatConfiguration_RareDropChancePercent_Name" xml:space="preserve">
+    <value>稀有掉落评论概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_RareDropChancePercent_Description" xml:space="preserve">
+    <value>玩家击杀怪物掉落卓越或套装物品时，最近机器人发表评论（如“出极品了！”）的概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_NotableMonsterChancePercent_Name" xml:space="preserve">
+    <value>特殊怪物提醒概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_NotableMonsterChancePercent_Description" xml:space="preserve">
+    <value>特殊怪物出现在机器人附近且有玩家看到时，机器人喊话提醒的概率。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_NotableMonsterNumbers_Name" xml:space="preserve">
+    <value>特殊怪物编号</value>
+  </data>
+  <data name="BotChatConfiguration_NotableMonsterNumbers_Description" xml:space="preserve">
+    <value>以逗号分隔的怪物编号，当它们出现在机器人附近时机器人会提醒。默认为黄金怪、火龙王和白色魔法师。</value>
+  </data>
+  <data name="BotChatConfiguration_RareDropLines_Name" xml:space="preserve">
+    <value>稀有掉落评论台词</value>
+  </data>
+  <data name="BotChatConfiguration_RareDropLines_Description" xml:space="preserve">
+    <value>玩家击杀怪物掉落卓越或套装物品时由最近的机器人说出。占位符：{player}、{item}、{map}。</value>
+  </data>
+  <data name="BotChatConfiguration_NotableMonsterLines_Name" xml:space="preserve">
+    <value>特殊怪物提醒台词</value>
+  </data>
+  <data name="BotChatConfiguration_NotableMonsterLines_Description" xml:space="preserve">
+    <value>特殊怪物出现在机器人附近时由机器人说出。占位符：{monster}、{map}、{location}。</value>
+  </data>
+  <data name="BotChatConfiguration_FriendLines_Name" xml:space="preserve">
+    <value>老队友台词</value>
+  </data>
+  <data name="BotChatConfiguration_FriendLines_Description" xml:space="preserve">
+    <value>对曾组过队的玩家说出，用于替代进服问候和再次邀请组队时的台词。记忆保留至服务器重启。占位符：{player}、{level}、{map}。</value>
+  </data>
+  <data name="BotSayChatCommandPlugIn_Name" xml:space="preserve">
+    <value>聊天命令：/botsay</value>
+  </data>
+  <data name="BotSayChatCommandPlugIn_Description" xml:space="preserve">
+    <value>处理聊天命令 '/botsay &lt;bot&gt; &lt;text&gt;'。GM 可让指定服务端机器人在普通聊天中向周围可见玩家说出该文本（例如用于活动剧情演出）。仅限机器人，绝不控制玩家角色。</value>
+  </data>
+  <data name="BotChatConfiguration_WingsChancePercent_Name" xml:space="preserve">
+    <value>翅膀评论概率（%）</value>
+  </data>
+  <data name="BotChatConfiguration_WingsChancePercent_Description" xml:space="preserve">
+    <value>机器人对翅膀发表评论的概率：包括自己在等级里程碑获得新翅膀，或附近玩家戴上翅膀。0 = 从不。</value>
+  </data>
+  <data name="BotChatConfiguration_OwnWingsLines_Name" xml:space="preserve">
+    <value>自身新翅膀台词</value>
+  </data>
+  <data name="BotChatConfiguration_OwnWingsLines_Description" xml:space="preserve">
+    <value>机器人在等级里程碑戴上新翅膀且有玩家看到时说出。占位符：{wings}、{level}、{map}。</value>
+  </data>
+  <data name="BotChatConfiguration_PlayerWingsLines_Name" xml:space="preserve">
+    <value>玩家翅膀评论台词</value>
+  </data>
+  <data name="BotChatConfiguration_PlayerWingsLines_Description" xml:space="preserve">
+    <value>玩家戴上翅膀时由最近的机器人说出，每名玩家每对翅膀在服务器重启前仅触发一次。占位符：{player}、{wings}（玩家的翅膀）、{map}。</value>
+  </data>
+  <data name="BotChatConfiguration_WithoutWingsLines_Name" xml:space="preserve">
+    <value>无翅膀回复台词</value>
+  </data>
+  <data name="BotChatConfiguration_WithoutWingsLines_Description" xml:space="preserve">
+    <value>当机器人尚未拥有翅膀时，替代含 {wings} 的私聊回复。占位符：{player}、{level}、{map}。</value>
+  </data>
+  <data name="ShowWarpListAfterEnterWorldPlugIn_Name" xml:space="preserve">
+    <value>进服后显示移动列表</value>
+  </data>
+  <data name="ShowWarpListAfterEnterWorldPlugIn_Description" xml:space="preserve">
+    <value>在玩家进入游戏时，告知客户端移动窗口中可供选择的传送地点。</value>
+  </data>
+  <data name="BotMerchantPlugIn_Name" xml:space="preserve">
+    <value>机器人商人</value>
+  </data>
+  <data name="BotMerchantPlugIn_Description" xml:space="preserve">
+    <value>让服务端机器人在市场地图（罗兰市场）开设个人商店售卖物品一段时间，之后返回练级。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MarketMapNumber_Name" xml:space="preserve">
+    <value>市场地图编号</value>
+  </data>
+  <data name="BotMerchantConfiguration_MarketMapNumber_Description" xml:space="preserve">
+    <value>机器人开设商店的地图编号（79 = 罗兰市场）。机器人通过该地图出生传送门前往，不受移动列表限制。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MaximumMerchants_Name" xml:space="preserve">
+    <value>最大商人数</value>
+  </data>
+  <data name="BotMerchantConfiguration_MaximumMerchants_Description" xml:space="preserve">
+    <value>每台游戏服务器上市场与城镇中同时摆摊的机器人上限。仅商品充足的机器人会前往，因此该值为上限，且轮班结束后会返回练级。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumLevel_Name" xml:space="preserve">
+    <value>最低等级</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumLevel_Description" xml:space="preserve">
+    <value>机器人前往市场摆摊的最低等级。游戏本身从 6 级起允许开设个人商店。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumGoodsToStart_Name" xml:space="preserve">
+    <value>开摊最少商品数</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumGoodsToStart_Description" xml:space="preserve">
+    <value>机器人前往市场摆摊前，其个人商店中已定价商品的最少数量。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumGoodsToStay_Name" xml:space="preserve">
+    <value>留摊最少商品数</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumGoodsToStay_Description" xml:space="preserve">
+    <value>剩余商品少于此数时，机器人会提前收摊离开市场。1（默认）= 只要还有可售商品就继续留守。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumShiftDuration_Name" xml:space="preserve">
+    <value>最短摆摊时长</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumShiftDuration_Description" xml:space="preserve">
+    <value>在市场停留的最短时间，实际时长在最短与最长之间随机。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MaximumShiftDuration_Name" xml:space="preserve">
+    <value>最长摆摊时长</value>
+  </data>
+  <data name="BotMerchantConfiguration_MaximumShiftDuration_Description" xml:space="preserve">
+    <value>在市场停留的最长时间。</value>
+  </data>
+  <data name="BotMerchantConfiguration_LeaveWithoutSalesAfter_Name" xml:space="preserve">
+    <value>无成交离开时间</value>
+  </data>
+  <data name="BotMerchantConfiguration_LeaveWithoutSalesAfter_Description" xml:space="preserve">
+    <value>超过此时间仍无成交时，机器人会提前离开市场腾出位置。设为 0 则关闭。</value>
+  </data>
+  <data name="BotMerchantConfiguration_TimeBetweenShifts_Name" xml:space="preserve">
+    <value>摆摊冷却间隔</value>
+  </data>
+  <data name="BotMerchantConfiguration_TimeBetweenShifts_Description" xml:space="preserve">
+    <value>同一机器人结束一次摆摊后，需等待多久才会再次前往市场。</value>
+  </data>
+  <data name="BotMerchantConfiguration_StoreNames_Name" xml:space="preserve">
+    <value>商店名称列表</value>
+  </data>
+  <data name="BotMerchantConfiguration_StoreNames_Description" xml:space="preserve">
+    <value>以逗号分隔的商店名称。每次摆摊随机挑选未被占用的名称；若全部被占用，则使用机器人名称。</value>
+  </data>
+  <data name="BotMerchantConfiguration_HighSetMinimumDropLevel_Name" xml:space="preserve">
+    <value>高阶装备最低掉落等级</value>
+  </data>
+  <data name="BotMerchantConfiguration_HighSetMinimumDropLevel_Description" xml:space="preserve">
+    <value>物品被视为高阶套装部件的掉落等级门槛。普通物品需达到此等级才会上架；高于此等级的套装和极品卓越物品定价更高。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumNormalItemLevel_Name" xml:space="preserve">
+    <value>普通物品最低强化等级</value>
+  </data>
+  <data name="BotMerchantConfiguration_MinimumNormalItemLevel_Description" xml:space="preserve">
+    <value>带幸运的高阶普通物品上架所需的最低强化等级（+）。</value>
+  </data>
+  <data name="BotMerchantConfiguration_PriceSpreadPercent_Name" xml:space="preserve">
+    <value>金币价格浮动（%）</value>
+  </data>
+  <data name="BotMerchantConfiguration_PriceSpreadPercent_Description" xml:space="preserve">
+    <value>金币价格相对于计算价上下浮动的幅度。商品上架时抽取一次，并取整为符合玩家习惯的数字（如 800,000 或 550 万）。宝石价格保持精确；0 表示全部保持精确。</value>
+  </data>
+  <data name="BotMerchantConfiguration_CheapCurrency_Name" xml:space="preserve">
+    <value>低档商品：币种</value>
+  </data>
+  <data name="BotMerchantConfiguration_CheapCurrency_Description" xml:space="preserve">
+    <value>低档商品（普通物品、仅含一条低价属性的卓越物品）使用的币种：zen（金币）、bless（祝福）、soul（灵魂）、chaos（玛雅）、life（生命）或 creation（创造）。</value>
+  </data>
+  <data name="BotMerchantConfiguration_CheapPrice_Name" xml:space="preserve">
+    <value>低档商品：基础价</value>
+  </data>
+  <data name="BotMerchantConfiguration_CheapPrice_Description" xml:space="preserve">
+    <value>低档商品的基础价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_CheapPricePerLevel_Name" xml:space="preserve">
+    <value>低档商品：高于 +7 每级加价</value>
+  </data>
+  <data name="BotMerchantConfiguration_CheapPricePerLevel_Description" xml:space="preserve">
+    <value>低档商品强化等级高于 +7 时，每增加 1 级的加价。</value>
+  </data>
+  <data name="BotMerchantConfiguration_CheapPricePerOption_Name" xml:space="preserve">
+    <value>低档商品：每 +4 追加加价</value>
+  </data>
+  <data name="BotMerchantConfiguration_CheapPricePerOption_Description" xml:space="preserve">
+    <value>低档商品每增加 +4 追加属性的加价。小数部分累计后向下取整。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MediumCurrency_Name" xml:space="preserve">
+    <value>中档商品：币种</value>
+  </data>
+  <data name="BotMerchantConfiguration_MediumCurrency_Description" xml:space="preserve">
+    <value>中档商品（含一条热门属性但无幸运的卓越物品）使用的币种：zen（金币）、bless（祝福）、soul（灵魂）、chaos（玛雅）、life（生命）或 creation（创造）。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MediumPrice_Name" xml:space="preserve">
+    <value>中档商品：基础价</value>
+  </data>
+  <data name="BotMerchantConfiguration_MediumPrice_Description" xml:space="preserve">
+    <value>中档商品的基础价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MediumPricePerLevel_Name" xml:space="preserve">
+    <value>中档商品：高于 +7 每级加价</value>
+  </data>
+  <data name="BotMerchantConfiguration_MediumPricePerLevel_Description" xml:space="preserve">
+    <value>中档商品强化等级高于 +7 时，每增加 1 级的加价。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MediumPricePerOption_Name" xml:space="preserve">
+    <value>中档商品：每 +4 追加加价</value>
+  </data>
+  <data name="BotMerchantConfiguration_MediumPricePerOption_Description" xml:space="preserve">
+    <value>中档商品每增加 +4 追加属性的加价。小数部分累计后向下取整，例如 0.5 表示每 +8 增加 1。</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensiveCurrency_Name" xml:space="preserve">
+    <value>高档商品：币种</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensiveCurrency_Description" xml:space="preserve">
+    <value>高档商品（套装、含两条及以上属性或含一条热门属性且带幸运的卓越物品）使用的币种：zen（金币）、bless（祝福）、soul（灵魂）、chaos（玛雅）、life（生命）或 creation（创造）。</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensiveOneOptionPrice_Name" xml:space="preserve">
+    <value>高档商品：单热门属性+幸运</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensiveOneOptionPrice_Description" xml:space="preserve">
+    <value>含一条热门属性且带幸运的卓越物品的基础价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensivePrice_Name" xml:space="preserve">
+    <value>高档商品：双属性或套装</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensivePrice_Description" xml:space="preserve">
+    <value>双属性卓越物品及套装物品的基础价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensiveThreeOptionsPrice_Name" xml:space="preserve">
+    <value>高档商品：三条及以上属性</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensiveThreeOptionsPrice_Description" xml:space="preserve">
+    <value>含三条及以上属性的卓越物品的基础价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensivePricePerLevel_Name" xml:space="preserve">
+    <value>高档商品：高于 +7 每级加价</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensivePricePerLevel_Description" xml:space="preserve">
+    <value>高档商品强化等级高于 +7 时，每增加 1 级的加价。</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensivePricePerOption_Name" xml:space="preserve">
+    <value>高档商品：每 +4 追加加价</value>
+  </data>
+  <data name="BotMerchantConfiguration_ExpensivePricePerOption_Description" xml:space="preserve">
+    <value>高档商品每增加 +4 追加属性的加价。小数部分累计后向下取整，例如 0.5 表示每 +8 增加 1。</value>
+  </data>
+  <data name="BotMerchantConfiguration_AncientLuckSurcharge_Name" xml:space="preserve">
+    <value>高档商品：带幸运套装加价</value>
+  </data>
+  <data name="BotMerchantConfiguration_AncientLuckSurcharge_Description" xml:space="preserve">
+    <value>带幸运属性套装物品的额外加价。</value>
+  </data>
+  <data name="BotMerchantConfiguration_HighSetSurcharge_Name" xml:space="preserve">
+    <value>高档商品：高阶装备加价</value>
+  </data>
+  <data name="BotMerchantConfiguration_HighSetSurcharge_Description" xml:space="preserve">
+    <value>套装物品以及同时拥有热门属性、幸运和追加属性的卓越物品，其掉落等级每超过高阶最低掉落等级一个阶梯时的加价。</value>
+  </data>
+  <data name="BotMerchantConfiguration_HighSetSurchargeDropLevels_Name" xml:space="preserve">
+    <value>高档商品：每档加价掉落等级跨度</value>
+  </data>
+  <data name="BotMerchantConfiguration_HighSetSurchargeDropLevels_Description" xml:space="preserve">
+    <value>高阶装备加价中多少掉落等级计为一个阶梯。</value>
+  </data>
+  <data name="BotMerchantConfiguration_MaximumJewelsPerKind_Name" xml:space="preserve">
+    <value>宝石：每种上架上限</value>
+  </data>
+  <data name="BotMerchantConfiguration_MaximumJewelsPerKind_Description" xml:space="preserve">
+    <value>机器人每种宝石最多在商店上架的数量。设为 0 则不在商店出售宝石。</value>
+  </data>
+  <data name="BotMerchantConfiguration_BlessCurrency_Name" xml:space="preserve">
+    <value>祝福宝石：币种</value>
+  </data>
+  <data name="BotMerchantConfiguration_BlessCurrency_Description" xml:space="preserve">
+    <value>机器人出售多余祝福宝石使用的币种：zen（金币）或其他宝石（bless、soul、chaos、life、creation）。</value>
+  </data>
+  <data name="BotMerchantConfiguration_BlessPrice_Name" xml:space="preserve">
+    <value>祝福宝石：单价</value>
+  </data>
+  <data name="BotMerchantConfiguration_BlessPrice_Description" xml:space="preserve">
+    <value>一颗祝福宝石按对应币种计算的价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_SoulCurrency_Name" xml:space="preserve">
+    <value>灵魂宝石：币种</value>
+  </data>
+  <data name="BotMerchantConfiguration_SoulCurrency_Description" xml:space="preserve">
+    <value>机器人出售多余灵魂宝石使用的币种：zen（金币）或其他宝石（bless、soul、chaos、life、creation）。</value>
+  </data>
+  <data name="BotMerchantConfiguration_SoulPrice_Name" xml:space="preserve">
+    <value>灵魂宝石：单价</value>
+  </data>
+  <data name="BotMerchantConfiguration_SoulPrice_Description" xml:space="preserve">
+    <value>一颗灵魂宝石按对应币种计算的价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_ChaosCurrency_Name" xml:space="preserve">
+    <value>玛雅之石：币种</value>
+  </data>
+  <data name="BotMerchantConfiguration_ChaosCurrency_Description" xml:space="preserve">
+    <value>机器人出售多余玛雅之石使用的币种：zen（金币）或其他宝石（bless、soul、chaos、life、creation）。</value>
+  </data>
+  <data name="BotMerchantConfiguration_ChaosPrice_Name" xml:space="preserve">
+    <value>玛雅之石：单价</value>
+  </data>
+  <data name="BotMerchantConfiguration_ChaosPrice_Description" xml:space="preserve">
+    <value>一颗玛雅之石按对应币种计算的价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_LifeCurrency_Name" xml:space="preserve">
+    <value>生命宝石：币种</value>
+  </data>
+  <data name="BotMerchantConfiguration_LifeCurrency_Description" xml:space="preserve">
+    <value>机器人出售多余生命宝石使用的币种：zen（金币）或其他宝石（bless、soul、chaos、life、creation）。</value>
+  </data>
+  <data name="BotMerchantConfiguration_LifePrice_Name" xml:space="preserve">
+    <value>生命宝石：单价</value>
+  </data>
+  <data name="BotMerchantConfiguration_LifePrice_Description" xml:space="preserve">
+    <value>一颗生命宝石按对应币种计算的价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_CreationCurrency_Name" xml:space="preserve">
+    <value>创造宝石：币种</value>
+  </data>
+  <data name="BotMerchantConfiguration_CreationCurrency_Description" xml:space="preserve">
+    <value>机器人出售多余创造宝石使用的币种：zen（金币）或其他宝石（bless、soul、chaos、life、creation）。</value>
+  </data>
+  <data name="BotMerchantConfiguration_CreationPrice_Name" xml:space="preserve">
+    <value>创造宝石：单价</value>
+  </data>
+  <data name="BotMerchantConfiguration_CreationPrice_Description" xml:space="preserve">
+    <value>一颗创造宝石按对应币种计算的价格。</value>
+  </data>
+  <data name="BotMerchantConfiguration_UnsoldShiftsUntilNpc_Name" xml:space="preserve">
+    <value>滞销售予 NPC 前的摆摊轮数</value>
+  </data>
+  <data name="BotMerchantConfiguration_UnsoldShiftsUntilNpc_Description" xml:space="preserve">
+    <value>商品经过此轮数的摆摊仍无人购买后，将下架并出售给 NPC，不会进行打折。</value>
+  </data>
+  <data name="BotMerchantConfiguration_CityMerchantsPercent_Name" xml:space="preserve">
+    <value>城镇商人占比（%）</value>
+  </data>
+  <data name="BotMerchantConfiguration_CityMerchantsPercent_Description" xml:space="preserve">
+    <value>机器人选择在城镇地图而非市场摆摊的轮次比例。设为 0 则所有商人均在市场摆摊。</value>
+  </data>
+  <data name="BotMerchantConfiguration_CityMapNumbers_Name" xml:space="preserve">
+    <value>城镇地图编号</value>
+  </data>
+  <data name="BotMerchantConfiguration_CityMapNumbers_Description" xml:space="preserve">
+    <value>以逗号分隔的城镇地图编号（0 = 勇者大陆，2 = 冰风谷，3 = 仙踪林，51 = 幻术园）。机器人会在出生传送门附近的安全区开设商店。</value>
+  </data>
+  <data name="BotMerchantConfiguration_NewMerchantsPerCheck_Name" xml:space="preserve">
+    <value>每 30 秒新增商人数</value>
+  </data>
+  <data name="BotMerchantConfiguration_NewMerchantsPerCheck_Description" xml:space="preserve">
+    <value>每 30 秒最多开始摆摊的机器人数量。开服后市场会在几分钟内逐步热闹起来，避免所有机器人同时离队导致队伍解散。</value>
+  </data>
+  <data name="GameEventWebhookPlugIn_Name" xml:space="preserve">
+    <value>游戏事件 Webhook</value>
+  </data>
+  <data name="GameEventWebhookPlugIn_Description" xml:space="preserve">
+    <value>将选定的游戏事件以带签名的 JSON 格式转发至指定 URL（例如服务器网站的新闻动态）。需配合游戏事件发布器插件使用，绝不转发聊天消息和信件。</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_Url_Name" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_Url_Description" xml:space="preserve">
+    <value>接收事件 POST 请求的地址，例如 https://example.com/api/realm-events。若接收端位于其他主机，请使用 HTTPS。</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_Secret_Name" xml:space="preserve">
+    <value>密钥</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_Secret_Description" xml:space="preserve">
+    <value>用于为每个请求签名的共享密钥（对时间戳与请求体计算 HMAC-SHA256）。接收端需配置相同密钥；未填写时不会发送任何请求。</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_ForwardBossKills_Name" xml:space="preserve">
+    <value>转发 Boss 击杀</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_ForwardLevelMilestones_Name" xml:space="preserve">
+    <value>转发等级里程碑</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_ForwardItemDrops_Name" xml:space="preserve">
+    <value>转发物品掉落</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_DropItemNames_Name" xml:space="preserve">
+    <value>转发的掉落物品名</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_DropItemNames_Description" xml:space="preserve">
+    <value>需要转发掉落通知的物品名称列表。留空时，转发游戏事件发布器发布的所有掉落。</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_DropMinimumItemLevel_Name" xml:space="preserve">
+    <value>转发掉落的最低物品等级</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_ForwardMiniGameResults_Name" xml:space="preserve">
+    <value>转发小游戏结果</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_ForwardMiniGameOpenings_Name" xml:space="preserve">
+    <value>转发小游戏开放与开始</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_ForwardInvasions_Name" xml:space="preserve">
+    <value>转发入侵事件</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_ForwardCastleSiege_Name" xml:space="preserve">
+    <value>转发攻城战状态变化</value>
+  </data>
+  <data name="GameEventWebhookConfiguration_ForwardGlobalNotices_Name" xml:space="preserve">
+    <value>转发 GM 全服公告</value>
+  </data>
+  <data name="TopDamageTrackingPlugIn_Name" xml:space="preserve">
+    <value>最高伤害统计</value>
+  </data>
+  <data name="TopDamageTrackingPlugIn_Description" xml:space="preserve">
+    <value>记录玩家对指定怪物造成的伤害，并在怪物死亡时记录伤害最高的玩家。</value>
+  </data>
+  <data name="TopDamageTrackingPlugInConfiguration_Settings_Caption" xml:space="preserve">
+    <value>规则</value>
+  </data>
+  <data name="TopDamageTrackingPlugInConfiguration_MonsterNumbers_Caption" xml:space="preserve">
+    <value>怪物编号</value>
+  </data>
+  <data name="TopDamageSettings_MaximumAttackers_Caption" xml:space="preserve">
+    <value>最大攻击者数量</value>
+  </data>
+  <data name="TopDamageSettings_MaximumDistance_Caption" xml:space="preserve">
+    <value>最大统计距离</value>
+  </data>
+  <data name="TopDamageSettings_LastHitMaximumAge_Caption" xml:space="preserve">
+    <value>最后击中最大有效期</value>
+  </data>
+  <data name="TopDamageSettings_IsPartyPooled_Caption" xml:space="preserve">
+    <value>组队伤害合并计算</value>
+  </data>
+  <data name="InitialItemsPlugIn_Name" xml:space="preserve">
+    <value>初始物品</value>
+  </data>
+  <data name="InitialItemsPlugIn_Description" xml:space="preserve">
+    <value>为新创建的角色向背包添加配置的物品，可在该插件配置中增删。</value>
+  </data>
+  <data name="InitialItemsConfiguration_Items_Name" xml:space="preserve">
+    <value>物品列表</value>
+  </data>
+  <data name="InitialItemsConfiguration_Items_Description" xml:space="preserve">
+    <value>新创建角色将获得的物品。</value>
+  </data>
+  <data name="InitialItem_CharacterClass_Name" xml:space="preserve">
+    <value>角色职业</value>
+  </data>
+  <data name="InitialItem_CharacterClass_Description" xml:space="preserve">
+    <value>获得该物品的角色职业。留空表示所有新建角色均可获得。</value>
+  </data>
+  <data name="InitialItem_Item_Name" xml:space="preserve">
+    <value>物品</value>
+  </data>
+  <data name="InitialItem_ItemSlot_Name" xml:space="preserve">
+    <value>物品栏位</value>
+  </data>
+  <data name="InitialItem_ItemSlot_Description" xml:space="preserve">
+    <value>物品放置的栏位：0 至 11 为装备栏位（如 0 = 左手，1 = 右手）。留空时放入背包第一个空位。</value>
+  </data>
+  <data name="InitialItem_Level_Name" xml:space="preserve">
+    <value>强化等级</value>
+  </data>
+  <data name="InitialItem_Durability_Name" xml:space="preserve">
+    <value>耐久度</value>
+  </data>
+  <data name="InitialItem_Durability_Description" xml:space="preserve">
+    <value>物品耐久度；对于药水、箭矢等可堆叠物品则为数量。设为 0 时使用物品定义的默认值。</value>
+  </data>
+  <data name="InitialItem_Skill_Name" xml:space="preserve">
+    <value>技能</value>
+  </data>
+  <data name="InitialItem_Luck_Name" xml:space="preserve">
+    <value>幸运</value>
+  </data>
+  <data name="InitialItem_OptionLevel_Name" xml:space="preserve">
+    <value>追加等级</value>
+  </data>
+  <data name="InitialItem_ExcellentOptions_Name" xml:space="preserve">
+    <value>卓越属性</value>
+  </data>
+  <data name="InitialItem_ExcellentOptions_Description" xml:space="preserve">
+    <value>以位掩码表示的卓越属性：1、2、4、8、16、32 分别对应第 1 至第 6 条卓越属性，相加即可组合。0 表示无卓越属性。</value>
+  </data>
+  <data name="InitialItem_Duration_Name" xml:space="preserve">
+    <value>有效期</value>
+  </data>
+  <data name="InitialItem_Duration_Description" xml:space="preserve">
+    <value>自角色创建起算的物品可用时长。0 表示永久有效。限时物品不可交易或存入仓库，过期后保留在背包中但失效。</value>
+  </data>
 </root>

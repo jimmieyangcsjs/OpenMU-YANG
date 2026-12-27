@@ -691,4 +691,115 @@
   <data name="DeleteOrphanedConfigurationUpdatesQuestion" xml:space="preserve">
     <value>删除所有孤立的配置更新行？</value>
   </data>
+  <data name="GameServerSelection_AllServersHint" xml:space="preserve">
+    <value>不选择任何服务器表示该活动将在所有游戏服务器（包括后续新增的服务器）上运行。点击“全选”可固定为当前服务器。</value>
+  </data>
+  <data name="GameServerSelection_SelectAll" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="GameServerSelection_Clear" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="GameServerSelection_NoServers" xml:space="preserve">
+    <value>未找到游戏服务器。</value>
+  </data>
+  <data name="GameServerSelection_PvpBadge" xml:space="preserve">
+    <value>PvP</value>
+  </data>
+  <data name="GameServerSelection_PveBadge" xml:space="preserve">
+    <value>PvE</value>
+  </data>
+  <data name="GameServerSelection_UnknownServer" xml:space="preserve">
+    <value>服务器 {0}（已不可用）</value>
+  </data>
+  <data name="GameServerSelection_LoadFailed" xml:space="preserve">
+    <value>无法加载游戏服务器。请关闭对话框后重试。</value>
+  </data>
+  <data name="ExportAllMaps" xml:space="preserve">
+    <value>导出全部地图</value>
+  </data>
+  <data name="ImportAllMaps" xml:space="preserve">
+    <value>导入全部地图</value>
+  </data>
+  <data name="GatesRequireAllMaps" xml:space="preserve">
+    <value>传送门只能随全部地图一起导出和导入。</value>
+  </data>
+  <data name="ImportPreview" xml:space="preserve">
+    <value>导入预览</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="Warnings" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="ImportInvalidJson" xml:space="preserve">
+    <value>该文件不是有效的地图导出文件。</value>
+  </data>
+  <data name="ImportUnsupportedFormatVersion" xml:space="preserve">
+    <value>不支持该文件的格式版本。</value>
+  </data>
+  <data name="ImportNoMaps" xml:space="preserve">
+    <value>该文件不包含任何地图。</value>
+  </data>
+  <data name="ImportNoKinds" xml:space="preserve">
+    <value>该文件未声明任何对象类型。</value>
+  </data>
+  <data name="ImportMapNotFound" xml:space="preserve">
+    <value>该文件不包含所选地图。</value>
+  </data>
+  <data name="NothingToImport" xml:space="preserve">
+    <value>没有可导入的内容。</value>
+  </data>
+  <data name="ImportSucceeded" xml:space="preserve">
+    <value>已导入 {0} 个对象。</value>
+  </data>
+  <data name="ImportCompletedWithWarnings" xml:space="preserve">
+    <value>导入完成，共有 {0} 条警告。</value>
+  </data>
+  <data name="ImportWarningUnknownMap" xml:space="preserve">
+    <value>此数据库中不存在地图 {0}，已跳过。</value>
+  </data>
+  <data name="ImportWarningUnknownMonster" xml:space="preserve">
+    <value>地图 {1} 上的怪物 {0} 未知，已跳过。</value>
+  </data>
+  <data name="ImportWarningKindMismatch" xml:space="preserve">
+    <value>地图 {1} 上的 {0} 刷怪点指向了 {2}，已跳过。</value>
+  </data>
+  <data name="ImportWarningKindNotDeclared" xml:space="preserve">
+    <value>文件中未声明地图 {1} 上的 {0} 刷怪点，已跳过。</value>
+  </data>
+  <data name="ImportWarningUnresolvedGate" xml:space="preserve">
+    <value>地图 {0} 上的入口传送门指向了出口传送门 {1}，但文件中未包含该出口，已跳过。</value>
+  </data>
+  <data name="MapObjectKinds" xml:space="preserve">
+    <value>对象类型</value>
+  </data>
+  <data name="SelectKindsToImport" xml:space="preserve">
+    <value>选择要导入的对象类型：</value>
+  </data>
+  <data name="KindNotAvailable" xml:space="preserve">
+    <value>此导入中该类型不可用。</value>
+  </data>
+  <data name="MapExportImportTitle" xml:space="preserve">
+    <value>导出和导入地图对象</value>
+  </data>
+  <data name="MapExportImportInfo" xml:space="preserve">
+    <value>选择要导出的对象类型。导入时可以再次从文件中包含的类型里选择。</value>
+  </data>
+  <data name="MapExportImportGatesInfo" xml:space="preserve">
+    <value>传送门会引用其他地图，因此只能随全部地图一起导出和导入。</value>
+  </data>
+  <data name="AllMaps" xml:space="preserve">
+    <value>全部地图</value>
+  </data>
+  <data name="SpawnAreaNotUsable" xml:space="preserve">
+    <value>此处无法刷怪。怪物需要位于安全区外且可行走的地形。</value>
+  </data>
+  <data name="SpawnAreaPartlyUsable" xml:space="preserve">
+    <value>{1} 个位置中有 {0} 个可用，其余位置被阻挡或位于安全区内。</value>
+  </data>
+  <data name="FormulaOverriddenByFixedPrices" xml:space="preserve">
+    <value>以下物品等级已有固定价格，因此不使用此公式：{0}</value>
+  </data>
 </root>

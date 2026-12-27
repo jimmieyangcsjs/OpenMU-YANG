@@ -2936,4 +2936,1318 @@
   <data name="NavAccess" xml:space="preserve">
     <value>访问与集成</value>
   </data>
+  <data name="MessageType" xml:space="preserve">
+    <value>消息类型</value>
+  </data>
+  <data name="MessageTypeGolden" xml:space="preserve">
+    <value>金色公告（屏幕中央）</value>
+  </data>
+  <data name="MessageTypeBlue" xml:space="preserve">
+    <value>蓝色公告（系统提示）</value>
+  </data>
+  <data name="MessageTypeSlide" xml:space="preserve">
+    <value>滚动公告（顶部横幅）</value>
+  </data>
+  <data name="NotAssignedToAnyMap" xml:space="preserve">
+    <value>未分配至任何地图</value>
+  </data>
+  <data name="ExternalLinks" xml:space="preserve">
+    <value>账号绑定</value>
+  </data>
+  <data name="ExternalLinksOf" xml:space="preserve">
+    <value>{0} 的账号绑定</value>
+  </data>
+  <data name="ExternalLinksDescription" xml:space="preserve">
+    <value>已绑定至该账号的外部服务用户（如 Discord）。玩家可在游戏中输入 /discord link 绑定账号。</value>
+  </data>
+  <data name="ExternalLinksAccountNotFound" xml:space="preserve">
+    <value>未找到该账号。</value>
+  </data>
+  <data name="ExternalLinksNone" xml:space="preserve">
+    <value>该账号尚未绑定外部服务。</value>
+  </data>
+  <data name="ExternalLinkService" xml:space="preserve">
+    <value>服务</value>
+  </data>
+  <data name="ExternalLinkUser" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="ExternalLinkCharacter" xml:space="preserve">
+    <value>显示角色</value>
+  </data>
+  <data name="ExternalLinkLinkedAt" xml:space="preserve">
+    <value>绑定时间</value>
+  </data>
+  <data name="ExternalLinkPending" xml:space="preserve">
+    <value>绑定码有效期至 {0}</value>
+  </data>
+  <data name="ExternalLinkRemoved" xml:space="preserve">
+    <value>已解除绑定。</value>
+  </data>
+  <data name="AllowedMcpTools" xml:space="preserve">
+    <value>允许的 MCP 工具（以逗号分隔；留空表示允许该权限角色的全部工具）</value>
+  </data>
+  <data name="ExcellentOptionsChance" xml:space="preserve">
+    <value>卓越属性出现概率（%）</value>
+  </data>
+  <data name="ExcellentOptionsMaximumOptionsPerItem" xml:space="preserve">
+    <value>每件物品最大卓越属性数量</value>
+  </data>
+  <data name="ExcellentOptionsHint" xml:space="preserve">
+    <value>留空表示使用物品自身的卓越属性定义值。第一条属性必定附加，不受概率限制。</value>
+  </data>
+  <data name="RoleWebManager" xml:space="preserve">
+    <value>网站（仅限选定功能）</value>
+  </data>
+  <data name="WebsitePermissions" xml:space="preserve">
+    <value>网站功能</value>
+  </data>
+  <data name="WebsitePermissionStatus" xml:space="preserve">
+    <value>服务器状态</value>
+  </data>
+  <data name="WebsitePermissionRegister" xml:space="preserve">
+    <value>注册账号</value>
+  </data>
+  <data name="WebsitePermissionRanking" xml:space="preserve">
+    <value>角色排行榜</value>
+  </data>
+  <data name="WebsitePermissionMiniGameRanking" xml:space="preserve">
+    <value>小游戏排行榜</value>
+  </data>
+  <data name="WebsitePermissionEvents" xml:space="preserve">
+    <value>活动日程</value>
+  </data>
+  <data name="WebsitePermissionCharacter" xml:space="preserve">
+    <value>角色资料（已穿戴装备）</value>
+  </data>
+  <data name="WebsitePermissionLogin" xml:space="preserve">
+    <value>游戏账号登录（校验密码）</value>
+  </data>
+  <data name="WebsitePermissionChangePassword" xml:space="preserve">
+    <value>修改账号密码（需验证当前密码）</value>
+  </data>
+  <data name="WebsitePermissionCashShopGrant" xml:space="preserve">
+    <value>发放商城币</value>
+  </data>
+  <data name="ApiKeyValidForDays" xml:space="preserve">
+    <value>有效期（天，0 = 永不过期）</value>
+  </data>
+  <data name="ApiKeyOwnerLoginName" xml:space="preserve">
+    <value>所属用户（后台用户的登录名，可选）</value>
+  </data>
+  <data name="ApiKeyOwnerNotFound" xml:space="preserve">
+    <value>不存在登录名为“{0}”的后台用户。</value>
+  </data>
+  <data name="ApiKeyOwnerLacksRole" xml:space="preserve">
+    <value>后台用户“{0}”不具备该密钥的权限角色。密钥的权限不能高于其所属用户。</value>
+  </data>
+  <data name="ApiKeyOwner" xml:space="preserve">
+    <value>所属用户</value>
+  </data>
+  <data name="ApiKeyExpiresAt" xml:space="preserve">
+    <value>过期时间</value>
+  </data>
+  <data name="ApiKeyNeverExpires" xml:space="preserve">
+    <value>永不过期</value>
+  </data>
+  <data name="ApiKeyExpired" xml:space="preserve">
+    <value>已过期</value>
+  </data>
+  <data name="ApiKeyExpiresSoon" xml:space="preserve">
+    <value>即将过期</value>
+  </data>
+  <data name="ApiKeyExpiringKeysHint" xml:space="preserve">
+    <value>部分密钥已过期或将在 14 天内过期。请及时为对应应用创建新密钥，并在切换后删除旧密钥。</value>
+  </data>
+  <data name="AgentConnections" xml:space="preserve">
+    <value>AI 代理连接</value>
+  </data>
+  <data name="AgentConnectionsDescription" xml:space="preserve">
+    <value>使用后台用户账号连接到管理后台的 AI 代理。在连接过期或被撤销前，代理可使用所授予权限角色允许的 MCP 工具。</value>
+  </data>
+  <data name="AgentConnectionsHint" xml:space="preserve">
+    <value>你可以将 Claude 等 AI 代理通过你的账号连接到管理后台，在此查看或撤销这些连接。</value>
+  </data>
+  <data name="AgentNoConnections" xml:space="preserve">
+    <value>暂无已连接的 AI 代理。</value>
+  </data>
+  <data name="AgentClient" xml:space="preserve">
+    <value>代理</value>
+  </data>
+  <data name="AgentUser" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="AgentRole" xml:space="preserve">
+    <value>权限角色</value>
+  </data>
+  <data name="AgentAllTools" xml:space="preserve">
+    <value>该权限角色的全部工具</value>
+  </data>
+  <data name="AgentConnectedAt" xml:space="preserve">
+    <value>连接时间</value>
+  </data>
+  <data name="AgentExpiresAt" xml:space="preserve">
+    <value>过期时间</value>
+  </data>
+  <data name="AgentRevoke" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="AgentRevokeQuestion" xml:space="preserve">
+    <value>确定要撤销 {0} 的连接吗？撤销后该代理将无法再访问管理后台。</value>
+  </data>
+  <data name="AgentRevoked" xml:space="preserve">
+    <value>连接已撤销。</value>
+  </data>
+  <data name="AgentConsentTitle" xml:space="preserve">
+    <value>连接 AI 代理</value>
+  </data>
+  <data name="AgentConsentQuestion" xml:space="preserve">
+    <value>{0} 请求代表你访问此管理后台。</value>
+  </data>
+  <data name="AgentConsentClientId" xml:space="preserve">
+    <value>客户端 ID</value>
+  </data>
+  <data name="AgentConsentRedirect" xml:space="preserve">
+    <value>确认后将跳转至</value>
+  </data>
+  <data name="AgentConsentWarning" xml:space="preserve">
+    <value>请仅在是你本人刚刚在该代理中发起连接时才允许。在连接过期或你在代理连接页面撤销之前，该代理可使用所选权限角色下允许的工具。</value>
+  </data>
+  <data name="AgentConsentRole" xml:space="preserve">
+    <value>代理权限角色</value>
+  </data>
+  <data name="AgentConsentAllow" xml:space="preserve">
+    <value>允许</value>
+  </data>
+  <data name="AgentConsentDeny" xml:space="preserve">
+    <value>拒绝</value>
+  </data>
+  <data name="AgentConsentInvalid" xml:space="preserve">
+    <value>授权请求无效或已过期，请在你的代理中重新发起连接。</value>
+  </data>
+  <data name="AgentConsentTwoFactorRequired" xml:space="preserve">
+    <value>连接 AI 代理前，请先启用双重验证。</value>
+  </data>
+  <data name="AgentConsentNotAStoredUser" xml:space="preserve">
+    <value>当前登录方式无法连接 AI 代理，请使用在管理后台中托管的用户登录。</value>
+  </data>
+  <data name="AgentConsentNoGrantableRole" xml:space="preserve">
+    <value>你的用户没有任何可访问 MCP 端点的权限角色。</value>
+  </data>
+  <data name="AgentToolGroups" xml:space="preserve">
+    <value>允许的 MCP 工具</value>
+  </data>
+  <data name="AccountIsOffline" xml:space="preserve">
+    <value>账号“{0}”当前离线。在保存更改期间，该账号无法登录游戏。</value>
+  </data>
+  <data name="AccountIsOnline" xml:space="preserve">
+    <value>账号“{0}”正在服务器 {1} 上在线。游戏服务器在内存中持有其数据，会覆盖你的更改，因此无法在此编辑。请先断开该玩家连接。</value>
+  </data>
+  <data name="AccountIsOfflineLeveling" xml:space="preserve">
+    <value>账号“{0}”下的角色正在服务器 {1} 上离线挂机。游戏服务器会覆盖你的更改，因此无法在此编辑。请先断开其连接。</value>
+  </data>
+  <data name="AccountIsUnavailable" xml:space="preserve">
+    <value>账号“{0}”当前无法编辑：另一项编辑已占用该账号，或其登录状态未知。在分布式部署中，新建账号需先登录一次游戏。</value>
+  </data>
+  <data name="AccountChangedMeanwhile" xml:space="preserve">
+    <value>未保存任何更改，因为在你打开页面后该账号的数据已发生变化（例如玩家进入了游戏）。请刷新页面后重新操作。</value>
+  </data>
+  <data name="EditAccountDataOnAccountsPage" xml:space="preserve">
+    <value>账号和角色数据只能在各自的编辑页面保存，请从游戏账号页面打开编辑。</value>
+  </data>
+  <data name="Ban" xml:space="preserve">
+    <value>封禁</value>
+  </data>
+  <data name="Unban" xml:space="preserve">
+    <value>解封</value>
+  </data>
+  <data name="BanOf" xml:space="preserve">
+    <value>封禁 {0}</value>
+  </data>
+  <data name="BanDescription" xml:space="preserve">
+    <value>在线玩家将被先断开连接。临时封禁会在到期后自动解除。</value>
+  </data>
+  <data name="BanDuration" xml:space="preserve">
+    <value>封禁时长</value>
+  </data>
+  <data name="BanOneHour" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="BanHours" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="BanDays" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="BanCustomEnd" xml:space="preserve">
+    <value>自定义到期时间</value>
+  </data>
+  <data name="BanPermanent" xml:space="preserve">
+    <value>永久</value>
+  </data>
+  <data name="BanUntilUtc" xml:space="preserve">
+    <value>封禁至（UTC）</value>
+  </data>
+  <data name="BanReason" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="BanReasonRequired" xml:space="preserve">
+    <value>请输入原因。</value>
+  </data>
+  <data name="BannedBy" xml:space="preserve">
+    <value>操作人</value>
+  </data>
+  <data name="BanEndsAt" xml:space="preserve">
+    <value>封禁将于 {0} UTC 解除。</value>
+  </data>
+  <data name="BanHasNoEnd" xml:space="preserve">
+    <value>该账号已被永久封禁，需手动解封。</value>
+  </data>
+  <data name="BanUntilQuestion" xml:space="preserve">
+    <value>确定将账号 {0} 封禁至 {1} UTC 吗？</value>
+  </data>
+  <data name="BanPermanentlyQuestion" xml:space="preserve">
+    <value>确定要永久封禁账号 {0} 吗？</value>
+  </data>
+  <data name="AccountBanned" xml:space="preserve">
+    <value>账号已封禁。</value>
+  </data>
+  <data name="AccountUnbanned" xml:space="preserve">
+    <value>账号已解封。</value>
+  </data>
+  <data name="BannedAccounts" xml:space="preserve">
+    <value>封禁账号列表</value>
+  </data>
+  <data name="BannedAccountsDescription" xml:space="preserve">
+    <value>临时封禁排在前面，最快到期的显示在最上方。</value>
+  </data>
+  <data name="NoBannedAccounts" xml:space="preserve">
+    <value>暂无被封禁的账号。</value>
+  </data>
+  <data name="ReviewChange" xml:space="preserve">
+    <value>确认更改</value>
+  </data>
+  <data name="ApplyChange" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="ChangedField" xml:space="preserve">
+    <value>字段</value>
+  </data>
+  <data name="ValueBefore" xml:space="preserve">
+    <value>修改前</value>
+  </data>
+  <data name="ValueAfter" xml:space="preserve">
+    <value>修改后</value>
+  </data>
+  <data name="ChangesPartlyApplied" xml:space="preserve">
+    <value>共 {1} 项更改，仅成功应用 {0} 项：{2}</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="Revert" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="ExportCsv" xml:space="preserve">
+    <value>导出 CSV</value>
+  </data>
+  <data name="ExportText" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="FromDateUtc" xml:space="preserve">
+    <value>起始日期（UTC）</value>
+  </data>
+  <data name="ToDateUtc" xml:space="preserve">
+    <value>结束日期（UTC）</value>
+  </data>
+  <data name="FromUtc" xml:space="preserve">
+    <value>起始时间（UTC）</value>
+  </data>
+  <data name="ToUtc" xml:space="preserve">
+    <value>结束时间（UTC）</value>
+  </data>
+  <data name="AuditNoEntries" xml:space="preserve">
+    <value>没有符合筛选条件的记录。</value>
+  </data>
+  <data name="AuditCompleted" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="AuditChange" xml:space="preserve">
+    <value>变更内容</value>
+  </data>
+  <data name="AuditResult" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="AuditNote" xml:space="preserve">
+    <value>实际状态核查结果说明</value>
+  </data>
+  <data name="AuditCloseEntry" xml:space="preserve">
+    <value>关闭条目</value>
+  </data>
+  <data name="AuditOutcomeSucceeded" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="AuditOutcomeFailed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="AuditOutcomePending" xml:space="preserve">
+    <value>待处理</value>
+  </data>
+  <data name="AuditOutcomeRefused" xml:space="preserve">
+    <value>已拒绝</value>
+  </data>
+  <data name="AuditOutcomeClosed" xml:space="preserve">
+    <value>已关闭</value>
+  </data>
+  <data name="LogSearch" xml:space="preserve">
+    <value>日志搜索</value>
+  </data>
+  <data name="LogSearchDescription" xml:space="preserve">
+    <value>搜索服务器的所有日志文件，按时间倒序排列。IP 地址及包含凭据的行将被隐藏。</value>
+  </data>
+  <data name="LogSearchUnavailable" xml:space="preserve">
+    <value>在分布式部署中，请在 Grafana 中搜索日志。</value>
+  </data>
+  <data name="LogSearchTruncated" xml:space="preserve">
+    <value>匹配结果超过当前显示的 {0} 条。请缩小搜索范围或导出结果。</value>
+  </data>
+  <data name="LogText" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="LogLevel" xml:space="preserve">
+    <value>级别</value>
+  </data>
+  <data name="LogTimeRange" xml:space="preserve">
+    <value>时间范围</value>
+  </data>
+  <data name="LastHour" xml:space="preserve">
+    <value>最近 1 小时</value>
+  </data>
+  <data name="LastHours" xml:space="preserve">
+    <value>最近 {0} 小时</value>
+  </data>
+  <data name="LastDays" xml:space="preserve">
+    <value>最近 {0} 天</value>
+  </data>
+  <data name="CustomTimeRange" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="LogLiveFollow" xml:space="preserve">
+    <value>实时跟踪</value>
+  </data>
+  <data name="GameRules" xml:space="preserve">
+    <value>倍率与游戏规则</value>
+  </data>
+  <data name="GameRulesDescription" xml:space="preserve">
+    <value>最常调整的游戏配置项。保存前可预览修改前后的数值。</value>
+  </data>
+  <data name="Rates" xml:space="preserve">
+    <value>倍率</value>
+  </data>
+  <data name="RatesDescription" xml:space="preserve">
+    <value>怪物经验会同时乘以全局经验倍率和所在游戏服务器的经验倍率。</value>
+  </data>
+  <data name="RulesHeader" xml:space="preserve">
+    <value>规则</value>
+  </data>
+  <data name="MoneyRate" xml:space="preserve">
+    <value>金币倍率</value>
+  </data>
+  <data name="ServerExperienceRate" xml:space="preserve">
+    <value>{0} 的经验倍率</value>
+  </data>
+  <data name="InvalidNumber" xml:space="preserve">
+    <value>请输入有效的数字。</value>
+  </data>
+  <data name="Map" xml:space="preserve">
+    <value>地图</value>
+  </data>
+  <data name="SelectMap" xml:space="preserve">
+    <value>选择地图</value>
+  </data>
+  <data name="TileIsBlocked" xml:space="preserve">
+    <value>障碍</value>
+  </data>
+  <data name="TileIsSafezone" xml:space="preserve">
+    <value>安全区</value>
+  </data>
+  <data name="TileIsWalkable" xml:space="preserve">
+    <value>可通行</value>
+  </data>
+  <data name="SelectTileHint" xml:space="preserve">
+    <value>点击地图选择坐标格。黑色格子为障碍区域。</value>
+  </data>
+  <data name="RescueCharacter" xml:space="preserve">
+    <value>解救至安全区</value>
+  </data>
+  <data name="RescueCharacterDescription" xml:space="preserve">
+    <value>将卡住的角色移动至其复活点：{0}（{1}，{2}）。</value>
+  </data>
+  <data name="NoSafePlace" xml:space="preserve">
+    <value>没有包含安全区的已启用地图。</value>
+  </data>
+  <data name="MoveCharacter" xml:space="preserve">
+    <value>移动角色</value>
+  </data>
+  <data name="CharacterOnImpossibleMap" xml:space="preserve">
+    <value>该角色当前位于地图“{0}”，该地图未启用或属于活动地图。下次登录时游戏会自动将其移出。</value>
+  </data>
+  <data name="RenameCharacter" xml:space="preserve">
+    <value>重命名角色</value>
+  </data>
+  <data name="LevelAndStats" xml:space="preserve">
+    <value>等级与属性</value>
+  </data>
+  <data name="ResetStats" xml:space="preserve">
+    <value>重置属性点</value>
+  </data>
+  <data name="ResetStatsDescription" xml:space="preserve">
+    <value>重置会将各项属性恢复为职业初始值，并返还已分配的属性点。</value>
+  </data>
+  <data name="CharacterResets" xml:space="preserve">
+    <value>转生次数</value>
+  </data>
+  <data name="Strength" xml:space="preserve">
+    <value>力量</value>
+  </data>
+  <data name="Agility" xml:space="preserve">
+    <value>敏捷</value>
+  </data>
+  <data name="Vitality" xml:space="preserve">
+    <value>体力</value>
+  </data>
+  <data name="Energy" xml:space="preserve">
+    <value>智力</value>
+  </data>
+  <data name="Leadership" xml:space="preserve">
+    <value>统率</value>
+  </data>
+  <data name="LevelUpPoints" xml:space="preserve">
+    <value>升级点数</value>
+  </data>
+  <data name="MasterLevelUpPoints" xml:space="preserve">
+    <value>大师升级点数</value>
+  </data>
+  <data name="OnlyLearnedSkills" xml:space="preserve">
+    <value>仅显示已学技能</value>
+  </data>
+  <data name="LearnSkill" xml:space="preserve">
+    <value>学习</value>
+  </data>
+  <data name="ForgetSkill" xml:space="preserve">
+    <value>遗忘</value>
+  </data>
+  <data name="MasterSkills" xml:space="preserve">
+    <value>大师技能</value>
+  </data>
+  <data name="ResetMasterSkills" xml:space="preserve">
+    <value>重置大师技能</value>
+  </data>
+  <data name="SkillRank" xml:space="preserve">
+    <value>第 {0} 阶</value>
+  </data>
+  <data name="EvolveClassTo" xml:space="preserve">
+    <value>转职为 {0}</value>
+  </data>
+  <data name="NoFurtherClass" xml:space="preserve">
+    <value>没有可继续转职的已启用职业。</value>
+  </data>
+  <data name="QuestStateDescription" xml:space="preserve">
+    <value>修改任务状态既不会扣除任务要求物品，也不会发放任务奖励。开始或完成任务将覆盖整个任务组的状态。</value>
+  </data>
+  <data name="QuestGroup" xml:space="preserve">
+    <value>任务组</value>
+  </data>
+  <data name="MinimumLevel" xml:space="preserve">
+    <value>最低等级</value>
+  </data>
+  <data name="QuestState" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="QuestFinished" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="QuestNotActive" xml:space="preserve">
+    <value>未开始</value>
+  </data>
+  <data name="StartQuest" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="FinishQuest" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="ResetQuestGroup" xml:space="preserve">
+    <value>重置任务组</value>
+  </data>
+  <data name="Vault" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>背包</value>
+  </data>
+  <data name="EquippedItems" xml:space="preserve">
+    <value>已穿戴装备</value>
+  </data>
+  <data name="AddItems" xml:space="preserve">
+    <value>添加物品</value>
+  </data>
+  <data name="AddItemsDescription" xml:space="preserve">
+    <value>先将物品加入列表，再一并添加。要么全部成功放入，要么一件也不添加。</value>
+  </data>
+  <data name="AddToList" xml:space="preserve">
+    <value>加入列表</value>
+  </data>
+  <data name="EventItems" xml:space="preserve">
+    <value>宝箱与活动物品</value>
+  </data>
+  <data name="AddAllShownItems" xml:space="preserve">
+    <value>将当前显示的全部物品加入列表</value>
+  </data>
+  <data name="ItemCount" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="AddToInventory" xml:space="preserve">
+    <value>添加至背包</value>
+  </data>
+  <data name="AddToVault" xml:space="preserve">
+    <value>添加至仓库</value>
+  </data>
+  <data name="SearchItemByName" xml:space="preserve">
+    <value>按物品名称搜索……</value>
+  </data>
+  <data name="NoItemsFound" xml:space="preserve">
+    <value>未找到物品。</value>
+  </data>
+  <data name="NoOption" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="ItemSkill" xml:space="preserve">
+    <value>技能</value>
+  </data>
+  <data name="ItemLuck" xml:space="preserve">
+    <value>幸运</value>
+  </data>
+  <data name="ExcellentOptions" xml:space="preserve">
+    <value>卓越属性</value>
+  </data>
+  <data name="AncientSet" xml:space="preserve">
+    <value>套装</value>
+  </data>
+  <data name="AncientSets" xml:space="preserve">
+    <value>套装</value>
+  </data>
+  <data name="AncientBonus" xml:space="preserve">
+    <value>套装加成</value>
+  </data>
+  <data name="AncientBonusLevel" xml:space="preserve">
+    <value>套装属性等级 {0}</value>
+  </data>
+  <data name="HarmonyOption" xml:space="preserve">
+    <value>强化属性</value>
+  </data>
+  <data name="Sockets" xml:space="preserve">
+    <value>镶嵌孔</value>
+  </data>
+  <data name="NoSocket" xml:space="preserve">
+    <value>无镶嵌孔</value>
+  </data>
+  <data name="EmptySocket" xml:space="preserve">
+    <value>空镶嵌孔</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="ItemOptionsInvalid" xml:space="preserve">
+    <value>该物品不支持当前的等级与属性组合。</value>
+  </data>
+  <data name="OnlyOwnedSets" xml:space="preserve">
+    <value>仅显示已拥有部件的套装</value>
+  </data>
+  <data name="NoAncientPieces" xml:space="preserve">
+    <value>没有匹配的套装。</value>
+  </data>
+  <data name="MissingPiece" xml:space="preserve">
+    <value>缺失</value>
+  </data>
+  <data name="TeleportCharacter" xml:space="preserve">
+    <value>传送</value>
+  </data>
+  <data name="SetLevel" xml:space="preserve">
+    <value>设置等级</value>
+  </data>
+  <data name="SetMasterLevel" xml:space="preserve">
+    <value>设置大师等级</value>
+  </data>
+  <data name="ChangeMoney" xml:space="preserve">
+    <value>增减金币</value>
+  </data>
+  <data name="ChangeMoneyDescription" xml:space="preserve">
+    <value>增加的金币数量；输入负数表示扣除。</value>
+  </data>
+  <data name="GiveItem" xml:space="preserve">
+    <value>发放物品</value>
+  </data>
+  <data name="LiveActions" xml:space="preserve">
+    <value>游戏内操作</value>
+  </data>
+  <data name="NameAndStats" xml:space="preserve">
+    <value>名称与属性</value>
+  </data>
+  <data name="QuestsAndClass" xml:space="preserve">
+    <value>任务与职业</value>
+  </data>
+  <data name="AdvancedEditor" xml:space="preserve">
+    <value>高级编辑器</value>
+  </data>
+  <data name="CharacterTasks" xml:space="preserve">
+    <value>角色任务</value>
+  </data>
+  <data name="ChangesClass" xml:space="preserve">
+    <value>转职</value>
+  </data>
+  <data name="CharacterNotFound" xml:space="preserve">
+    <value>不存在名为“{0}”的角色。</value>
+  </data>
+  <data name="InitialItemsPlugInNotFound" xml:space="preserve">
+    <value>当前游戏配置中未包含初始物品插件。</value>
+  </data>
+  <data name="InitialItemsAllClasses" xml:space="preserve">
+    <value>所有职业</value>
+  </data>
+  <data name="InitialItemsFirstFreeSlot" xml:space="preserve">
+    <value>首个空位</value>
+  </data>
+  <data name="InitialItemsDefault" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="InitialItemsInvalidItem" xml:space="preserve">
+    <value>该物品缺少定义或属性不匹配，插件将跳过此物品。</value>
+  </data>
+  <data name="InitialItemsMoveUp" xml:space="preserve">
+    <value>上移</value>
+  </data>
+  <data name="InitialItemsMoveDown" xml:space="preserve">
+    <value>下移</value>
+  </data>
+  <data name="InitialItemsDuplicate" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="InitialItemsOrderHint" xml:space="preserve">
+    <value>新建角色将按此顺序获发物品，优先发放指定槽位的物品。未指定槽位的物品将放入背包的首个空位。更改在保存后生效。</value>
+  </data>
+  <data name="InitialItemsSelectItemFirst" xml:space="preserve">
+    <value>请先选择物品；可用属性取决于所选物品。</value>
+  </data>
+  <data name="InitialItemsNone" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="InitialItemsDays" xml:space="preserve">
+    <value>天</value>
+  </data>
+  <data name="InitialItemsHours" xml:space="preserve">
+    <value>小时</value>
+  </data>
+  <data name="InitialItemsMinutes" xml:space="preserve">
+    <value>分钟</value>
+  </data>
+  <data name="InitialItemsPermanent" xml:space="preserve">
+    <value>永久</value>
+  </data>
+  <data name="InitialItemsPermanentHint" xml:space="preserve">
+    <value>0 表示物品不会过期。</value>
+  </data>
+  <data name="InitialItemsCantExpire" xml:space="preserve">
+    <value>该物品无法设置过期时间，将作为永久物品发放：与商城规则一致，只有可穿戴、非消耗品且过期后可丢弃或出售给 NPC 的物品才支持限时。</value>
+  </data>
+  <data name="Rival" xml:space="preserve">
+    <value>敌对战盟</value>
+  </data>
+  <data name="DisbandGuild" xml:space="preserve">
+    <value>解散战盟</value>
+  </data>
+  <data name="AddGuildToAlliance" xml:space="preserve">
+    <value>添加战盟至联盟</value>
+  </data>
+  <data name="FoundAllianceWithGuild" xml:space="preserve">
+    <value>与战盟建立联盟</value>
+  </data>
+  <data name="DissolveAlliance" xml:space="preserve">
+    <value>解散联盟</value>
+  </data>
+  <data name="LeaveAlliance" xml:space="preserve">
+    <value>退出联盟</value>
+  </data>
+  <data name="EndRivalry" xml:space="preserve">
+    <value>结束敌对</value>
+  </data>
+  <data name="GuildName" xml:space="preserve">
+    <value>战盟名称</value>
+  </data>
+  <data name="CharacterName" xml:space="preserve">
+    <value>角色名称</value>
+  </data>
+  <data name="AddMember" xml:space="preserve">
+    <value>添加成员</value>
+  </data>
+  <data name="MakeGuildMaster" xml:space="preserve">
+    <value>设为战盟盟主</value>
+  </data>
+  <data name="RemoveMember" xml:space="preserve">
+    <value>移除成员 {0}</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="MoreActions" xml:space="preserve">
+    <value>更多操作</value>
+  </data>
+  <data name="RestartGameServer" xml:space="preserve">
+    <value>重启</value>
+  </data>
+  <data name="ReloadConfiguration" xml:space="preserve">
+    <value>重新加载配置</value>
+  </data>
+  <data name="ReloadDropRules" xml:space="preserve">
+    <value>重新加载掉落规则</value>
+  </data>
+  <data name="PauseLogins" xml:space="preserve">
+    <value>暂停登录</value>
+  </data>
+  <data name="AllowLogins" xml:space="preserve">
+    <value>允许登录</value>
+  </data>
+  <data name="LoginsPaused" xml:space="preserve">
+    <value>已暂停登录</value>
+  </data>
+  <data name="RestartAllGameServersQuestion" xml:space="preserve">
+    <value>此操作将断开所有游戏服务器上的全部 {0} 名玩家连接。确定要继续吗？</value>
+  </data>
+  <data name="ItemSources" xml:space="preserve">
+    <value>物品来源</value>
+  </data>
+  <data name="ItemSourcesDescription" xml:space="preserve">
+    <value>查询物品的获取途径，以及怪物、宝箱或 NPC 提供的物品列表。概率按已保存的配置及掉落生成器规则计算，不包含进行中任务的掉落及玩家的掉率加成。</value>
+  </data>
+  <data name="ByItem" xml:space="preserve">
+    <value>按物品查询</value>
+  </data>
+  <data name="BySource" xml:space="preserve">
+    <value>按来源查询</value>
+  </data>
+  <data name="SearchItem" xml:space="preserve">
+    <value>搜索物品……</value>
+  </data>
+  <data name="SearchItemSource" xml:space="preserve">
+    <value>搜索怪物、地图、宝箱或 NPC……</value>
+  </data>
+  <data name="NoItemSources" xml:space="preserve">
+    <value>暂无提供该物品的来源。</value>
+  </data>
+  <data name="ItemSourceKind" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="ItemSource" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="EffectiveChance" xml:space="preserve">
+    <value>实际概率</value>
+  </data>
+  <data name="EffectiveChanceHint" xml:space="preserve">
+    <value>每次击杀、打开宝箱或获得奖励时至少掉落一件的概率。</value>
+  </data>
+  <data name="ChancePerRoll" xml:space="preserve">
+    <value>单次判定概率</value>
+  </data>
+  <data name="DropRolls" xml:space="preserve">
+    <value>判定次数</value>
+  </data>
+  <data name="IgnoredDropGroupsHint" xml:space="preserve">
+    <value>实际概率为 0% 的掉落组永远不会掉落，因为其他 100% 概率的掉落组已占满该怪物的掉落上限。请提高其最大掉落数量。</value>
+  </data>
+  <data name="ChancesNotComputable" xml:space="preserve">
+    <value>无法计算概率，因为有掉落组配置了无效的概率。</value>
+  </data>
+  <data name="ItemBox" xml:space="preserve">
+    <value>宝箱</value>
+  </data>
+  <data name="ItemBoxes" xml:space="preserve">
+    <value>宝箱</value>
+  </data>
+  <data name="Merchant" xml:space="preserve">
+    <value>商人</value>
+  </data>
+  <data name="CashShopSource" xml:space="preserve">
+    <value>商城</value>
+  </data>
+  <data name="CraftingResult" xml:space="preserve">
+    <value>合成</value>
+  </data>
+  <data name="CraftingIngredient" xml:space="preserve">
+    <value>合成材料</value>
+  </data>
+  <data name="QuestReward" xml:space="preserve">
+    <value>任务奖励</value>
+  </data>
+  <data name="MiniGameReward" xml:space="preserve">
+    <value>活动奖励</value>
+  </data>
+  <data name="CraftingRecipes" xml:space="preserve">
+    <value>合成配方</value>
+  </data>
+  <data name="CraftingRecipesDescription" xml:space="preserve">
+    <value>显示配方的价格、成功率及所需尝试次数。计算器使用基础成功率，未计入提升成功率的道具。</value>
+  </data>
+  <data name="Recipe" xml:space="preserve">
+    <value>配方</value>
+  </data>
+  <data name="RequiredItems" xml:space="preserve">
+    <value>所需物品</value>
+  </data>
+  <data name="CraftingResults" xml:space="preserve">
+    <value>产出物品</value>
+  </data>
+  <data name="BasePriceZen" xml:space="preserve">
+    <value>基础价格（金币）</value>
+  </data>
+  <data name="BaseSuccessRate" xml:space="preserve">
+    <value>基础成功率</value>
+  </data>
+  <data name="BaseSuccessRateHint" xml:space="preserve">
+    <value>游戏会在 0 到 99 之间生成随机数，小于等于成功率即判定成功，因此实际成功率会高出 1%，计算器已将其计入。</value>
+  </data>
+  <data name="RateByPrice" xml:space="preserve">
+    <value>按物品价格计算</value>
+  </data>
+  <data name="AverageAttempts" xml:space="preserve">
+    <value>平均尝试次数</value>
+  </data>
+  <data name="TargetProbability" xml:space="preserve">
+    <value>目标概率</value>
+  </data>
+  <data name="TargetProbabilityHint" xml:space="preserve">
+    <value>在计划尝试次数内至少成功一次的概率。</value>
+  </data>
+  <data name="AttemptsForTarget" xml:space="preserve">
+    <value>达到 {0}% 所需次数</value>
+  </data>
+  <data name="CostsForTarget" xml:space="preserve">
+    <value>所需金币</value>
+  </data>
+  <data name="CostsForTargetHint" xml:space="preserve">
+    <value>不包含所需材料的价值。</value>
+  </data>
+  <data name="WarpsDescription" xml:space="preserve">
+    <value>游戏内传送列表（M 键）中各传送点的价格与所需等级。</value>
+  </data>
+  <data name="PriceZen" xml:space="preserve">
+    <value>价格（金币）</value>
+  </data>
+  <data name="RequiredLevel" xml:space="preserve">
+    <value>所需等级</value>
+  </data>
+  <data name="NotSelectable" xml:space="preserve">
+    <value>不可选</value>
+  </data>
+  <data name="RealChance" xml:space="preserve">
+    <value>实际概率</value>
+  </data>
+  <data name="RealChanceHint" xml:space="preserve">
+    <value>相同来源物品等级的掉落组共用一次判定。若它们的概率之和超过 100%，概率最高的掉落组被选中的频率会降低。</value>
+  </data>
+  <data name="MaximumItemLevelHint" xml:space="preserve">
+    <value>如果高于物品等级，掉落物品的等级会在两者之间随机。不适用于任务和活动。</value>
+  </data>
+  <data name="ChangesAffect" xml:space="preserve">
+    <value>影响范围</value>
+  </data>
+  <data name="NothingUsesDropGroup" xml:space="preserve">
+    <value>没有任何内容使用此掉落组。</value>
+  </data>
+  <data name="DropChangeReview" xml:space="preserve">
+    <value>这些更改会影响哪些内容？</value>
+  </data>
+  <data name="DropChangeReviewDescription" xml:space="preserve">
+    <value>你修改了以下掉落组。所有引用这些掉落组的内容都会受到影响。</value>
+  </data>
+  <data name="DeleteUnusedDropGroups" xml:space="preserve">
+    <value>删除未使用的掉落组</value>
+  </data>
+  <data name="NoUnusedDropGroups" xml:space="preserve">
+    <value>没有未使用的掉落组。</value>
+  </data>
+  <data name="DeleteUnusedDropGroupsQuestion" xml:space="preserve">
+    <value>确定要删除未被任何地图、怪物、任务、活动、插件或角色使用的 {0} 个掉落组吗？{1}</value>
+  </data>
+  <data name="AllWarpSettings" xml:space="preserve">
+    <value>全部设置</value>
+  </data>
+  <data name="Compensation" xml:space="preserve">
+    <value>补偿发放</value>
+  </data>
+  <data name="CompensationDescription" xml:space="preserve">
+    <value>一次性向多名玩家发放金币、物品或商城币，无论玩家是否在线。</value>
+  </data>
+  <data name="Campaign" xml:space="preserve">
+    <value>发放活动</value>
+  </data>
+  <data name="Campaigns" xml:space="preserve">
+    <value>发放活动</value>
+  </data>
+  <data name="CampaignHint" xml:space="preserve">
+    <value>同一活动下每位玩家不会重复领取奖励。使用相同名称可为遗漏的接收者补发；发放其他奖励请使用新名称。</value>
+  </data>
+  <data name="Gift" xml:space="preserve">
+    <value>奖励</value>
+  </data>
+  <data name="AmountPerRecipient" xml:space="preserve">
+    <value>每人数量</value>
+  </data>
+  <data name="Recipients" xml:space="preserve">
+    <value>接收者</value>
+  </data>
+  <data name="Recipient" xml:space="preserve">
+    <value>接收者</value>
+  </data>
+  <data name="CharacterNames" xml:space="preserve">
+    <value>角色名</value>
+  </data>
+  <data name="LoginNames" xml:space="preserve">
+    <value>账号登录名</value>
+  </data>
+  <data name="InsertOnlineCharacters" xml:space="preserve">
+    <value>填入在线角色</value>
+  </data>
+  <data name="RecipientsHint" xml:space="preserve">
+    <value>每行一个名称，或使用逗号/空格分隔。金币和物品会发放至角色背包，商城币会发放至对应账号。</value>
+  </data>
+  <data name="RecipientsAccountHint" xml:space="preserve">
+    <value>每行一个名称，或使用逗号/空格分隔。若账号有在线角色则发给在线角色，否则发给经验最高的角色。</value>
+  </data>
+  <data name="CheckRecipients" xml:space="preserve">
+    <value>检查接收者</value>
+  </data>
+  <data name="SendingGifts" xml:space="preserve">
+    <value>正在发放奖励，请保持此页面打开。</value>
+  </data>
+  <data name="CompensationReview" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="CompensationResult" xml:space="preserve">
+    <value>结果</value>
+  </data>
+  <data name="SendGiftTo" xml:space="preserve">
+    <value>向 {1} 名接收者发放 {0}</value>
+  </data>
+  <data name="GiftReady" xml:space="preserve">
+    <value>待发放</value>
+  </data>
+  <data name="GiftDelivered" xml:space="preserve">
+    <value>已发放</value>
+  </data>
+  <data name="GiftAlreadyHandled" xml:space="preserve">
+    <value>已发过</value>
+  </data>
+  <data name="GiftFailed" xml:space="preserve">
+    <value>发放失败</value>
+  </data>
+  <data name="GiftUnclear" xml:space="preserve">
+    <value>状态未知</value>
+  </data>
+  <data name="RecipientNotFound" xml:space="preserve">
+    <value>未找到</value>
+  </data>
+  <data name="RecipientAmbiguous" xml:space="preserve">
+    <value>存在重名歧义：请检查大小写</value>
+  </data>
+  <data name="NoCampaigns" xml:space="preserve">
+    <value>尚无发放记录。</value>
+  </data>
+  <data name="LastSent" xml:space="preserve">
+    <value>上次发放时间</value>
+  </data>
+  <data name="HasGift" xml:space="preserve">
+    <value>已持有奖励</value>
+  </data>
+  <data name="AllowRetry" xml:space="preserve">
+    <value>允许重试</value>
+  </data>
+  <data name="NobodyOnline" xml:space="preserve">
+    <value>当前没有在线玩家。</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="Zen" xml:space="preserve">
+    <value>金币</value>
+  </data>
+  <data name="DropGroupIsDeleted" xml:space="preserve">
+    <value>将被删除</value>
+  </data>
+  <data name="Economy" xml:space="preserve">
+    <value>经济统计</value>
+  </data>
+  <data name="EconomyDescription" xml:space="preserve">
+    <value>统计所有玩家最近一次保存的金币与物品数据（不包含机器人和模板账号）。</value>
+  </data>
+  <data name="ZenAndJewels" xml:space="preserve">
+    <value>金币与宝石</value>
+  </data>
+  <data name="WhoHasItem" xml:space="preserve">
+    <value>物品持有查询</value>
+  </data>
+  <data name="Duplicates" xml:space="preserve">
+    <value>重复物品排查</value>
+  </data>
+  <data name="FoundItems" xml:space="preserve">
+    <value>找到物品：{0:N0}</value>
+  </data>
+  <data name="TotalPieces" xml:space="preserve">
+    <value>共 {0:N0} 件</value>
+  </data>
+  <data name="StoragePlace" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="WaitingForSpace" xml:space="preserve">
+    <value>等待空位</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="DuplicatesDescription" xml:space="preserve">
+    <value>查找同时出现在多处的物品，以及属性完全相同的卓越、套装、镶嵌和强化物品。属性相同仅作提示而非确证：属性条目越少，巧合的概率越高。</value>
+  </data>
+  <data name="MinimumOptions" xml:space="preserve">
+    <value>最少属性条数</value>
+  </data>
+  <data name="SearchDuplicates" xml:space="preserve">
+    <value>查找重复物品</value>
+  </data>
+  <data name="ItemsInSeveralPlaces" xml:space="preserve">
+    <value>多处出现的物品</value>
+  </data>
+  <data name="IdenticalRareItems" xml:space="preserve">
+    <value>属性相同的稀有物品</value>
+  </data>
+  <data name="FirstGroupsOf" xml:space="preserve">
+    <value>当前显示前 {0:N0} 组，共 {1:N0} 组。</value>
+  </data>
+  <data name="GroupsFound" xml:space="preserve">
+    <value>找到分组：{0:N0}</value>
+  </data>
+  <data name="TotalZen" xml:space="preserve">
+    <value>金币总量</value>
+  </data>
+  <data name="ZenInInventories" xml:space="preserve">
+    <value>背包内金币</value>
+  </data>
+  <data name="ZenInVaults" xml:space="preserve">
+    <value>仓库内金币</value>
+  </data>
+  <data name="CharacterCount" xml:space="preserve">
+    <value>{0:N0} 个角色</value>
+  </data>
+  <data name="AccountCount" xml:space="preserve">
+    <value>{0:N0} 个账号</value>
+  </data>
+  <data name="Jewels" xml:space="preserve">
+    <value>宝石</value>
+  </data>
+  <data name="Trend" xml:space="preserve">
+    <value>趋势</value>
+  </data>
+  <data name="ShownValue" xml:space="preserve">
+    <value>显示指标</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>周期</value>
+  </data>
+  <data name="ShowAsTable" xml:space="preserve">
+    <value>以表格显示</value>
+  </data>
+  <data name="TrendNeedsSamples" xml:space="preserve">
+    <value>累计至少两天的统计数据后即可显示趋势（每天记录一次）。</value>
+  </data>
+  <data name="TrendDescription" xml:space="preserve">
+    <value>{0}：从 {2:d} 的 {1} 变化至 {4:d} 的 {3}</value>
+  </data>
+  <data name="ReportIsPartial" xml:space="preserve">
+    <value>此报表数据不完整。</value>
+  </data>
+  <data name="ItemsWithoutOwner" xml:space="preserve">
+    <value>数据库中有 {0:N0} 件物品不属于任何角色或仓库，已忽略。</value>
+  </data>
+  <data name="ItemsWithoutDefinition" xml:space="preserve">
+    <value>玩家有 {0:N0} 件物品缺少物品定义，已忽略。</value>
+  </data>
+  <data name="ItemsWithIncompleteOptions" xml:space="preserve">
+    <value>玩家有 {0:N0} 件物品包含已不存在的属性，无法与其他物品对比。</value>
+  </data>
+  <data name="GlobalSearchPlaceholder" xml:space="preserve">
+    <value>搜索页面、账号、角色、战盟和物品……</value>
+  </data>
+  <data name="GlobalSearchNoResults" xml:space="preserve">
+    <value>未找到结果。</value>
+  </data>
+  <data name="GlobalSearchIncomplete" xml:space="preserve">
+    <value>无法搜索账号、角色、战盟和物品。</value>
+  </data>
+  <data name="Pages" xml:space="preserve">
+    <value>页面</value>
+  </data>
+  <data name="Characters" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="SessionEndsSoon" xml:space="preserve">
+    <value>登录会话将在 {0} 分钟后过期。</value>
+  </data>
+  <data name="SessionEndsSoonHint" xml:space="preserve">
+    <value>请保持登录状态，或先保存你的更改。</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>登录会话已过期。</value>
+  </data>
+  <data name="SessionEndedHint" xml:space="preserve">
+    <value>你仍可保存当前页面的更改，但在刷新页面前请重新登录。</value>
+  </data>
+  <data name="SessionExtendFailed" xml:space="preserve">
+    <value>会话续期失败，请重试。</value>
+  </data>
+  <data name="StaySignedIn" xml:space="preserve">
+    <value>保持登录</value>
+  </data>
+  <data name="SignInNewTab" xml:space="preserve">
+    <value>在新标签页登录</value>
+  </data>
+  <data name="EconomyCountedAt" xml:space="preserve">
+    <value>统计时间：{0:g}（UTC）</value>
+  </data>
+  <data name="FirstItemsOf" xml:space="preserve">
+    <value>当前显示前 {0:N0} 件，共 {1:N0} 件。</value>
+  </data>
+  <data name="GlobalSearchConfigurationIncomplete" xml:space="preserve">
+    <value>无法搜索游戏配置。</value>
+  </data>
+  <data name="LeaderboardLevel" xml:space="preserve">
+    <value>等级</value>
+  </data>
+  <data name="LeaderboardAllLevels" xml:space="preserve">
+    <value>所有等级</value>
+  </data>
+  <data name="LeaderboardLevelNumber" xml:space="preserve">
+    <value>等级 {0}</value>
+  </data>
+  <data name="CurrentValue" xml:space="preserve">
+    <value>当前值</value>
+  </data>
+  <data name="NewValue" xml:space="preserve">
+    <value>新值</value>
+  </data>
+  <data name="ShowChanges" xml:space="preserve">
+    <value>显示更改</value>
+  </data>
+  <data name="HideChanges" xml:space="preserve">
+    <value>隐藏更改</value>
+  </data>
+  <data name="ChangeAdded" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="ChangeRemoved" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="WithRelatedEntries" xml:space="preserve">
+    <value>含 {0} 条关联记录</value>
+  </data>
+  <data name="ShowAllChangedObjects" xml:space="preserve">
+    <value>显示全部 {0} 个已变更对象</value>
+  </data>
+  <data name="UpdateChangesNothing" xml:space="preserve">
+    <value>此更新不会对当前配置造成任何更改。</value>
+  </data>
+  <data name="UncheckValuesToKeep" xml:space="preserve">
+    <value>取消勾选不想被此更新覆盖的字段。</value>
+  </data>
+  <data name="ChangesCannotBeDetermined" xml:space="preserve">
+    <value>无法确定具体变更内容。</value>
+  </data>
+  <data name="RequiredUpdates" xml:space="preserve">
+    <value>必需更新</value>
+  </data>
+  <data name="OptionalUpdates" xml:space="preserve">
+    <value>可选更新</value>
+  </data>
+  <data name="OptionalUpdatesDescription" xml:space="preserve">
+    <value>没有这些更新服务器也可正常运行。你可以预览其更改，选择保留部分原值或跳过整个更新。</value>
+  </data>
+  <data name="SkipUpdate" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="UpdateNeededBy" xml:space="preserve">
+    <value>依赖方：{0}</value>
+  </data>
+  <data name="SkipUpdateDescription" xml:space="preserve">
+    <value>在此更新发布新版本前不再提示。</value>
+  </data>
+  <data name="SkippedUpdates" xml:space="preserve">
+    <value>已跳过的更新（{0}）</value>
+  </data>
+  <data name="SkippedUpdatesDescription" xml:space="preserve">
+    <value>你已选择不应用这些更新。</value>
+  </data>
+  <data name="OfferAgain" xml:space="preserve">
+    <value>重新显示</value>
+  </data>
+  <data name="ByteCount" xml:space="preserve">
+    <value>{0} 字节</value>
+  </data>
+  <data name="AppliedUpdates" xml:space="preserve">
+    <value>已应用更新：{0}。请重启服务器进程以使更改生效。</value>
+  </data>
+  <data name="Inbox" xml:space="preserve">
+    <value>收件箱</value>
+  </data>
+  <data name="GiftInInbox" xml:space="preserve">
+    <value>已在收件箱中</value>
+  </data>
+  <data name="PricePreview" xml:space="preserve">
+    <value>价格预览</value>
+  </data>
+  <data name="PriceClientNote" xml:space="preserve">
+    <value>游戏客户端会自行计算商人窗口中显示的价格，因此可能仍显示旧价格。服务器实际收取和支付的价格以此预览为准。</value>
+  </data>
+  <data name="PricePreviewDescription" xml:space="preserve">
+    <value>基于无属性且满耐久度的物品计算，不含攻城战税收。包含未保存的更改。</value>
+  </data>
+  <data name="PricePreviewNoItems" xml:space="preserve">
+    <value>目前没有物品使用此价格定义。</value>
+  </data>
+  <data name="PricePreviewQuantity" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="PricePreviewError" xml:space="preserve">
+    <value>无法计算公式。请检查语法、变量名称，并确保结果未超出数值范围。</value>
+  </data>
+  <data name="PriceCharged" xml:space="preserve">
+    <value>玩家买入价</value>
+  </data>
+  <data name="PricePaid" xml:space="preserve">
+    <value>玩家卖出价</value>
+  </data>
+  <data name="PriceSource" xml:space="preserve">
+    <value>基础价格来源</value>
+  </data>
+  <data name="PriceSourceFixed" xml:space="preserve">
+    <value>固定价格</value>
+  </data>
+  <data name="PriceSourceFormula" xml:space="preserve">
+    <value>公式</value>
+  </data>
+  <data name="PriceSourceAutomatic" xml:space="preserve">
+    <value>装备价格</value>
+  </data>
+  <data name="PricePurchaseRefused" xml:space="preserve">
+    <value>禁止购买</value>
+  </data>
 </root>
