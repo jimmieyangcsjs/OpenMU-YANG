@@ -162,8 +162,12 @@ dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~Translat
 
 ### 4. 部署到既有生产数据库时的注意事项
 
-1. 备份 PostgreSQL 数据库后再启动新版服务端（启动时会自动执行 `AddCharacterActiveEffects` 建表迁移）。
-2. 进入管理后台 → **更新（Updates）**，按需勾选并应用：
+1. 确认在服务端 fork 目录 `/opt/OpenMU-YANG`（`origin` 指向 `jimmieyangcsjs/OpenMU-YANG.git`，而非上游 `/opt/mu`）拉取代码并构建镜像（保留 `/opt/mu/patches` 给客户端登录器补丁挂载）：
+   ```bash
+   cd /opt/OpenMU-YANG && git remote -v && git pull origin master && docker build -f src/Startup/Dockerfile -t openmu-local:latest src
+   ```
+2. 备份 PostgreSQL 数据库后再启动/重建新版 `openmu-server` 容器（启动时会自动执行 `AddCharacterActiveEffects` 建表迁移）。
+3. 进入管理后台 → **更新（Updates）**，按需勾选并应用：
    - **保留死亡后的卷轴/樱花/南瓜灯 Buff**（`DisableConsumableBuffStopByDeathUpdatePlugIn`）
    - **启用简体中文角色名支持**（`EnableChineseCharacterNamesUpdatePlugIn`）
-3. 已有数据库里已落库的定期任务插件（血色城堡 / 赤色要塞 / 恶魔广场 / 幻影寺院 / 坎特鲁 / 欢乐时光）的公告文本在管理后台插件配置中直接改成中文或 `英文||zh-CN=中文` 即可生效。
+4. 已有数据库里已落库的定期任务插件（血色城堡 / 赤色要塞 / 恶魔广场 / 幻影寺院 / 坎特鲁 / 欢乐时光）的公告文本在管理后台插件配置中直接改成中文或 `英文||zh-CN=中文` 即可生效。

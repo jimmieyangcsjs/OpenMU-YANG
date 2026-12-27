@@ -5,7 +5,8 @@
 - 上游原始说明：[docs/UPSTREAM_README.md](docs/UPSTREAM_README.md)
 - 修改归档与上游合并 SOP：[docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)
 - 最新版本更新记录：[docs/CHANGELOG-2026-12-27.md](docs/CHANGELOG-2026-12-27.md)
-- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)（当前 **`v1.0.4`**）
+- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)（当前 **`v1.0.5`**，界面货币统一显示为 `小霸王币`）
+- 配套玩家门户与兑换中心：[openmu-portal](https://github.com/jimmieyangcsjs/openmu-portal)
 
 ---
 
@@ -21,12 +22,14 @@
 - 新增 `src/GameLogic/ForkSupport/ConsumableBuffProductDelivery.cs`，支持 X 店限时消耗品 Buff（印章、卷轴、光环、樱花、南瓜灯等）按商品 `Duration`（如真单次 7 天 / 30 天）直接从商城仓库激活并持久化；同类叠加续期，同 `SubType` 异类替换。
 - 严格筛选范围：仅持久化 `StopByDeath = false && SendDuration = true` 的**道具消耗型 Buff**（印章、卷轴、光环、秘药、樱花、南瓜灯、护符等）；普通技能 Buff、异常状态与 GM 标记仍保持纯内存态。
 
-### 3. 17 种常用消耗品 Buff 死亡保留（`StopByDeath = false`）
+### 3. 17 种常用消耗品 Buff 死亡保留（`StopByDeath = false`）与复活/切图自动重发
 - 新初始化数据库直接默认 `StopByDeath = false`：
   - **9 种卷轴**：迅捷 / 防御 / 愤怒 / 魔力 / 生命 / 魔法 / 战斗 / 力量 / 治愈卷轴（`14/72~77, 97, 98, 140`）
   - **3 种樱花道具**：樱花酒 / 樱花糕 / 樱花花瓣（`14/85~87`）
   - **5 种南瓜灯道具**：祝福 / 愤怒 / 呐喊 / 食物 / 饮料（`14/46~50`）
 - 提供幂等可选更新插件 `DisableConsumableBuffStopByDeathUpdatePlugIn`，既有数据库可在后台一键生效。
+- 新增 `ActiveEffectPersistence.ResendActiveEffectsAsync(Player)`，并在 `PlayerMapTransitions` 的复活与切图就绪点各留 1 行钩子：解决 MuMain 在 `ReceiveRevival` / `ReceiveJoinMapServer` 内调用 `CreateCharacterPointer` → `g_CharacterClearBuff` 清空 `m_BuffMap` 导致客户端印章/卷轴/光环图标消失的问题（无需更新客户端，服务端更新即刻生效）。
+- 注：按 Season 6 原版规则，晋升/财富/维持/治愈/大师晋升/大师财富之印共享 `SubType = 24`，使用同类新印章会顶替旧印章（互斥替换，非死亡清除）。
 
 ### 4. 全量简体中文（`zh-CN`）服务端汉化
 - 补齐 `PlayerMessage.zh-CN.resx`（游戏内公告、活动提示、命令反馈、决斗/家族/转生/攻城战/狼魂要塞/坎特鲁/冰霜之城等）全部 **355** 条缺失翻译（**417/417**）。
@@ -39,6 +42,27 @@
   - 在服务端统一校验固定宽度 UTF-8 封包字节上限（**角色名 ≤ 10 字节，最多 3 个汉字；战盟名 ≤ 8 字节，最多 2 个汉字**）并拦截截断产生的 `\uFFFD`，防止乱码脏数据入库。
   - 修复账号存储 `"zh"` 时 `.NET ResourceManager` 无法自动加载 `zh-CN.resx` 的问题，统一解析 `"zh"` / `"zh-CN"` → 具体文化 `zh-CN`（覆盖玩家进场与管理后台补偿邮件）。
 - 提供幂等可选更新插件 `EnableChineseCharacterNamesUpdatePlugIn`，仅升级上游默认纯英文正则，不覆盖管理员自定义规则。
+
+---
+
+## 生产服务器部署与镜像更新
+
+> **目录约定（请勿混淆）：**
+> - **服务端 Fork 源码与镜像构建目录**：`/opt/OpenMU-YANG`（`origin` 指向 `jimmieyangcsjs/OpenMU-YANG.git`）
+> - **客户端登录器补丁目录**：`/opt/mu/patches`（仅用于 `openmu-portal` 只读挂载 `/opt/mu/patches:/patches:ro`，**切勿删除**）
+> - **注意**：`/opt/mu` 根目录指向的是**上游原版** `MUnique/OpenMU.git`，**不要**在 `/opt/mu` 下执行 `git pull` 或构建 `openmu-local:latest`。
+
+```bash
+# 1) 进入服务端 fork 目录，核对 origin 后拉取最新代码并重建镜像
+cd /opt/OpenMU-YANG && git remote -v && git pull origin master && docker build -f src/Startup/Dockerfile -t openmu-local:latest src
+```
+
+2) 构建完成后，在 Portainer 中对 `openmu-server` 堆栈执行 **Update / Recreate**（重启容器以加载新镜像与缓存配置）。
+
+> 若需首次克隆到 `/opt/OpenMU-YANG`（国内网络可按需加代理前缀）：
+> ```bash
+> git clone https://github.com/jimmieyangcsjs/OpenMU-YANG.git /opt/OpenMU-YANG
+> ```
 
 ---
 
@@ -58,7 +82,7 @@ dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~Translat
 
 ## 版本更新记录
 
-- **2026-12-27（`c61042b3..9dce800f`）**：详见 [docs/CHANGELOG-2026-12-27.md](docs/CHANGELOG-2026-12-27.md)——完成全量 `zh-CN` 汉化、解除 Buff 24.85 天定时器溢出、新增 `CharacterActiveEffect` 持久化、17 种 Buff 死亡保留、原生简体中文角色/战盟名与 `zh` → `zh-CN` 映射、X 店真单次 7天/30天 `ConsumableBuffProductDelivery` 直发。
+- **2026-12-27（`c61042b3..532e90c0`）**：详见 [docs/CHANGELOG-2026-12-27.md](docs/CHANGELOG-2026-12-27.md)——完成全量 `zh-CN` 汉化、解除 Buff 24.85 天定时器溢出、新增 `CharacterActiveEffect` 持久化、17 种 Buff 死亡保留、复活/切图自动重发存活 Buff、原生简体中文角色/战盟名与 `zh` → `zh-CN` 映射、X 店真单次 7天/30天 `ConsumableBuffProductDelivery` 直发。
 
 > **运维提醒**：Season 6 协议角色名字段固定 **10 字节 UTF-8**（最多 3 个汉字），请勿在管理后台直接填入 > 10 字节的角色名，否则会导致对应账号拉取角色列表时抛出 `ArgumentException`。
 
