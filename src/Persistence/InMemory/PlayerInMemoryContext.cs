@@ -224,6 +224,20 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
     }
 
     /// <inheritdoc />
+    // OpenMU-YANG: In-memory lookup for persistent consumable buffs.
+    public async ValueTask<IReadOnlyList<DataModel.Entities.CharacterActiveEffect>> GetCharacterActiveEffectsAsync(
+        Guid characterId,
+        CancellationToken cancellationToken = default)
+    {
+        var effects = await this.Provider.GetRepository<CharacterActiveEffect>()
+            .GetAllAsync(cancellationToken)
+            .ConfigureAwait(false);
+        return effects
+            .Where(effect => effect.CharacterId == characterId)
+            .ToList();
+    }
+
+    /// <inheritdoc />
     public async ValueTask<IReadOnlyList<DataModel.Entities.InboxEntry>> GetUnclaimedInboxEntriesAsync(
         Guid characterId,
         CancellationToken cancellationToken = default)

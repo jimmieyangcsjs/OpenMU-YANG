@@ -65,7 +65,17 @@ internal sealed class PlayerPersistence
         }
 
         return await this.RunExclusiveAsync(
-            () => this._player.PersistenceContext.SaveChangesAsync(cancellationToken),
+            async () =>
+            {
+                // OpenMU-YANG: Keep persistent consumable buffs saved during periodic progress saves.
+                if (this._player.SelectedCharacter is not null
+                    && this._player.PlayerState.CurrentState == PlayerState.EnteredWorld)
+                {
+                    await ForkSupport.ActiveEffectPersistence.StageSaveAsync(this._player, cancellationToken).ConfigureAwait(false);
+                }
+
+                return await this._player.PersistenceContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+            },
             cancellationToken).ConfigureAwait(false);
     }
 

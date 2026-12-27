@@ -103,6 +103,93 @@ public class MagicEffectTimerTests
         }
     }
 
+    /// <summary>
+    /// Effects lasting longer than 24.85 days (<see cref="int.MaxValue"/> milliseconds) do not overflow the timer.
+    /// </summary>
+    [Test]
+    public async Task ThirtyDayDurationDoesNotOverflowAsync()
+    {
+        var duration = TimeSpan.FromDays(30);
+        var effect = new MagicEffect(duration, new MagicEffectDefinition());
+        try
+        {
+            Assert.That(effect.TimeLeft, Is.InRange(duration - TimeSpan.FromSeconds(5), duration));
+        }
+        finally
+        {
+            await effect.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Decreasing and resetting a multi-segment long duration keeps accurate remaining time.
+    /// </summary>
+    [Test]
+    public async Task SixtyDayDurationDecreaseAndResetAsync()
+    {
+        var duration = TimeSpan.FromDays(60);
+        var effect = new MagicEffect(duration, new MagicEffectDefinition());
+        try
+        {
+            effect.DecreaseTimer((int)TimeSpan.FromDays(20).TotalSeconds);
+            Assert.That(effect.TimeLeft, Is.InRange(TimeSpan.FromDays(40) - TimeSpan.FromSeconds(5), TimeSpan.FromDays(40)));
+
+            effect.DecreaseTimer((int)TimeSpan.FromDays(35).TotalSeconds);
+            Assert.That(effect.TimeLeft, Is.InRange(TimeSpan.FromDays(5) - TimeSpan.FromSeconds(5), TimeSpan.FromDays(5)));
+
+            effect.ResetTimer();
+            Assert.That(effect.TimeLeft, Is.InRange(duration - TimeSpan.FromSeconds(5), duration));
+        }
+        finally
+        {
+            await effect.DisposeAsync().ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Short-duration effects still time out and raise <see cref="MagicEffect.EffectTimeOut"/>.
+    /// </summary>
+    [Test]
+    public async Task ShortDurationTimesOutAsync()
+    {
+        var timedOut = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var effect = new MagicEffect(TimeSpan.FromMilliseconds(120), new MagicEffectDefinition());
+        effect.EffectTimeOut += _ =>
+        {
+            timedOut.TrySetResult(true);
+            return ValueTask.CompletedTask;
+        };
+
+        var completed = await Task.WhenAny(timedOut.Task, Task.Delay(TimeSpan.FromSeconds(5))).ConfigureAwait(false);
+        Assert.That(completed, Is.SameAs(timedOut.Task));
+        Assert.That(effect.TimeLeft, Is.EqualTo(TimeSpan.Zero));
+    }
+
+    /// <summary>
+    /// Effects whose duration exceeds the maximum timer segment re-arm until the full duration elapses.
+    /// </summary>
+    [Test]
+    public async Task SegmentedTimerRearmsUntilFullDurationElapsesAsync()
+    {
+        var timedOut = new TaskCompletionSource<TimeSpan>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+        var effect = new MagicEffect(
+            TimeSpan.FromMilliseconds(280),
+            new MagicEffectDefinition(),
+            maxTimerDelay: TimeSpan.FromMilliseconds(80));
+        effect.EffectTimeOut += _ =>
+        {
+            timedOut.TrySetResult(stopwatch.Elapsed);
+            return ValueTask.CompletedTask;
+        };
+
+        var completed = await Task.WhenAny(timedOut.Task, Task.Delay(TimeSpan.FromSeconds(5))).ConfigureAwait(false);
+        Assert.That(completed, Is.SameAs(timedOut.Task));
+        var elapsed = await timedOut.Task.ConfigureAwait(false);
+        Assert.That(elapsed, Is.GreaterThanOrEqualTo(TimeSpan.FromMilliseconds(240)));
+        Assert.That(effect.TimeLeft, Is.EqualTo(TimeSpan.Zero));
+    }
+
     private static MagicEffect CreateEffect(short id, AttributeDefinition target)
     {
         return new MagicEffect(

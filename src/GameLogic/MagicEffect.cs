@@ -15,8 +15,12 @@ using MUnique.OpenMU.PlugIns;
 /// </summary>
 public class MagicEffect : AsyncDisposable
 {
+    // OpenMU-YANG: Segment timers at int.MaxValue ms (~24.85 days) to support 30-day+ buffs.
+    private static readonly TimeSpan MaxTimerDelay = TimeSpan.FromMilliseconds(int.MaxValue);
+
     private readonly Timer _finishTimer;
     private readonly Lock _timerSync = new();
+    private readonly TimeSpan _maxTimerDelay;
     private long _finishAtTimestamp;
 
     /// <summary>
@@ -42,12 +46,28 @@ public class MagicEffect : AsyncDisposable
     /// <param name="definition">The definition.</param>
     /// <param name="powerUps">The power ups.</param>
     public MagicEffect(TimeSpan duration, MagicEffectDefinition definition, params ElementWithTarget[] powerUps)
+        : this(duration, definition, MaxTimerDelay, powerUps)
     {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MagicEffect"/> class with a configurable maximum timer segment delay.
+    /// </summary>
+    /// <param name="duration">The duration.</param>
+    /// <param name="definition">The definition.</param>
+    /// <param name="maxTimerDelay">The maximum delay passed to the underlying <see cref="Timer"/> per arm.</param>
+    /// <param name="powerUps">The power ups.</param>
+    internal MagicEffect(TimeSpan duration, MagicEffectDefinition definition, TimeSpan maxTimerDelay, params ElementWithTarget[] powerUps)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(maxTimerDelay, TimeSpan.Zero);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(maxTimerDelay, MaxTimerDelay);
+
         this.PowerUpElements = powerUps;
         this.Definition = definition;
         this.Duration = duration;
+        this._maxTimerDelay = maxTimerDelay;
         this._finishAtTimestamp = GetTimestampAfter(duration);
-        this._finishTimer = new Timer(this.OnTimerTimeout, null, (int)this.Duration.TotalMilliseconds, Timeout.Infinite);
+        this._finishTimer = new Timer(this.OnTimerTimeout, null, GetTimerDelayMilliseconds(duration, maxTimerDelay), Timeout.Infinite);
     }
 
     /// <summary>
@@ -157,7 +177,38 @@ public class MagicEffect : AsyncDisposable
 
     private static long GetTimestampAfter(TimeSpan duration)
     {
-        return Stopwatch.GetTimestamp() + (long)(duration.TotalSeconds * Stopwatch.Frequency);
+        var now = Stopwatch.GetTimestamp();
+        if (duration <= TimeSpan.Zero)
+        {
+            return now;
+        }
+
+        var ticks = duration.TotalSeconds * Stopwatch.Frequency;
+        var maxDelta = (double)(long.MaxValue - now);
+        return now + (long)Math.Min(ticks, maxDelta);
+    }
+
+    private static int GetTimerDelayMilliseconds(TimeSpan remaining, TimeSpan maxTimerDelay)
+    {
+        if (remaining <= TimeSpan.Zero)
+        {
+            return 0;
+        }
+
+        if (remaining >= maxTimerDelay)
+        {
+            return (int)Math.Floor(maxTimerDelay.TotalMilliseconds);
+        }
+
+        return (int)Math.Ceiling(remaining.TotalMilliseconds);
+    }
+
+    private TimeSpan GetRemainingTime()
+    {
+        var remainingTicks = Interlocked.Read(ref this._finishAtTimestamp) - Stopwatch.GetTimestamp();
+        return remainingTicks > 0
+            ? TimeSpan.FromSeconds((double)remainingTicks / Stopwatch.Frequency)
+            : TimeSpan.Zero;
     }
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "VSTHRD100:Avoid async void methods", Justification = "Catching all Exceptions.")]
@@ -165,7 +216,27 @@ public class MagicEffect : AsyncDisposable
     {
         try
         {
+            lock (this._timerSync)
+            {
+                if (this.IsDisposed || this.IsDisposing)
+                {
+                    return;
+                }
+
+                var remaining = this.GetRemainingTime();
+                if (remaining > TimeSpan.Zero)
+                {
+                    // Re-arm the next segment for durations exceeding int.MaxValue ms (~24.85 days).
+                    this._finishTimer.Change(GetTimerDelayMilliseconds(remaining, this._maxTimerDelay), Timeout.Infinite);
+                    return;
+                }
+            }
+
             await this.DisposeAsync().ConfigureAwait(false);
+        }
+        catch (ObjectDisposedException)
+        {
+            // Timer disposed concurrently during teardown.
         }
         catch (Exception ex)
         {
@@ -196,7 +267,7 @@ public class MagicEffect : AsyncDisposable
     private void ChangeTimer(TimeSpan duration)
     {
         Interlocked.Exchange(ref this._finishAtTimestamp, GetTimestampAfter(duration));
-        this._finishTimer.Change((int)duration.TotalMilliseconds, Timeout.Infinite);
+        this._finishTimer.Change(GetTimerDelayMilliseconds(duration, this._maxTimerDelay), Timeout.Infinite);
     }
 
     /// <summary>

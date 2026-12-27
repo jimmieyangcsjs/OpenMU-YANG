@@ -75,6 +75,7 @@ internal sealed class BasicModelConverter
             CastleSiegeUpgradeDefinition value => this.Convert(value),
             CastleSiegeZoneDefinition value => this.Convert(value),
             Character value => this.Convert(value),
+            CharacterActiveEffect value => this.Convert(value),
             CharacterClass value => this.Convert(value),
             CharacterQuestState value => this.Convert(value),
             ChatServerDefinition value => this.Convert(value),
@@ -892,6 +893,23 @@ internal sealed class BasicModelConverter
             }
         }
 
+        return target;
+    }
+
+    private BasicModel.CharacterActiveEffect Convert(CharacterActiveEffect source)
+    {
+        if (this._converted.TryGetValue(source, out var converted))
+        {
+            return (BasicModel.CharacterActiveEffect)converted;
+        }
+
+        var target = new BasicModel.CharacterActiveEffect();
+        this._converted.Add(source, target);
+        target.Id = source.Id;
+        target.CharacterId = source.CharacterId;
+        target.MagicEffectNumber = source.MagicEffectNumber;
+        target.ExpiresAt = source.ExpiresAt;
+        target.InitialDurationSeconds = source.InitialDurationSeconds;
         return target;
     }
 

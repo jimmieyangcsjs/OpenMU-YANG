@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForAccountCo
     public partial class AccountContextModel
     {
         private AccountContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("5e1ee018-08cd-4b44-a911-f042f0cb42fc"), entityTypeCount: 52)
+            : base(skipDetectChanges: false, modelId: new Guid("487288ee-aeba-40f3-9945-2017ddf2981b"), entityTypeCount: 53)
         {
         }
 
@@ -32,6 +32,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForAccountCo
             var castleSiegeNpcState = CastleSiegeNpcStateEntityType.Create(this);
             var castleSiegePendingReward = CastleSiegePendingRewardEntityType.Create(this);
             var character = CharacterEntityType.Create(this);
+            var characterActiveEffect = CharacterActiveEffectEntityType.Create(this);
             var characterDropItemGroup = CharacterDropItemGroupEntityType.Create(this);
             var characterQuestState = CharacterQuestStateEntityType.Create(this);
             var constValueAttribute = ConstValueAttributeEntityType.Create(this);
@@ -83,6 +84,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForAccountCo
             CastleSiegePendingRewardEntityType.CreateForeignKey1(castleSiegePendingReward, character);
             CharacterEntityType.CreateForeignKey1(character, account);
             CharacterEntityType.CreateForeignKey2(character, itemStorage);
+            CharacterActiveEffectEntityType.CreateForeignKey1(characterActiveEffect, character);
             CharacterDropItemGroupEntityType.CreateForeignKey1(characterDropItemGroup, character);
             CharacterQuestStateEntityType.CreateForeignKey1(characterQuestState, character);
             GensAbuseEntityType.CreateForeignKey1(gensAbuse, character);
@@ -122,6 +124,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForAccountCo
             CastleSiegeNpcStateEntityType.CreateAnnotations(castleSiegeNpcState);
             CastleSiegePendingRewardEntityType.CreateAnnotations(castleSiegePendingReward);
             CharacterEntityType.CreateAnnotations(character);
+            CharacterActiveEffectEntityType.CreateAnnotations(characterActiveEffect);
             CharacterDropItemGroupEntityType.CreateAnnotations(characterDropItemGroup);
             CharacterQuestStateEntityType.CreateAnnotations(characterQuestState);
             ConstValueAttributeEntityType.CreateAnnotations(constValueAttribute);

@@ -54,7 +54,9 @@ public abstract class GameConfigurationInitializerBase : InitializerBase
         this.GameConfiguration.MaximumLetters = 50;
         this.GameConfiguration.LetterSendPrice = 1000;
         this.GameConfiguration.MaximumCharactersPerAccount = 5;
-        this.GameConfiguration.CharacterNameRegex = "^[a-zA-Z0-9]{3,10}$";
+
+        // OpenMU-YANG: Allow Simplified Chinese and mixed Chinese/ASCII character names (max 10 UTF-8 bytes).
+        this.GameConfiguration.CharacterNameRegex = GameLogic.ForkSupport.ChineseLocalizationSupport.DefaultCharacterNameRegex;
         this.GameConfiguration.MaximumPasswordLength = 20;
         this.GameConfiguration.MaximumPartySize = 5;
         this.GameConfiguration.ShouldDropMoney = true;

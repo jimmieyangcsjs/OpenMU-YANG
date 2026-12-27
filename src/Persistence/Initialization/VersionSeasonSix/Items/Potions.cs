@@ -598,7 +598,9 @@ public class Potions : InitializerBase
         effect.Name = item.Name;
         effect.InformObservers = false;
         effect.Number = (short)effectNumber;
-        effect.StopByDeath = true;
+
+        // OpenMU-YANG: Cherry Blossom and Jack O'Lantern buffs persist through death.
+        effect.StopByDeath = false;
         effect.SubType = subType;
         effect.SendDuration = true;
         effect.Duration = this.Context.CreateNew<PowerUpDefinitionValue>();

@@ -200,6 +200,17 @@ public interface IPlayerContext : IContext
         CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Gets the persistent active magic effects of a character.
+    /// </summary>
+    /// <param name="characterId">The persistent character identifier.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The saved active magic effects.</returns>
+    // OpenMU-YANG: Query saved persistent consumable buffs for a character.
+    ValueTask<IReadOnlyList<CharacterActiveEffect>> GetCharacterActiveEffectsAsync(
+        Guid characterId,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Gets the entries of the inbox of a character which aren't completely claimed yet, with their items, ordered by their number.
     /// </summary>
     /// <param name="characterId">The persistent character identifier.</param>

@@ -328,10 +328,9 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
                 {
                     this._accountLoggingScope = this.Logger.BeginScope("Account: {Name}", this._account.LoginName);
                     this.IsVaultLocked = !string.IsNullOrWhiteSpace(this._account.VaultPassword);
-                    this.Culture = CultureInfo.GetCultures(CultureTypes.AllCultures)
-                        .FirstOrDefault(cu => cu.TwoLetterISOLanguageName == account.LanguageIsoCode
-                                              || cu.ThreeLetterISOLanguageName == account.LanguageIsoCode)
-                        ?? CultureInfo.CurrentCulture;
+
+                    // OpenMU-YANG: Map neutral codes like "zh" to concrete satellite culture "zh-CN".
+                    this.Culture = ForkSupport.ChineseLocalizationSupport.ResolvePlayerCulture(account.LanguageIsoCode);
                     this.LogInvalidVaultItems();
                 }
             }
@@ -1333,6 +1332,8 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
         this.ClearOpenedNpc();
         this.ClearPartyInvitation();
 
+        // OpenMU-YANG: Persist active consumable buffs before clearing selected character and effects.
+        await ForkSupport.ActiveEffectPersistence.StageSaveAsync(this).ConfigureAwait(false);
         await this.SetSelectedCharacterAsync(null).ConfigureAwait(false);
 
         // The client may stop to report that it's alive when it leaves the world, see ReportAlive.
@@ -2228,6 +2229,9 @@ public class Player : AsyncDisposable, IBucketMapObserver, IAttackable, IAttacke
             TimeSpan.FromMilliseconds((double)int.MaxValue),
             GMEffect)).ConfigureAwait(false);
         }
+
+        // OpenMU-YANG: Restore persistent consumable buffs before opening the personal store.
+        await ForkSupport.ActiveEffectPersistence.RestoreAsync(this).ConfigureAwait(false);
 
         // Restore previously opened Store.
         var openStoreAction = new PlayerActions.PlayerStore.OpenStoreAction();

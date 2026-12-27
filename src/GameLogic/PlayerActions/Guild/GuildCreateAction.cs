@@ -28,10 +28,11 @@ public class GuildCreateAction
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(guildName))
+        // OpenMU-YANG: Enforce fixed-width UTF-8 packet byte limit (8 bytes) and reject truncation artifacts.
+        if (!ForkSupport.ChineseLocalizationSupport.IsValidGuildName(guildName))
         {
-            // The client doesn't send an empty name; a crafted packet does. The protocol knows no better result.
-            creator.Logger.LogWarning("Account {account} requested a guild with an empty name.", creator.Account?.LoginName);
+            // The client doesn't send an empty or truncated name; a crafted or oversized packet does.
+            creator.Logger.LogWarning("Account {account} requested a guild with an invalid or oversized UTF-8 name: '{guildName}'.", creator.Account?.LoginName, guildName);
             await creator.InvokeViewPlugInAsync<IShowGuildCreateResultPlugIn>(p => p.ShowGuildCreateResultAsync(GuildCreateErrorDetail.GuildAlreadyExist)).ConfigureAwait(false);
             return;
         }

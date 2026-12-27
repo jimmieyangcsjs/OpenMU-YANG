@@ -12,7 +12,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
     public partial class EntityDataContextModel
     {
         private EntityDataContextModel()
-            : base(skipDetectChanges: false, modelId: new Guid("ab589443-bdf8-4a1c-83dd-3d3521803dbc"), entityTypeCount: 138)
+            : base(skipDetectChanges: false, modelId: new Guid("7aab1a78-d7a3-489e-a100-fb1370ee02fa"), entityTypeCount: 139)
         {
         }
 
@@ -45,6 +45,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             var castleSiegeUpgradeDefinition = CastleSiegeUpgradeDefinitionEntityType.Create(this);
             var castleSiegeZoneDefinition = CastleSiegeZoneDefinitionEntityType.Create(this);
             var character = CharacterEntityType.Create(this);
+            var characterActiveEffect = CharacterActiveEffectEntityType.Create(this);
             var characterClass = CharacterClassEntityType.Create(this);
             var characterDropItemGroup = CharacterDropItemGroupEntityType.Create(this);
             var characterQuestState = CharacterQuestStateEntityType.Create(this);
@@ -216,6 +217,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             CharacterEntityType.CreateForeignKey2(character, characterClass);
             CharacterEntityType.CreateForeignKey3(character, gameMapDefinition);
             CharacterEntityType.CreateForeignKey4(character, itemStorage);
+            CharacterActiveEffectEntityType.CreateForeignKey1(characterActiveEffect, character);
             CharacterClassEntityType.CreateForeignKey1(characterClass, skillComboDefinition);
             CharacterClassEntityType.CreateForeignKey2(characterClass, gameConfiguration);
             CharacterClassEntityType.CreateForeignKey3(characterClass, gameMapDefinition);
@@ -457,6 +459,7 @@ namespace MUnique.OpenMU.Persistence.EntityFramework.CompiledModels.ForEntityDat
             CastleSiegeUpgradeDefinitionEntityType.CreateAnnotations(castleSiegeUpgradeDefinition);
             CastleSiegeZoneDefinitionEntityType.CreateAnnotations(castleSiegeZoneDefinition);
             CharacterEntityType.CreateAnnotations(character);
+            CharacterActiveEffectEntityType.CreateAnnotations(characterActiveEffect);
             CharacterClassEntityType.CreateAnnotations(characterClass);
             CharacterDropItemGroupEntityType.CreateAnnotations(characterDropItemGroup);
             CharacterQuestStateEntityType.CreateAnnotations(characterQuestState);

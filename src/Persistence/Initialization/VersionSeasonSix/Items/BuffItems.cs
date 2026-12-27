@@ -145,16 +145,16 @@ internal class BuffItems : InitializerBase
             this.CreateItem(13, 104, 1, 1, () => ItemNames.MaxAgBoostAura, MagicEffectNumber.MaxAbilityBoostAura, 58, AuraDuration, false, Boost.PerLevel(Stats.MaximumAbility, 1f)),
             this.CreateItem(13, 105, 1, 1, () => ItemNames.MaxSdBoostAura, MagicEffectNumber.MaxShieldBoostAura, 59, AuraDuration, false, Boost.PerLevel(Stats.MaximumShield, 10f)),
 
-            // Scrolls.
-            this.CreateItem(14, 72, 2, 2, () => ItemNames.ScrollOfQuickness, MagicEffectNumber.ScrollOfQuickness, 67, ScrollDuration, true, Boost.Add(Stats.AttackSpeedAny, 15f)),
-            this.CreateItem(14, 73, 2, 2, () => ItemNames.ScrollOfDefense, MagicEffectNumber.ScrollOfDefense, 68, ScrollDuration, true, Boost.AddFinal(Stats.DefenseFinal, ScrollOfDefenseBaseDefense / 2)),
-            this.CreateItem(14, 74, 2, 2, () => ItemNames.ScrollOfWrath, MagicEffectNumber.ScrollOfWrath, 69, ScrollDuration, true, Boost.AddFinal(Stats.PhysicalBaseDmg, 30f)),
-            this.CreateItem(14, 75, 2, 2, () => ItemNames.ScrollOfWizardry, MagicEffectNumber.ScrollOfWizardry, 70, ScrollDuration, true, Boost.Add(Stats.WizardryBaseDmg, 30f)),
-            this.CreateItem(14, 76, 2, 2, () => ItemNames.ScrollOfHealth, MagicEffectNumber.ScrollOfHealth, 71, ScrollDuration, true, Boost.Add(Stats.MaximumHealth, 200f)),
-            this.CreateItem(14, 77, 2, 2, () => ItemNames.ScrollOfMana, MagicEffectNumber.ScrollOfMana, 72, ScrollDuration, true, Boost.Add(Stats.MaximumMana, 300f)),
-            this.CreateItem(14, 97, 2, 2, () => ItemNames.ScrollOfBattle, MagicEffectNumber.ScrollOfBattle, DamageRateScrollSubType, ScrollDuration, true, Boost.Add(Stats.CriticalDamageChance, 0.2f)),
-            this.CreateItem(14, 98, 2, 2, () => ItemNames.ScrollOfStrength, MagicEffectNumber.ScrollOfStrength, DamageRateScrollSubType, ScrollDuration, true, Boost.Add(Stats.ExcellentDamageChance, 0.2f)),
-            this.CreateItem(14, 140, 2, 2, () => ItemNames.ScrollOfHealing, MagicEffectNumber.ScrollOfHealing, 75, ScrollDuration, true, Boost.Add(Stats.HealthRecoveryMultiplier, 0.03f), Boost.Add(Stats.MaximumHealth, 100f)),
+            // OpenMU-YANG: Scrolls persist through death (StopByDeath = false).
+            this.CreateItem(14, 72, 2, 2, () => ItemNames.ScrollOfQuickness, MagicEffectNumber.ScrollOfQuickness, 67, ScrollDuration, false, Boost.Add(Stats.AttackSpeedAny, 15f)),
+            this.CreateItem(14, 73, 2, 2, () => ItemNames.ScrollOfDefense, MagicEffectNumber.ScrollOfDefense, 68, ScrollDuration, false, Boost.AddFinal(Stats.DefenseFinal, ScrollOfDefenseBaseDefense / 2)),
+            this.CreateItem(14, 74, 2, 2, () => ItemNames.ScrollOfWrath, MagicEffectNumber.ScrollOfWrath, 69, ScrollDuration, false, Boost.AddFinal(Stats.PhysicalBaseDmg, 30f)),
+            this.CreateItem(14, 75, 2, 2, () => ItemNames.ScrollOfWizardry, MagicEffectNumber.ScrollOfWizardry, 70, ScrollDuration, false, Boost.Add(Stats.WizardryBaseDmg, 30f)),
+            this.CreateItem(14, 76, 2, 2, () => ItemNames.ScrollOfHealth, MagicEffectNumber.ScrollOfHealth, 71, ScrollDuration, false, Boost.Add(Stats.MaximumHealth, 200f)),
+            this.CreateItem(14, 77, 2, 2, () => ItemNames.ScrollOfMana, MagicEffectNumber.ScrollOfMana, 72, ScrollDuration, false, Boost.Add(Stats.MaximumMana, 300f)),
+            this.CreateItem(14, 97, 2, 2, () => ItemNames.ScrollOfBattle, MagicEffectNumber.ScrollOfBattle, DamageRateScrollSubType, ScrollDuration, false, Boost.Add(Stats.CriticalDamageChance, 0.2f)),
+            this.CreateItem(14, 98, 2, 2, () => ItemNames.ScrollOfStrength, MagicEffectNumber.ScrollOfStrength, DamageRateScrollSubType, ScrollDuration, false, Boost.Add(Stats.ExcellentDamageChance, 0.2f)),
+            this.CreateItem(14, 140, 2, 2, () => ItemNames.ScrollOfHealing, MagicEffectNumber.ScrollOfHealing, 75, ScrollDuration, false, Boost.Add(Stats.HealthRecoveryMultiplier, 0.03f), Boost.Add(Stats.MaximumHealth, 100f)),
 
             // Elixirs.
             this.CreateItem(14, 78, 1, 2, () => ItemNames.ElixirOfStrength, MagicEffectNumber.ElixirOfStrength, ElixirSubType, ElixirDuration, false, Boost.AddFinal(Stats.TotalStrength, 50f)),

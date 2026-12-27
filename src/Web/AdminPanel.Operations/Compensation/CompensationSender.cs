@@ -98,10 +98,10 @@ public sealed class CompensationSender(IServerProvider servers, OfflineAccountGu
         }
     }
 
-    /// <summary>Gets the culture for the language of an account; English, if it's unknown.</summary>
+    /// <summary>Gets the culture for the language of an account; falls back to the current culture if unknown.</summary>
     private static CultureInfo GetCulture(string languageIsoCode)
-        => CultureInfo.GetCultures(CultureTypes.NeutralCultures).FirstOrDefault(culture => culture.TwoLetterISOLanguageName == languageIsoCode || culture.ThreeLetterISOLanguageName == languageIsoCode)
-           ?? CultureInfo.InvariantCulture;
+        // OpenMU-YANG: Map neutral codes like "zh" to concrete satellite culture "zh-CN".
+        => MUnique.OpenMU.GameLogic.ForkSupport.ChineseLocalizationSupport.ResolvePlayerCulture(languageIsoCode);
 
     private static CharacterChange PrepareMoney(CharacterEdit edit, int amount)
     {

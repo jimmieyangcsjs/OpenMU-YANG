@@ -393,6 +393,22 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
     }
 
     /// <inheritdoc />
+    // OpenMU-YANG: Load persistent consumable buffs for a character.
+    public async ValueTask<IReadOnlyList<DataModel.Entities.CharacterActiveEffect>> GetCharacterActiveEffectsAsync(
+        Guid characterId,
+        CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        using (this.RepositoryProvider.ContextStack.UseContext(this))
+        {
+            return await this.Context.Set<CharacterActiveEffect>()
+                .Where(effect => effect.CharacterId == characterId)
+                .ToListAsync(cancellationToken)
+                .ConfigureAwait(false);
+        }
+    }
+
+    /// <inheritdoc />
     public async ValueTask<IReadOnlyList<DataModel.Entities.InboxEntry>> GetUnclaimedInboxEntriesAsync(
         Guid characterId,
         CancellationToken cancellationToken = default)

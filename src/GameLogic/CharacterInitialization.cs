@@ -44,6 +44,12 @@ public static class CharacterInitialization
             return false;
         }
 
+        // OpenMU-YANG: Enforce fixed-width UTF-8 packet byte limit (10 bytes) and reject truncation artifacts.
+        if (!ForkSupport.ChineseLocalizationSupport.IsValidUtf8PacketName(name, ForkSupport.ChineseLocalizationSupport.MaxCharacterNameUtf8Bytes))
+        {
+            return false;
+        }
+
         return string.IsNullOrWhiteSpace(nameRegex) || Regex.IsMatch(name, nameRegex);
     }
 

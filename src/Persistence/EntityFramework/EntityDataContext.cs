@@ -71,6 +71,12 @@ public class EntityDataContext : ExtendedTypeContext
     internal DbSet<CashShopStorageItem> CashShopStorageItems => this.Set<CashShopStorageItem>();
 
     /// <summary>
+    /// Gets the persistent active consumable magic effects of the characters.
+    /// </summary>
+    // OpenMU-YANG: Persistent consumable buff table.
+    internal DbSet<CharacterActiveEffect> CharacterActiveEffects => this.Set<CharacterActiveEffect>();
+
+    /// <summary>
     /// Gets the grants of cash shop coins to the accounts.
     /// </summary>
     internal DbSet<CashShopCoinGrant> CashShopCoinGrants => this.Set<CashShopCoinGrant>();
@@ -138,6 +144,9 @@ public class EntityDataContext : ExtendedTypeContext
         modelBuilder.Entity<Model.ConstValueAttribute>();
         modelBuilder.Entity<Account>().Apply();
         modelBuilder.Entity<Character>().Apply();
+
+        // OpenMU-YANG: Register persistent consumable buff entity configuration.
+        modelBuilder.Entity<CharacterActiveEffect>().Apply();
         modelBuilder.Entity<CharacterClass>().Apply();
         modelBuilder.Entity<CastleSiegeConfiguration>().Apply();
         modelBuilder.Entity<CastleSiegeData>().Apply();
