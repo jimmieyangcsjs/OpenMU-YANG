@@ -5,12 +5,14 @@
 namespace MUnique.OpenMU.Tests;
 
 using Microsoft.Extensions.Logging.Abstractions;
+using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.ForkSupport;
 using MUnique.OpenMU.GameLogic.PlayerActions.ItemConsumeActions;
+using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.Initialization.Updates;
 using MUnique.OpenMU.Persistence.InMemory;
@@ -156,6 +158,98 @@ public class ActiveEffectPersistenceTests
         await update.ApplyUpdateAsync(context, gameConfiguration).ConfigureAwait(false);
 
         Assert.That(targets, Has.All.Property(nameof(MagicEffectDefinition.StopByDeath)).False);
+    }
+
+    /// <summary>
+    /// Verifies that surviving non-death-removable buffs (seals/scrolls/auras) are re-sent to the owner
+    /// after death respawn, because MuMain clears <c>m_BuffMap</c> inside <c>CreateCharacterPointer</c>.
+    /// </summary>
+    [Test]
+    public async Task SurvivingSealIsResentAfterDeathRespawnAsync()
+    {
+        var (_, gameConfiguration) = await CreateSeason6SetupAsync().ConfigureAwait(false);
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var gate = new ExitGate
+        {
+            Map = player.CurrentMap!.Definition,
+            X1 = player.Position.X,
+            X2 = player.Position.X,
+            Y1 = player.Position.Y,
+            Y2 = player.Position.Y,
+        };
+
+        Mock.Get(player.GameContext.Configuration)
+            .Setup(c => c.MagicEffects)
+            .Returns(new List<MagicEffectDefinition>());
+        var seal = gameConfiguration.Items.Single(i => i is { Group: 13, Number: 43 }); // Seal of Ascension
+        player.GameContext.Configuration.Items.Add(seal);
+        player.GameContext.Configuration.MagicEffects.Add(seal.ConsumeEffect!);
+        await ConsumeAsync(player, seal).ConfigureAwait(false);
+
+        var deathRemovableDef = new MagicEffectDefinition
+        {
+            Number = 150,
+            SendDuration = true,
+            StopByDeath = true,
+        };
+        var deathRemovable = new MagicEffect(TimeSpan.FromMinutes(30), deathRemovableDef);
+        await player.MagicEffectList.AddEffectAsync(deathRemovable).ConfigureAwait(false);
+
+        var invisibleDef = new MagicEffectDefinition
+        {
+            Number = 220,
+            SendDuration = true,
+            StopByDeath = false,
+        };
+        await player.MagicEffectList.AddEffectAsync(new MagicEffect(TimeSpan.FromMinutes(30), invisibleDef)).ConfigureAwait(false);
+
+        var activateMock = Mock.Get(player.ViewPlugIns.GetPlugIn<IActivateMagicEffectPlugIn>()!);
+        activateMock.Invocations.Clear();
+
+        await player.KillInstantlyAsync().ConfigureAwait(false);
+        Assert.That(await player.RespawnAtAsync(gate).ConfigureAwait(false), Is.True);
+
+        Assert.That(player.MagicEffectList.TryGetEffect(seal.ConsumeEffect!.Number, out var survivingSeal), Is.True);
+        Assert.That(player.MagicEffectList.ContainsEffect(deathRemovableDef.Number), Is.False);
+        activateMock.Verify(p => p.ActivateMagicEffectAsync(survivingSeal!, player), Times.Once);
+        activateMock.Verify(p => p.ActivateMagicEffectAsync(deathRemovable, player), Times.Never);
+        activateMock.Verify(p => p.ActivateMagicEffectAsync(It.Is<MagicEffect>(e => e.Id == invisibleDef.Number), player), Times.Never);
+    }
+
+    /// <summary>
+    /// Verifies that surviving active buffs are re-sent after a map change finishes (<see cref="Player.ClientReadyAfterMapChangeAsync"/>),
+    /// because MuMain clears <c>m_BuffMap</c> inside <c>CreateCharacterPointer</c> during <c>ReceiveJoinMapServer</c>.
+    /// </summary>
+    [Test]
+    public async Task SurvivingSealIsResentAfterMapChangeClientReadyAsync()
+    {
+        var (_, gameConfiguration) = await CreateSeason6SetupAsync().ConfigureAwait(false);
+        var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
+        var gate = new ExitGate
+        {
+            Map = player.CurrentMap!.Definition,
+            X1 = player.Position.X,
+            X2 = player.Position.X,
+            Y1 = player.Position.Y,
+            Y2 = player.Position.Y,
+        };
+
+        Mock.Get(player.GameContext.Configuration)
+            .Setup(c => c.MagicEffects)
+            .Returns(new List<MagicEffectDefinition>());
+        var seal = gameConfiguration.Items.Single(i => i is { Group: 13, Number: 43 }); // Seal of Ascension
+        player.GameContext.Configuration.Items.Add(seal);
+        player.GameContext.Configuration.MagicEffects.Add(seal.ConsumeEffect!);
+        await ConsumeAsync(player, seal).ConfigureAwait(false);
+
+        var activateMock = Mock.Get(player.ViewPlugIns.GetPlugIn<IActivateMagicEffectPlugIn>()!);
+        activateMock.Invocations.Clear();
+
+        await player.WarpToAsync(gate).ConfigureAwait(false);
+        await player.ClientReadyAfterMapChangeAsync().ConfigureAwait(false);
+
+        Assert.That(player.MagicEffectList.TryGetEffect(seal.ConsumeEffect!.Number, out var survivingSeal), Is.True);
+        activateMock.Verify(p => p.ActivateMagicEffectAsync(survivingSeal!, player), Times.Once);
     }
 
     private static async Task<(InMemoryPersistenceContextProvider Provider, GameConfiguration Config)> CreateSeason6SetupAsync()

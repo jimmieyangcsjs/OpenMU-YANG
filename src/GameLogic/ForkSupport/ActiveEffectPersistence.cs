@@ -8,6 +8,7 @@ using System.Threading;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.Persistence;
 
 /// <summary>
@@ -21,6 +22,11 @@ using MUnique.OpenMU.Persistence;
 /// </remarks>
 internal static class ActiveEffectPersistence
 {
+    /// <summary>
+    /// Matches <c>MagicEffectsList.InvisibleEffectStartIndex</c>; effects at or above this id are not sent to clients.
+    /// </summary>
+    private const short InvisibleEffectStartIndex = 200;
+
     private static readonly TimeSpan MinimumRemainingDurationToSave = TimeSpan.FromSeconds(1);
 
     private static readonly TimeSpan UpdateThreshold = TimeSpan.FromSeconds(2);
@@ -179,6 +185,38 @@ internal static class ActiveEffectPersistence
         if (deletedAny)
         {
             await playerContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    /// <summary>
+    /// Re-sends surviving visible active effects to the owning player after respawn or map change,
+    /// because clients such as MuMain call <c>g_CharacterClearBuff</c> inside <c>CreateCharacterPointer</c>
+    /// on both <c>ReceiveRevival</c> and <c>ReceiveJoinMapServer</c>.
+    /// </summary>
+    /// <param name="player">The player whose active effects should be re-sent.</param>
+    /// <returns>A task representing the asynchronous operation.</returns>
+    public static async ValueTask ResendActiveEffectsAsync(Player player)
+    {
+        if (player.IsTemplatePlayer
+            || player.IsDisposed
+            || player.IsDisposing
+            || player.SelectedCharacter is null)
+        {
+            return;
+        }
+
+        foreach (var effect in player.MagicEffectList.GetActiveEffectsSnapshot())
+        {
+            if (effect.IsDisposed
+                || effect.IsDisposing
+                || effect.Id >= InvisibleEffectStartIndex
+                || effect.TimeLeft <= TimeSpan.Zero)
+            {
+                continue;
+            }
+
+            await player.InvokeViewPlugInAsync<IActivateMagicEffectPlugIn>(
+                p => p.ActivateMagicEffectAsync(effect, player)).ConfigureAwait(false);
         }
     }
 

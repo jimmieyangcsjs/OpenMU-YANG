@@ -246,6 +246,9 @@ internal sealed class PlayerMapTransitions
             return;
         }
 
+        // OpenMU-YANG: Re-send surviving active effects because MuMain clears m_BuffMap on map change.
+        await ForkSupport.ActiveEffectPersistence.ResendActiveEffectsAsync(player).ConfigureAwait(false);
+
         await this._summon.AddToMapAsync(player.CurrentMap).ConfigureAwait(false);
         await player.CompleteMapChangeDeathAsync().ConfigureAwait(false);
     }
@@ -425,6 +428,9 @@ internal sealed class PlayerMapTransitions
             if (await player.EnterWorldAfterMapChangeAsync().ConfigureAwait(false))
             {
                 await player.CurrentMap!.AddAsync(player).ConfigureAwait(false);
+
+                // OpenMU-YANG: Re-send surviving active effects because MuMain clears m_BuffMap on ReceiveRevival.
+                await ForkSupport.ActiveEffectPersistence.ResendActiveEffectsAsync(player).ConfigureAwait(false);
 
                 // A lethal hit can be recorded while this path is placing the player. The new-client
                 // path processes it on the F3 12 acknowledgement, so do the same here.
