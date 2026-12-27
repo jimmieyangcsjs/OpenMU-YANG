@@ -55,6 +55,12 @@ public static class CashShopProductDelivery
                 return null;
             }
 
+            // OpenMU-YANG: Deliver time-limited consumable buffs straight from X-Shop storage with exact product.Duration.
+            if (ForkSupport.ConsumableBuffProductDelivery.CanHandle(product))
+            {
+                return new ForkSupport.ConsumableBuffProductDelivery();
+            }
+
             delivery = new InventoryProductDelivery();
         }
 

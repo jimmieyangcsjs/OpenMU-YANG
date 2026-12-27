@@ -14,9 +14,10 @@
 - 修复 `src/GameLogic/MagicEffect.cs` 直接将 `TimeSpan.TotalMilliseconds` 强转为 `int` 导致超过 **24.85 天**（`int.MaxValue` ms）发生溢出/提前失效或异常的问题。
 - 改为**分段定时重装**机制（每段上限 `int.MaxValue` ms，到期后按剩余时间继续重装），支持 30 天、365 天等长周期消耗品 Buff，`TimeLeft`、`DecreaseTimer`、`ResetTimer` 均精确可靠。
 
-### 2. 消耗品 Buff 跨下线 / 换线 / 重启持久化
+### 2. 消耗品 Buff 跨下线 / 换线 / 重启持久化与 X 店 7天/30天直发
 - 新增独立聚合根表 `data."CharacterActiveEffect"`（外键关联 `data."Character"`，`ON DELETE CASCADE`，唯一索引 `(CharacterId, MagicEffectNumber)`），**不修改上游 `Character` 表结构**。
 - 在进场时恢复未过期效果并清理过期行；在离场及周期存档时同步暂存最新 UTC 过期时间，取消或自然过期的 Buff 自动从库中删除。
+- 新增 `src/GameLogic/ForkSupport/ConsumableBuffProductDelivery.cs`，支持 X 店限时消耗品 Buff（印章、卷轴、光环、樱花、南瓜灯等）按商品 `Duration`（如真单次 7 天 / 30 天）直接从商城仓库激活并持久化；同类叠加续期，同 `SubType` 异类替换。
 - 严格筛选范围：仅持久化 `StopByDeath = false && SendDuration = true` 的**道具消耗型 Buff**（印章、卷轴、光环、秘药、樱花、南瓜灯、护符等）；普通技能 Buff、异常状态与 GM 标记仍保持纯内存态。
 
 ### 3. 17 种常用消耗品 Buff 死亡保留（`StopByDeath = false`）
@@ -47,7 +48,7 @@
 git grep "OpenMU-YANG:"
 
 # 运行核心回归测试
-dotnet test tests/MUnique.OpenMU.Tests --filter "FullyQualifiedName~MagicEffectTimerTests|FullyQualifiedName~ActiveEffectPersistenceTests|FullyQualifiedName~ChineseLocalizationSupportTests|FullyQualifiedName~CompiledModelTests|FullyQualifiedName~GameConfigurationLoaderGeneratorTest"
+dotnet test tests/MUnique.OpenMU.Tests --filter "FullyQualifiedName~MagicEffectTimerTests|FullyQualifiedName~ActiveEffectPersistenceTests|FullyQualifiedName~ConsumableBuffProductDeliveryTests|FullyQualifiedName~ChineseLocalizationSupportTests|FullyQualifiedName~CompiledModelTests|FullyQualifiedName~GameConfigurationLoaderGeneratorTest"
 dotnet test tests/MUnique.OpenMU.Persistence.Initialization.Tests --filter "FullyQualifiedName~BuffItemsDataTest"
 dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~TranslationCoverageTests|FullyQualifiedName~TranslatedResourcesTests"
 ```

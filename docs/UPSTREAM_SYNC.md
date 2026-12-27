@@ -24,6 +24,7 @@
 |---|---|
 | `src/GameLogic/ForkSupport/ChineseLocalizationSupport.cs` | 集中定义中文角色名正则、UTF-8 包长上限（角色名 10 字节 / 战盟名 8 字节）、防截断 `\uFFFD` 校验，以及 `zh` → `zh-CN` 具体区域解析 |
 | `src/GameLogic/ForkSupport/ActiveEffectPersistence.cs` | 持久化消耗品 Buff 的暂存（`StageSaveAsync`）与进场恢复（`RestoreAsync`），仅持久化 `StopByDeath = false && SendDuration = true` 的道具效果 |
+| `src/GameLogic/ForkSupport/ConsumableBuffProductDelivery.cs` | X 店限时消耗品 Buff（印章/卷轴/光环/樱花/南瓜灯等）直发机制：按商品 `Duration`（如 7 天 / 30 天）直接激活并经由 `SaveProgressAsync` 持久化，同类叠加时长、同 `SubType` 异类替换，不修改全局 `ItemDefinition` 亦不占背包格 |
 | `src/DataModel/Entities/CharacterActiveEffect.cs` | 独立聚合根实体：`Id`、`CharacterId`、`MagicEffectNumber`、`ExpiresAt`（UTC）、`InitialDurationSeconds` |
 | `src/Persistence/EntityFramework/Extensions/ModelBuilder/CharacterActiveEffectExtensions.cs` | EF Core 索引（`(CharacterId, MagicEffectNumber)` 唯一索引）与外键级联删除配置 |
 | `src/Persistence/EntityFramework/Migrations/20261227040931_AddCharacterActiveEffects.cs` | 新增 `data."CharacterActiveEffect"` 表的 EF 迁移 |
@@ -34,6 +35,7 @@
 | `src/Persistence/Initialization/Updates/EnableChineseCharacterNamesUpdatePlugIn.cs` | 幂等更新插件（GUID `FBF49B37-7204-4334-83C1-848F38209135`）：仅在仍为上游默认 `^[a-zA-Z0-9]{3,10}$` 时升级为支持简体中文的正则 |
 | `src/Discord/Properties/Resources.zh-CN.resx` | 新增 Discord 模块完整简体中文资源（140/140） |
 | `tests/MUnique.OpenMU.Tests/ActiveEffectPersistenceTests.cs` | 30 天 Buff 持久化/恢复、死亡可移除 Buff 过滤、取消删除、过期清理、17 种 Buff 更新插件测试 |
+| `tests/MUnique.OpenMU.Tests/ConsumableBuffProductDeliveryTests.cs` | X 店限时消耗品 Buff 准入、7天/30天直发与恢复、同类叠加续时、同 `SubType` 替换测试 |
 | `tests/MUnique.OpenMU.Tests/ChineseLocalizationSupportTests.cs` | 中文/混排角色名、战盟名 UTF-8 字节上限与截断保护、`zh`→`zh-CN` 文化映射与公告解析测试 |
 | `docs/UPSTREAM_README.md` | 上游原始 README 归档 |
 | `docs/UPSTREAM_SYNC.md` | 本文件 |
@@ -47,6 +49,8 @@
 | `src/GameLogic/MagicEffect.cs` | 分段定时重装（每段上限 `int.MaxValue` ms ≈ 24.85 天），支持 30 天及以上长周期 Buff；提供 `internal` 构造函数供单测验证分段重装 | 低 |
 | `src/GameLogic/Player.cs` | (1) `Account.set` 调用 `ChineseLocalizationSupport.ResolvePlayerCulture`；(2) `RemoveFromGameAsync` 在清理选中角色与 Buff 前调用 `StageSaveAsync`；(3) `OnPlayerEnteredWorldAsync` 调用 `RestoreAsync` | 低 |
 | `src/GameLogic/PlayerPersistence.cs` | `SaveProgressAsync` 在 `EnteredWorld` 状态下同步暂存活跃持久化 Buff，防范异常重启/宕机丢失 | 低 |
+| `src/GameLogic/CashShop/CashShopProductDelivery.cs` | 无专属插件策略且为限时消耗品 Buff 时，路由到 `ConsumableBuffProductDelivery` | 低 |
+| `src/GameLogic/CashShop/CashShopProductExtensions.cs` | `CanBeDelivered` 放行 `ConsumableBuffProductDelivery.CanHandle(product)` | 低 |
 | `src/GameLogic/CharacterInitialization.cs` | `IsValidCharacterName` 增加 UTF-8 ≤ 10 字节及防 `\uFFFD` 截断校验 | 低 |
 | `src/GameLogic/PlayerActions/Guild/GuildCreateAction.cs` | 改用 `ChineseLocalizationSupport.IsValidGuildName`（非空、无控制字符、无 `\uFFFD`、UTF-8 ≤ 8 字节） | 低 |
 | `src/Web/AdminPanel.Operations/Compensation/CompensationSender.cs` | `GetCulture` 复用 `ResolvePlayerCulture`，确保补偿邮件按 `zh-CN` 解析 | 极低 |
@@ -106,7 +110,7 @@ OpenMU 与现代客户端（如 `mu-client-zh` / `MuMain`）在网络包中均�
 
 - **已解决**：`MagicEffect` 支持任意超过 24.85 天的持续时间（30 天 / 365 天均可稳定计时）。
 - **已解决**：17 种消耗品 Buff（9 卷轴 + 3 樱花 + 5 南瓜灯）默认 `StopByDeath = false`，且所有 `StopByDeath = false && SendDuration = true` 的消耗品 Buff 在下线、换线、重启/周期存档后均可保留 UTC 过期时间并在重登时恢复剩余时长与属性。
-- **关于 7 天 / 30 天同款道具**：上游 `CashShopProductExtensions.CanBeTimeLimited()` 仍仅针对穿戴类物品（宠物/戒指/小翅膀）；若为消耗品 Buff 配置 7 天或 30 天，建议直接配置对应的 `MagicEffectDefinition.Duration`（单位：秒，7 天 = `604800`，30 天 = `2592000`）。
+- **已解决**：通过 `ConsumableBuffProductDelivery` 支持 X 店同一消耗品 Buff 配置真单次 7 天（`604800s`）/ 30 天（`2592000s`）规格，领取后直接按商品 `Duration` 激活并持久化（同类叠加续期、同 `SubType` 异类替换），无需改动全局 `ItemDefinition` 或占用背包格子。
 
 ---
 
@@ -150,7 +154,7 @@ dotnet ef dbcontext optimize --no-build --configuration Release --project . --st
 
 ```bash
 git grep "OpenMU-YANG:"
-dotnet test tests/MUnique.OpenMU.Tests --filter "FullyQualifiedName~MagicEffectTimerTests|FullyQualifiedName~ActiveEffectPersistenceTests|FullyQualifiedName~ChineseLocalizationSupportTests|FullyQualifiedName~CompiledModelTests|FullyQualifiedName~GameConfigurationLoaderGeneratorTest|FullyQualifiedName~ChangeLanguageChatCommandPlugInTest|FullyQualifiedName~CharacterInitializationTest|FullyQualifiedName~BuffItemConsumptionTest"
+dotnet test tests/MUnique.OpenMU.Tests --filter "FullyQualifiedName~MagicEffectTimerTests|FullyQualifiedName~ActiveEffectPersistenceTests|FullyQualifiedName~ConsumableBuffProductDeliveryTests|FullyQualifiedName~ChineseLocalizationSupportTests|FullyQualifiedName~CompiledModelTests|FullyQualifiedName~GameConfigurationLoaderGeneratorTest|FullyQualifiedName~ChangeLanguageChatCommandPlugInTest|FullyQualifiedName~CharacterInitializationTest|FullyQualifiedName~BuffItemConsumptionTest"
 dotnet test tests/MUnique.OpenMU.Persistence.Initialization.Tests --filter "FullyQualifiedName~BuffItemsDataTest"
 dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~TranslationCoverageTests|FullyQualifiedName~TranslatedResourcesTests"
 ```

@@ -25,8 +25,11 @@ public static class CashShopProductExtensions
     /// <returns><c>true</c>, if the product can be delivered; otherwise, <c>false</c>.</returns>
     public static bool CanBeDelivered(this CashShopProduct product)
     {
+        // OpenMU-YANG: Allow time-limited consumable buffs (e.g. 7-day/30-day seals, scrolls, auras).
         return product.ItemDefinition is { } definition
-               && (product.Duration == TimeSpan.Zero || definition.CanBeTimeLimited());
+               && (product.Duration == TimeSpan.Zero
+                   || definition.CanBeTimeLimited()
+                   || ForkSupport.ConsumableBuffProductDelivery.CanHandle(product));
     }
 
     /// <summary>
