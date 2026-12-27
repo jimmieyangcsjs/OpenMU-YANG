@@ -1,88 +1,63 @@
-# OpenMU Project
+# OpenMU-YANG
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/d0f57e29e7524dadb677561389256d8b)](https://app.codacy.com/gh/MUnique/OpenMU/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/MUnique/OpenMU)
-[![Discord chat](https://img.shields.io/discord/669595902750490698?logo=discord)](https://discord.gg/2u5Agkd)
+基于上游 [MUnique/OpenMU](https://github.com/MUnique/OpenMU) 维护的 **简体中文友好 & 长周期 Buff 持久化增强版** 服务端分支，设计上严格遵循**最小入侵 + 独立隔离 + 完整归档**原则，确保后续可持续低成本合并上游更新。
 
-| Platform       |Build Status          |
-|----------------|----------------------|
-| Linux          | [![Build Status](https://github.com/MUnique/OpenMU/actions/workflows/dotnetcore.yml/badge.svg?branch=master)](https://github.com/MUnique/OpenMU/actions/workflows/dotnetcore.yml) |
-| Linux (Docker) | [![Docker Build Status](https://github.com/MUnique/OpenMU/actions/workflows/docker.yml/badge.svg?branch=master)](https://hub.docker.com/r/munique/openmu)  |
+- 上游原始说明：[docs/UPSTREAM_README.md](docs/UPSTREAM_README.md)
+- 修改归档与上游合并 SOP：[docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)
+- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)
 
-| NuGet Packages |   |
-|----------------|---|
-| MUnique.OpenMU.Network | [![NuGet Badge](https://img.shields.io/nuget/v/MUnique.OpenMU.Network)](https://www.nuget.org/packages/MUnique.OpenMU.Network/) |
-| MUnique.OpenMU.Network.Packets | [![NuGet Badge](https://img.shields.io/nuget/v/MUnique.OpenMU.Network.Packets)](https://www.nuget.org/packages/MUnique.OpenMU.Network.Packets/) |
+---
 
-This project aims to create an easy to use, extendable and customizable server
-for a MMORPG called "MU Online".
-The server supports multiple versions of the game, but the main focus is
-version of Season 6 Episode 3 using the ENG (english) protocol. Additionally,
-the long-term focus is on the [open source client](https://github.com/sven-n/MuMain)
-which supports a slightly extended network protocol.
-However, parts of the software can also be suitable for the development of
-other games, even for other kind of games.
+## 核心增强特性
 
-The code is a complete rewrite from scratch - it's not based on pre-existing
-projects, and it's also explicitly not based on decompiled server sources or
-their countless derivates.
+### 1. 解除 Buff 32 位毫秒定时器溢出限制（支持 30 天+）
+- 修复 `src/GameLogic/MagicEffect.cs` 直接将 `TimeSpan.TotalMilliseconds` 强转为 `int` 导致超过 **24.85 天**（`int.MaxValue` ms）发生溢出/提前失效或异常的问题。
+- 改为**分段定时重装**机制（每段上限 `int.MaxValue` ms，到期后按剩余时间继续重装），支持 30 天、365 天等长周期消耗品 Buff，`TimeLeft`、`DecreaseTimer`、`ResetTimer` 均精确可靠。
 
-There also exists a [blog](https://munique.net) which may contain some valuable
-information about this development.
+### 2. 消耗品 Buff 跨下线 / 换线 / 重启持久化
+- 新增独立聚合根表 `data."CharacterActiveEffect"`（外键关联 `data."Character"`，`ON DELETE CASCADE`，唯一索引 `(CharacterId, MagicEffectNumber)`），**不修改上游 `Character` 表结构**。
+- 在进场时恢复未过期效果并清理过期行；在离场及周期存档时同步暂存最新 UTC 过期时间，取消或自然过期的 Buff 自动从库中删除。
+- 严格筛选范围：仅持久化 `StopByDeath = false && SendDuration = true` 的**道具消耗型 Buff**（印章、卷轴、光环、秘药、樱花、南瓜灯、护符等）；普通技能 Buff、异常状态与 GM 标记仍保持纯内存态。
 
-## Current project state
+### 3. 17 种常用消耗品 Buff 死亡保留（`StopByDeath = false`）
+- 新初始化数据库直接默认 `StopByDeath = false`：
+  - **9 种卷轴**：迅捷 / 防御 / 愤怒 / 魔力 / 生命 / 魔法 / 战斗 / 力量 / 治愈卷轴（`14/72~77, 97, 98, 140`）
+  - **3 种樱花道具**：樱花酒 / 樱花糕 / 樱花花瓣（`14/85~87`）
+  - **5 种南瓜灯道具**：祝福 / 愤怒 / 呐喊 / 食物 / 饮料（`14/46~50`）
+- 提供幂等可选更新插件 `DisableConsumableBuffStopByDeathUpdatePlugIn`，既有数据库可在后台一键生效。
 
-This project is currently under development without any release.
-You can try the current state by using the available docker image, see
-[Run with Docker](docs-website/docs/getting-started/docker.md).
+### 4. 全量简体中文（`zh-CN`）服务端汉化
+- 补齐 `PlayerMessage.zh-CN.resx`（游戏内公告、活动提示、命令反馈、决斗/家族/转生/攻城战/狼魂要塞/坎特鲁/冰霜之城等）全部 **355** 条缺失翻译（**417/417**）。
+- 同步补齐 `GameLogic`、`GameServer`、`Persistence.Initialization`、`Web.Map`、`Web.Shared`、`Web.AdminPanel`、`DataModel`、`Discord` 等全部 **10 个核心资源文件**的简体中文翻译（**0 缺失**），全部通过占位符与 HTML 标签一致性校验。
+- 为 6 个定期活动默认配置（血色城堡 / 赤色要塞 / 恶魔广场 / 幻影寺院 / 坎特鲁 / 欢乐时光）补充 `||zh-CN=...` 双语公告默认值。
 
-## Documentation
+### 5. 原生简体中文角色名 / 战盟名与语言解析支持
+- 新增 `src/GameLogic/ForkSupport/ChineseLocalizationSupport.cs` 统一管理中文兼容性：
+  - 默认 `CharacterNameRegex` 支持**纯英文数字（3~10 字符）**以及**简体中文 / 中英文混排（2~10 字符）**。
+  - 在服务端统一校验固定宽度 UTF-8 封包字节上限（**角色名 ≤ 10 字节，最多 3 个汉字；战盟名 ≤ 8 字节，最多 2 个汉字**）并拦截截断产生的 `\uFFFD`，防止乱码脏数据入库。
+  - 修复账号存储 `"zh"` 时 `.NET ResourceManager` 无法自动加载 `zh-CN.resx` 的问题，统一解析 `"zh"` / `"zh-CN"` → 具体文化 `zh-CN`（覆盖玩家进场与管理后台补偿邮件）。
+- 提供幂等可选更新插件 `EnableChineseCharacterNamesUpdatePlugIn`，仅升级上游默认纯英文正则，不覆盖管理员自定义规则。
 
-The documentation lives in the [docs-website](docs-website) folder and is built
-as a website with [Docusaurus](https://docusaurus.io/). The links below point to
-its sources, so they work on GitHub as well.
+---
 
-| | |
-|---|---|
-| [Getting started](docs-website/docs/getting-started/requirements.md) | Requirements, ports, running with Docker or from source, connecting a game client, test accounts |
-| [Deployment](docs-website/docs/deployment/overview.md) | The deployment variants, HTTPS, start parameters and environment variables |
-| [Admin panel](docs-website/docs/admin-panel/overview.md) | One page per screen of the server's user interface, plus task-oriented how-tos |
-| [Server features](docs-website/docs/server-features/bots.md) | Features with their own configuration, e.g. the server-side AI bots |
-| [Development](docs-website/docs/development/architecture.md) | Architecture, solution structure, the plugin system, contributing |
-| [Reference](docs-website/docs/reference/ports.md) | Ports and the generated packet documentation |
-
-The code-bound technical documentation stays next to the code: see [docs](docs)
-for the packet descriptions and the game mechanics, and the `Readme.md` of the
-individual projects under [src](src).
-
-To run the website locally:
+## 快速使用与验证
 
 ```bash
-cd docs-website
-npm install
-npm start
+# 查看相对上游的全部修改触点（均有 // OpenMU-YANG: 标记）
+git grep "OpenMU-YANG:"
+
+# 运行核心回归测试
+dotnet test tests/MUnique.OpenMU.Tests --filter "FullyQualifiedName~MagicEffectTimerTests|FullyQualifiedName~ActiveEffectPersistenceTests|FullyQualifiedName~ChineseLocalizationSupportTests|FullyQualifiedName~CompiledModelTests|FullyQualifiedName~GameConfigurationLoaderGeneratorTest"
+dotnet test tests/MUnique.OpenMU.Persistence.Initialization.Tests --filter "FullyQualifiedName~BuffItemsDataTest"
+dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~TranslationCoverageTests|FullyQualifiedName~TranslatedResourcesTests"
 ```
 
-## Disclaimer Regarding Private Servers
+---
 
-OpenMU is an open-source project and is not affiliated with, operated by, or responsible for any publicly hosted MU Online private servers.
+## 上游同步说明
 
-While anyone is welcome to use OpenMU in accordance with its license, we strongly discourage using the name **OpenMU** for private servers or their branding, as this may falsely imply an official affiliation with the project.
+详细修改清单、EF 迁移与编译模型重建命令、冲突处理策略请参见 [docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)。
 
-If you operate a server based on OpenMU, please choose a distinct name and make it clear that your server is independently operated.
+## 开源协议与声明
 
-Attribution such as **"Powered by OpenMU"**, preferably with a link to this repository, is appreciated but not required.
-
-The OpenMU project and its maintainers do not endorse or assume responsibility for third-party servers or their operations.
-
-## Licensing
-
-This project is released under the MIT license (see LICENSE file).
-
-## Contributions
-
-Contributions are welcome — from developers and non-developers alike. Please
-read [CONTRIBUTING.md](CONTRIBUTING.md) before you start, and don't hesitate to
-ask in our [discord channel](https://discord.gg/2u5Agkd) or by submitting an
-issue.
+本项目基于 [MUnique/OpenMU](https://github.com/MUnique/OpenMU) 的 MIT License 发布（见 [LICENSE](LICENSE)），仅用于学习交流与内部测试。
