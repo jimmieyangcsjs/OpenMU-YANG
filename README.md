@@ -4,7 +4,8 @@
 
 - 上游原始说明：[docs/UPSTREAM_README.md](docs/UPSTREAM_README.md)
 - 修改归档与上游合并 SOP：[docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)
-- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)
+- 最新版本更新记录：[docs/CHANGELOG-2026-12-27.md](docs/CHANGELOG-2026-12-27.md)
+- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)（当前 **`v1.0.4`**）
 
 ---
 
@@ -54,6 +55,12 @@ dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~Translat
 ```
 
 ---
+
+## 版本更新记录
+
+- **2026-12-27（`c61042b3..9dce800f`）**：详见 [docs/CHANGELOG-2026-12-27.md](docs/CHANGELOG-2026-12-27.md)——完成全量 `zh-CN` 汉化、解除 Buff 24.85 天定时器溢出、新增 `CharacterActiveEffect` 持久化、17 种 Buff 死亡保留、原生简体中文角色/战盟名与 `zh` → `zh-CN` 映射、X 店真单次 7天/30天 `ConsumableBuffProductDelivery` 直发。
+
+> **运维提醒**：Season 6 协议角色名字段固定 **10 字节 UTF-8**（最多 3 个汉字），请勿在管理后台直接填入 > 10 字节的角色名，否则会导致对应账号拉取角色列表时抛出 `ArgumentException`。
 
 ## 上游同步说明
 
