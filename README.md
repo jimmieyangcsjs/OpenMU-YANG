@@ -45,6 +45,28 @@
 
 ---
 
+## 最新调整细节与运维注意事项（2026-12-28）
+
+### 1. 消耗品 Buff `SubType` 拆分与经验印章分层规则
+- 强制幂等更新插件：`src/Persistence/Initialization/Updates/SplitConsumableBuffSubTypesUpdatePlugIn.cs`（`IsMandatory = true`，GUID `08A5629D-5FC9-4216-ACDF-C5658E3BFF0E`），启动时自动核对 21 种消耗品 Buff 的独立 `SubType`（`14, 16, 24, 26, 124..140`）：
+  - **普通经验印章**（`13/43`→`24`, `13/44`→`137`, `13/62`→`139`）：**仅非大师职业可用**，同阶相互叠加，与大师印章互斥。
+  - **大师经验印章**（`13/93`→`124`, `13/94`→`140`）：**仅大师职业可用**，同阶相互叠加，与普通印章互斥。
+  - **维持之印**（`13/45`→`138`）：**普通与大师职业均可用**，可与任意印章及 Buff 自由叠加（卡级专用）。
+  - **其他消耗品 Buff 全部自由叠加**（同名续期，不顶替异类）：战斗/强化卷轴（`14/97`→`14`, `14/98`→`125`）、南瓜灯 5 种（`14/46~50`→`16, 126..129`）、樱花 3 种（`14/85~87`→`130..132`）、五种秘药（`14/78~82`→`26, 133..136`）。
+- 职业校验与跨阶互斥逻辑集中隔离在 `src/GameLogic/ForkSupport/ExperienceSealRules.cs`，并接入 X 店直发（`ConsumableBuffProductDelivery`）、背包使用（`ApplyMagicEffectConsumeHandlerPlugIn`）与进场恢复（`ActiveEffectPersistence.RestoreAsync`）；职业不符时弹蓝字提示且**不扣除物品**。
+
+### 2. 多开限制策略（仅客户端启动器本地管控）
+- 已决定**不在服务端启用 IP 多开限制**：`config."PlugInConfiguration"` 中内置的 `MaximumConnectionsPerIpPlugIn`（`2C779F5E-379E-4CE0-BFCC-CA6455D757B3`）**必须保持 `IsActive = false`**（避免 Docker NAT 场景下误锁全服或影响网吧/同网络玩家）。
+- 单机仅允许开启 **1 个**启动器实例（`Local\MuLauncher_SingleInstance_v1`），并由启动器实时计算本机运行中的客户端数量（默认上限 **5** 开）。
+
+### 3. 构建、测试与 Portainer 部署注意事项
+- **唯一路径**：源码根目录 `/opt/mu`（`origin` 指向 `jimmieyangcsjs/OpenMU-YANG.git`），Docker 构建上下文 `/opt/mu/src`，保留 `/opt/mu/patches` 给 `openmu-portal` 只读挂载。
+- **构建警告说明**：`docker build` 期间出现 `/src/Web/Shared/Components/Form/ValueTable.razor.cs(67,31): warning SA1129: Do not use default value type constructor` 属于上游 `MUnique/OpenMU` 自带的 **StyleCop 代码风格警告**，**不影响编译结果与游戏运行**；只要最终正常生成 `openmu-local:latest` 且无 `error` 即可部署。
+- **Portainer 更新堆栈**：点击 **Update the stack** 或对 `openmu-server` 执行 **Recreate** 时，**不要勾选 `Re-pull image`**，否则会拉取失败或覆盖本地镜像。
+- **无需重建门户**：仅修改服务端逻辑或客户端补丁时无需重建 `openmu-portal`。
+
+---
+
 ## 生产服务器部署与镜像更新
 
 > **生产服务器唯一目录约定（请严格遵守，切勿改用其他目录）：**
