@@ -24,7 +24,7 @@
 |---|---|
 | `src/GameLogic/ForkSupport/ChineseLocalizationSupport.cs` | 集中定义中文角色名正则、UTF-8 包长上限（角色名 10 字节 / 战盟名 8 字节）、防截断 `\uFFFD` 校验，以及 `zh` → `zh-CN` 具体区域解析 |
 | `src/GameLogic/ForkSupport/ActiveEffectPersistence.cs` | 持久化消耗品 Buff 的暂存（`StageSaveAsync`）、进场恢复（`RestoreAsync`）与死亡复活/切图后重发（`ResendActiveEffectsAsync`），仅持久化 `StopByDeath = false && SendDuration = true` 的道具效果 |
-| `src/GameLogic/ForkSupport/ExperienceSealRules.cs` | 经验印章分层规则：普通印章（13/43,44,45,62）仅非大师可用且相互叠加；大师印章（13/93,94）仅大师可用且相互叠加；普通与大师印章互斥 |
+| `src/GameLogic/ForkSupport/ExperienceSealRules.cs` | 经验印章分层规则：普通印章（13/43,44,62）仅非大师可用且相互叠加；大师印章（13/93,94）仅大师可用且相互叠加；普通与大师印章互斥；维持之印（13/45）普通与大师均可用且自由叠加 |
 | `src/Persistence/Initialization/Updates/SplitConsumableBuffSubTypesUpdatePlugIn.cs` | 强制幂等更新插件（GUID `08A5629D-5FC9-4216-ACDF-C5658E3BFF0E`）：拆分经验印章、卷轴、南瓜灯、樱花与秘药共 21 种消耗品 Buff 的 `SubType`（`14, 16, 24, 26, 124..140`） |
 | `tests/MUnique.OpenMU.Tests/ExperienceSealRulesTests.cs` | 普通/大师经验印章叠加、互斥、职业限制、非印章 Buff 自由叠加与 `SubType` 拆分插件测试 |
 | `src/GameLogic/ForkSupport/ConsumableBuffProductDelivery.cs` | X 店限时消耗品 Buff（印章/卷轴/光环/樱花/南瓜灯等）直发机制：按商品 `Duration`（如 7 天 / 30 天）直接激活并经由 `SaveProgressAsync` 持久化，同类叠加时长、同 `SubType` 异类替换，不修改全局 `ItemDefinition` 亦不占背包格 |

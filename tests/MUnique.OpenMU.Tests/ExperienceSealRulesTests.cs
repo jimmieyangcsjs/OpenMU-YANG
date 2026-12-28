@@ -49,6 +49,7 @@ public class ExperienceSealRulesTests
 
         Assert.That(await this.ConsumeAsync(player, 13, 43).ConfigureAwait(false), Is.True);
         Assert.That(await this.ConsumeAsync(player, 13, 44).ConfigureAwait(false), Is.True);
+        Assert.That(await this.ConsumeAsync(player, 13, 45).ConfigureAwait(false), Is.True);
         Assert.That(await this.ConsumeAsync(player, 13, 62).ConfigureAwait(false), Is.True);
 
         var masterItem = this.CreateItem(13, 93);
@@ -61,7 +62,7 @@ public class ExperienceSealRulesTests
         Assert.That(masterItem.Durability, Is.EqualTo(1));
         Assert.That(
             player.MagicEffectList.GetActiveEffectsSnapshot().Select(e => e.Definition.Number),
-            Is.EquivalentTo(new short[] { 29, 30, 87 }));
+            Is.EquivalentTo(new short[] { 29, 30, 31, 87 }));
         Mock.Get(player.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!)
             .Verify(v => v.ShowMessageAsync(It.Is<string>(s => s.Contains("大师职业")), MessageType.BlueNormal), Times.Once);
     }
@@ -76,6 +77,7 @@ public class ExperienceSealRulesTests
 
         Assert.That(await this.ConsumeAsync(player, 13, 93).ConfigureAwait(false), Is.True);
         Assert.That(await this.ConsumeAsync(player, 13, 94).ConfigureAwait(false), Is.True);
+        Assert.That(await this.ConsumeAsync(player, 13, 45).ConfigureAwait(false), Is.True);
 
         var normalItem = this.CreateItem(13, 44);
         await player.Inventory!.AddItemAsync(ItemSlot, normalItem).ConfigureAwait(false);
@@ -87,7 +89,7 @@ public class ExperienceSealRulesTests
         Assert.That(normalItem.Durability, Is.EqualTo(1));
         Assert.That(
             player.MagicEffectList.GetActiveEffectsSnapshot().Select(e => e.Definition.Number),
-            Is.EquivalentTo(new short[] { 101, 102 }));
+            Is.EquivalentTo(new short[] { 31, 101, 102 }));
         Mock.Get(player.ViewPlugIns.GetPlugIn<IShowMessagePlugIn>()!)
             .Verify(v => v.ShowMessageAsync(It.Is<string>(s => s.Contains("大师职业")), MessageType.BlueNormal), Times.Once);
     }

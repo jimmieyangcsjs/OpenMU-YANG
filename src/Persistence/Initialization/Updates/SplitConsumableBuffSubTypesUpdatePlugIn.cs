@@ -37,8 +37,10 @@ public class SplitConsumableBuffSubTypesUpdatePlugIn : UpdatePlugInBase
         // Normal experience seals (stack within tier; excluded against master seals).
         [(short)MagicEffectNumber.SealAscension] = 24,
         [(short)MagicEffectNumber.SealWealth] = 137,
-        [(short)MagicEffectNumber.SealSustenance] = 138,
         [(short)MagicEffectNumber.SealOfHealing] = 139,
+
+        // Available to both normal and master classes; stacks freely.
+        [(short)MagicEffectNumber.SealSustenance] = 138,
 
         // Master experience seals (stack within tier; excluded against normal seals).
         [(short)MagicEffectNumber.MasterSealOfAscension] = 124,

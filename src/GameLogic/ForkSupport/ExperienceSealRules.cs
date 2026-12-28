@@ -8,20 +8,21 @@ using MUnique.OpenMU.DataModel.Configuration;
 
 /// <summary>
 /// Enforces class eligibility and cross-tier mutual exclusion for experience seals:
-/// normal seals (13/43, 13/44, 13/45, 13/62) stack with each other and are restricted to non-master classes;
+/// normal seals (13/43, 13/44, 13/62) stack with each other and are restricted to non-master classes;
 /// master seals (13/93, 13/94) stack with each other and are restricted to master classes;
 /// normal and master experience seals never remain active at the same time.
+/// Seal of Sustenance (13/45, effect 31) is available to both normal and master classes and stacks freely.
 /// </summary>
 internal static class ExperienceSealRules
 {
     /// <summary>
-    /// MagicEffectDefinition numbers for normal experience seals (13/43, 13/44, 13/45, 13/62).
+    /// MagicEffectDefinition numbers for normal experience seals (13/43, 13/44, 13/62).
+    /// Seal of Sustenance (13/45, effect 31) is intentionally excluded so both normal and master classes can use it.
     /// </summary>
     internal static readonly IReadOnlySet<short> NormalSealEffectNumbers = new HashSet<short>
     {
         29, // Seal of Ascension (13/43)
         30, // Seal of Wealth (13/44)
-        31, // Seal of Sustenance (13/45)
         87, // Seal of Healing (13/62)
     };
 
