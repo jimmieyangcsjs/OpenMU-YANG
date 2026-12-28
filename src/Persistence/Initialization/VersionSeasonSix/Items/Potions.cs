@@ -1,4 +1,4 @@
-﻿// <copyright file="Potions.cs" company="MUnique">
+// <copyright file="Potions.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -482,6 +482,7 @@ public class Potions : InitializerBase
         item.Width = 1;
         item.Height = 2;
         item.SetGuid(item.Group, item.Number);
+        // OpenMU-YANG: Distinct sub types (16, 126..132) allow all Jack O'Lantern and Cherry Blossom buffs to stack.
         this.CreateConsumeEffect(item, 16, MagicEffectNumber.JackOlanternBlessing, TimeSpan.FromMinutes(32), (Stats.AttackSpeedAny, 10));
         return item;
     }
@@ -496,7 +497,7 @@ public class Potions : InitializerBase
         item.Width = 1;
         item.Height = 2;
         item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.JackOlanternWrath, TimeSpan.FromMinutes(30), (Stats.BaseDamageBonus, 25));
+        this.CreateConsumeEffect(item, 126, MagicEffectNumber.JackOlanternWrath, TimeSpan.FromMinutes(30), (Stats.BaseDamageBonus, 25));
         return item;
     }
 
@@ -510,7 +511,7 @@ public class Potions : InitializerBase
         item.Width = 1;
         item.Height = 2;
         item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.JackOlanternCry, TimeSpan.FromMinutes(30), (Stats.DefenseFinal, 100 / 2, AggregateType.AddFinal));
+        this.CreateConsumeEffect(item, 127, MagicEffectNumber.JackOlanternCry, TimeSpan.FromMinutes(30), (Stats.DefenseFinal, 100 / 2, AggregateType.AddFinal));
         return item;
     }
 
@@ -524,7 +525,7 @@ public class Potions : InitializerBase
         item.Width = 1;
         item.Height = 1;
         item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.JackOlanternFood, TimeSpan.FromMinutes(30), (Stats.MaximumHealth, 500));
+        this.CreateConsumeEffect(item, 128, MagicEffectNumber.JackOlanternFood, TimeSpan.FromMinutes(30), (Stats.MaximumHealth, 500));
         return item;
     }
 
@@ -538,7 +539,7 @@ public class Potions : InitializerBase
         item.Width = 1;
         item.Height = 1;
         item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.JackOlanternDrink, TimeSpan.FromMinutes(30), (Stats.MaximumMana, 500));
+        this.CreateConsumeEffect(item, 129, MagicEffectNumber.JackOlanternDrink, TimeSpan.FromMinutes(30), (Stats.MaximumMana, 500));
         return item;
     }
 
@@ -552,7 +553,7 @@ public class Potions : InitializerBase
         item.Width = 1;
         item.Height = 2;
         item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.CherryBlossomWine, TimeSpan.FromMinutes(30), (Stats.MaximumMana, 700));
+        this.CreateConsumeEffect(item, 130, MagicEffectNumber.CherryBlossomWine, TimeSpan.FromMinutes(30), (Stats.MaximumMana, 700));
         return item;
     }
 
@@ -566,7 +567,7 @@ public class Potions : InitializerBase
         item.Width = 1;
         item.Height = 1;
         item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.CherryBlossomRiceCake, TimeSpan.FromMinutes(30), (Stats.MaximumHealth, 700));
+        this.CreateConsumeEffect(item, 131, MagicEffectNumber.CherryBlossomRiceCake, TimeSpan.FromMinutes(30), (Stats.MaximumHealth, 700));
         return item;
     }
 
@@ -580,7 +581,7 @@ public class Potions : InitializerBase
         item.Width = 1;
         item.Height = 1;
         item.SetGuid(item.Group, item.Number);
-        this.CreateConsumeEffect(item, 16, MagicEffectNumber.CherryBlossomFlowerPetal, TimeSpan.FromMinutes(30), (Stats.BaseDamageBonus, 40));
+        this.CreateConsumeEffect(item, 132, MagicEffectNumber.CherryBlossomFlowerPetal, TimeSpan.FromMinutes(30), (Stats.BaseDamageBonus, 40));
         return item;
     }
 

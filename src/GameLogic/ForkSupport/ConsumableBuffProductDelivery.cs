@@ -7,7 +7,9 @@ namespace MUnique.OpenMU.GameLogic.ForkSupport;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.PlugIns;
+using MUnique.OpenMU.GameLogic.Views;
 using MUnique.OpenMU.GameLogic.Views.CashShop;
+using MUnique.OpenMU.Interfaces;
 
 /// <summary>
 /// Delivers time-limited consumable buff products (seals, scrolls, auras, cherry blossom, Jack O'Lantern)
@@ -53,6 +55,12 @@ internal sealed class ConsumableBuffProductDelivery : ICashShopProductDeliveryPl
             return CashShopUseResult.CannotUse;
         }
 
+        if (!ExperienceSealRules.CanUseSeal(player, effectDefinition, out var sealError))
+        {
+            await player.InvokeViewPlugInAsync<IShowMessagePlugIn>(p => p.ShowMessageAsync(sealError!, MessageType.BlueNormal)).ConfigureAwait(false);
+            return CashShopUseResult.CannotUse;
+        }
+
         var totalDuration = product.Duration * Math.Max(product.Quantity, 1);
 
         // Extend remaining duration when the same buff is already active; otherwise replace same-SubType effect.
@@ -65,6 +73,8 @@ internal sealed class ConsumableBuffProductDelivery : ICashShopProductDeliveryPl
 
             await existingEffect.DisposeAsync().ConfigureAwait(false);
         }
+
+        await ExperienceSealRules.RemoveConflictingSealsAsync(player, effectDefinition).ConfigureAwait(false);
 
         var effect = new MagicEffect(totalDuration, effectDefinition, boosts);
         await player.MagicEffectList.AddEffectAsync(effect).ConfigureAwait(false);

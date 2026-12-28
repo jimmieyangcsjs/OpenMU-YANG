@@ -178,6 +178,8 @@ internal static class ActiveEffectPersistence
                 await existing.DisposeAsync().ConfigureAwait(false);
             }
 
+            await ExperienceSealRules.RemoveConflictingSealsAsync(player, definition).ConfigureAwait(false);
+
             var effect = new MagicEffect(remaining, definition, boosts);
             await player.MagicEffectList.AddEffectAsync(effect).ConfigureAwait(false);
         }

@@ -1,4 +1,4 @@
-﻿// <copyright file="ApplyMagicEffectConsumeHandlerPlugIn.cs" company="MUnique">
+// <copyright file="ApplyMagicEffectConsumeHandlerPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -47,6 +47,13 @@ public class ApplyMagicEffectConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
             return false;
         }
 
+        // OpenMU-YANG: Enforce non-Master/Master restrictions for experience seals before disposing effects or consuming the item.
+        if (!ForkSupport.ExperienceSealRules.CanUseSeal(player, effectDefinition, out var sealError))
+        {
+            await player.InvokeViewPlugInAsync<Views.IShowMessagePlugIn>(p => p.ShowMessageAsync(sealError!, Interfaces.MessageType.BlueNormal)).ConfigureAwait(false);
+            return false;
+        }
+
         if (player.MagicEffectList.TryGetActiveEffectOfSubType(effectDefinition.SubType) is { } existingEffect)
         {
             await existingEffect.DisposeAsync().ConfigureAwait(false);
@@ -65,6 +72,9 @@ public class ApplyMagicEffectConsumeHandlerPlugIn : BaseConsumeHandlerPlugIn
         {
             return false;
         }
+
+        // OpenMU-YANG: Keep normal and master experience seals mutually exclusive while allowing same-tier stacking.
+        await ForkSupport.ExperienceSealRules.RemoveConflictingSealsAsync(player, effectDefinition).ConfigureAwait(false);
 
         var effect = new MagicEffect(TimeSpan.FromSeconds(durationInSeconds), effectDefinition, boosts!);
         await player.MagicEffectList.AddEffectAsync(effect).ConfigureAwait(false);

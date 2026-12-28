@@ -181,14 +181,14 @@ internal class BuffItemsDataTest
         Assert.Multiple(() =>
         {
             AssertEffect(gameConfiguration, 13, 43, "Seal of Ascension", 1, 1, 0x1D, 24, 1800, (Stats.ExperienceRate, 1.5f, AggregateType.Multiplicate));
-            AssertEffect(gameConfiguration, 13, 44, "Seal of Wealth", 1, 1, 0x1E, 24, 1800, (Stats.ExperienceRate, 2f, AggregateType.Multiplicate), (Stats.BonusItemDropRate, 0.5f, AggregateType.AddRaw));
-            AssertEffect(gameConfiguration, 13, 45, "Seal of Sustenance", 1, 1, 0x1F, 24, 1800, (Stats.ExperienceRate, 0f, AggregateType.Multiplicate), (Stats.MasterExperienceRate, 0f, AggregateType.Multiplicate), (Stats.BonusExperienceRate, 0f, AggregateType.Multiplicate));
-            AssertEffect(gameConfiguration, 13, 62, "Seal of Healing", 1, 1, 87, 24, 1800, (Stats.ExperienceRate, 1.5f, AggregateType.Multiplicate), (Stats.HealthRecoveryMultiplier, 0.05f, AggregateType.AddRaw));
+            AssertEffect(gameConfiguration, 13, 44, "Seal of Wealth", 1, 1, 0x1E, 137, 1800, (Stats.ExperienceRate, 2f, AggregateType.Multiplicate), (Stats.BonusItemDropRate, 0.5f, AggregateType.AddRaw));
+            AssertEffect(gameConfiguration, 13, 45, "Seal of Sustenance", 1, 1, 0x1F, 138, 1800, (Stats.ExperienceRate, 0f, AggregateType.Multiplicate), (Stats.MasterExperienceRate, 0f, AggregateType.Multiplicate), (Stats.BonusExperienceRate, 0f, AggregateType.Multiplicate));
+            AssertEffect(gameConfiguration, 13, 62, "Seal of Healing", 1, 1, 87, 139, 1800, (Stats.ExperienceRate, 1.5f, AggregateType.Multiplicate), (Stats.HealthRecoveryMultiplier, 0.05f, AggregateType.AddRaw));
             AssertEffect(gameConfiguration, 13, 63, "Seal of Divinity", 1, 1, 88, 13, 1800, (Stats.BonusItemDropRate, 0.5f, AggregateType.AddRaw), (Stats.ManaRecoveryMultiplier, 0.05f, AggregateType.AddRaw));
             AssertEffect(gameConfiguration, 13, 81, "Talisman of Guardian", 1, 1, 0x63, 77, 1800, (Stats.DeathPenaltyProtection, 1f, AggregateType.AddRaw));
             AssertEffect(gameConfiguration, 13, 82, "Talisman of Item Protection", 1, 1, 0x64, 78, 1800, (Stats.ItemDurabilityProtection, 1f, AggregateType.AddRaw));
-            AssertEffect(gameConfiguration, 13, 93, "Master Seal of Ascension", 1, 1, 101, 24, 1800, (Stats.MasterExperienceRate, 1.5f, AggregateType.Multiplicate));
-            AssertEffect(gameConfiguration, 13, 94, "Master Seal of Wealth", 1, 1, 102, 24, 1800, (Stats.MasterExperienceRate, 2f, AggregateType.Multiplicate), (Stats.BonusItemDropRate, 0.5f, AggregateType.AddRaw));
+            AssertEffect(gameConfiguration, 13, 93, "Master Seal of Ascension", 1, 1, 101, 124, 1800, (Stats.MasterExperienceRate, 1.5f, AggregateType.Multiplicate));
+            AssertEffect(gameConfiguration, 13, 94, "Master Seal of Wealth", 1, 1, 102, 140, 1800, (Stats.MasterExperienceRate, 2f, AggregateType.Multiplicate), (Stats.BonusItemDropRate, 0.5f, AggregateType.AddRaw));
             AssertEffect(gameConfiguration, 13, 116, "Seal of Wealth", 1, 1, 0x77, 76, 1800, (Stats.BonusItemDropRate, 0.5f, AggregateType.AddRaw));
             AssertEffect(gameConfiguration, 13, 95, "Gladiator's Honor", 1, 1, 103, 79, 1800, (Stats.VulcanusExperienceRate, 0.2f, AggregateType.AddRaw));
             AssertEffect(gameConfiguration, 14, 72, "Scroll of Quickness", 2, 2, 0x2C, 67, 1800, (Stats.AttackSpeedAny, 15f, AggregateType.AddRaw));
@@ -198,12 +198,12 @@ internal class BuffItemsDataTest
             AssertEffect(gameConfiguration, 14, 76, "Scroll of Health", 2, 2, 0x30, 71, 1800, (Stats.MaximumHealth, 200f, AggregateType.AddRaw));
             AssertEffect(gameConfiguration, 14, 77, "Scroll of Mana", 2, 2, 0x31, 72, 1800, (Stats.MaximumMana, 300f, AggregateType.AddRaw));
             AssertEffect(gameConfiguration, 14, 78, "Elixir of Strength", 1, 2, 0x32, 26, 864000, (Stats.TotalStrength, 50f, AggregateType.AddFinal));
-            AssertEffect(gameConfiguration, 14, 79, "Elixir of Agility", 1, 2, 0x33, 26, 864000, (Stats.TotalAgility, 50f, AggregateType.AddFinal));
-            AssertEffect(gameConfiguration, 14, 80, "Elixir of Health", 1, 2, 0x34, 26, 864000, (Stats.TotalVitality, 50f, AggregateType.AddFinal));
-            AssertEffect(gameConfiguration, 14, 81, "Elixir of Energy", 1, 2, 0x35, 26, 864000, (Stats.TotalEnergy, 50f, AggregateType.AddFinal));
-            AssertEffect(gameConfiguration, 14, 82, "Elixir of Control", 1, 2, 0x36, 26, 864000, (Stats.TotalLeadership, 50f, AggregateType.AddFinal));
+            AssertEffect(gameConfiguration, 14, 79, "Elixir of Agility", 1, 2, 0x33, 133, 864000, (Stats.TotalAgility, 50f, AggregateType.AddFinal));
+            AssertEffect(gameConfiguration, 14, 80, "Elixir of Health", 1, 2, 0x34, 134, 864000, (Stats.TotalVitality, 50f, AggregateType.AddFinal));
+            AssertEffect(gameConfiguration, 14, 81, "Elixir of Energy", 1, 2, 0x35, 135, 864000, (Stats.TotalEnergy, 50f, AggregateType.AddFinal));
+            AssertEffect(gameConfiguration, 14, 82, "Elixir of Control", 1, 2, 0x36, 136, 864000, (Stats.TotalLeadership, 50f, AggregateType.AddFinal));
             AssertEffect(gameConfiguration, 14, 97, "Scroll of Battle", 2, 2, 89, 14, 1800, (Stats.CriticalDamageChance, 0.2f, AggregateType.AddRaw));
-            AssertEffect(gameConfiguration, 14, 98, "Scroll of Strength", 2, 2, 90, 14, 1800, (Stats.ExcellentDamageChance, 0.2f, AggregateType.AddRaw));
+            AssertEffect(gameConfiguration, 14, 98, "Scroll of Strength", 2, 2, 90, 125, 1800, (Stats.ExcellentDamageChance, 0.2f, AggregateType.AddRaw));
             AssertEffect(gameConfiguration, 14, 140, "Scroll of Healing", 2, 2, 121, 75, 1800, (Stats.HealthRecoveryMultiplier, 0.03f, AggregateType.AddRaw), (Stats.MaximumHealth, 100f, AggregateType.AddRaw));
             AssertPerLevelEffect(gameConfiguration, 105, "Max SD Boost Aura", 114, 59, Stats.MaximumShield, 10f);
             AssertPerLevelEffect(gameConfiguration, 104, "Max AG Boost Aura", 113, 58, Stats.MaximumAbility, 1f);

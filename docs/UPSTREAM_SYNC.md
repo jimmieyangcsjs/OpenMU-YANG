@@ -24,6 +24,9 @@
 |---|---|
 | `src/GameLogic/ForkSupport/ChineseLocalizationSupport.cs` | 集中定义中文角色名正则、UTF-8 包长上限（角色名 10 字节 / 战盟名 8 字节）、防截断 `\uFFFD` 校验，以及 `zh` → `zh-CN` 具体区域解析 |
 | `src/GameLogic/ForkSupport/ActiveEffectPersistence.cs` | 持久化消耗品 Buff 的暂存（`StageSaveAsync`）、进场恢复（`RestoreAsync`）与死亡复活/切图后重发（`ResendActiveEffectsAsync`），仅持久化 `StopByDeath = false && SendDuration = true` 的道具效果 |
+| `src/GameLogic/ForkSupport/ExperienceSealRules.cs` | 经验印章分层规则：普通印章（13/43,44,45,62）仅非大师可用且相互叠加；大师印章（13/93,94）仅大师可用且相互叠加；普通与大师印章互斥 |
+| `src/Persistence/Initialization/Updates/SplitConsumableBuffSubTypesUpdatePlugIn.cs` | 强制幂等更新插件（GUID `08A5629D-5FC9-4216-ACDF-C5658E3BFF0E`）：拆分经验印章、卷轴、南瓜灯、樱花与秘药共 21 种消耗品 Buff 的 `SubType`（`14, 16, 24, 26, 124..140`） |
+| `tests/MUnique.OpenMU.Tests/ExperienceSealRulesTests.cs` | 普通/大师经验印章叠加、互斥、职业限制、非印章 Buff 自由叠加与 `SubType` 拆分插件测试 |
 | `src/GameLogic/ForkSupport/ConsumableBuffProductDelivery.cs` | X 店限时消耗品 Buff（印章/卷轴/光环/樱花/南瓜灯等）直发机制：按商品 `Duration`（如 7 天 / 30 天）直接激活并经由 `SaveProgressAsync` 持久化，同类叠加时长、同 `SubType` 异类替换，不修改全局 `ItemDefinition` 亦不占背包格 |
 | `src/DataModel/Entities/CharacterActiveEffect.cs` | 独立聚合根实体：`Id`、`CharacterId`、`MagicEffectNumber`、`ExpiresAt`（UTC）、`InitialDurationSeconds` |
 | `src/Persistence/EntityFramework/Extensions/ModelBuilder/CharacterActiveEffectExtensions.cs` | EF Core 索引（`(CharacterId, MagicEffectNumber)` 唯一索引）与外键级联删除配置 |
@@ -50,6 +53,7 @@
 | `src/GameLogic/Player.cs` | (1) `Account.set` 调用 `ChineseLocalizationSupport.ResolvePlayerCulture`；(2) `RemoveFromGameAsync` 在清理选中角色与 Buff 前调用 `StageSaveAsync`；(3) `OnPlayerEnteredWorldAsync` 调用 `RestoreAsync` | 低 |
 | `src/GameLogic/PlayerMapTransitions.cs` | 在 `ClientReadyAfterMapChangeAsync` 与 `FinishGatePlacementAsync`（`IRespawnAfterDeathPlugIn` 分支）各留 1 行调用 `ActiveEffectPersistence.ResendActiveEffectsAsync`，解决 MuMain 在复活/切图时调用 `CreateCharacterPointer` 清空 `m_BuffMap` 导致客户端印章/卷轴图标消失 | 极低 |
 | `src/GameLogic/PlayerPersistence.cs` | `SaveProgressAsync` 在 `EnteredWorld` 状态下同步暂存活跃持久化 Buff，防范异常重启/宕机丢失 | 低 |
+| `src/GameLogic/PlayerActions/ItemConsumeActions/ApplyMagicEffectConsumeHandlerPlugIn.cs` | 2 处 `// OpenMU-YANG:` 钩子：消耗前校验 `ExperienceSealRules.CanUseSeal`，生效前清理跨阶经验印章 |
 | `src/GameLogic/CashShop/CashShopProductDelivery.cs` | 无专属插件策略且为限时消耗品 Buff 时，路由到 `ConsumableBuffProductDelivery` | 低 |
 | `src/GameLogic/CashShop/CashShopProductExtensions.cs` | `CanBeDelivered` 放行 `ConsumableBuffProductDelivery.CanHandle(product)` | 低 |
 | `src/GameLogic/CharacterInitialization.cs` | `IsValidCharacterName` 增加 UTF-8 ≤ 10 字节及防 `\uFFFD` 截断校验 | 低 |

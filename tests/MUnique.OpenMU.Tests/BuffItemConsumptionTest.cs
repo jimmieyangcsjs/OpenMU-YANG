@@ -67,10 +67,10 @@ public class BuffItemConsumptionTest
     }
 
     /// <summary>
-    /// Tests that a seal replaces the effect of another seal, so that their experience rates don't add up.
+    /// OpenMU-YANG: Tests that normal experience seals stack together for non-master characters.
     /// </summary>
     [Test]
-    public async ValueTask SealReplacesTheEffectOfAnotherSealAsync()
+    public async ValueTask NormalSealsStackTogetherAsync()
     {
         var player = await PlayerTestHelper.CreatePlayerAsync().ConfigureAwait(false);
 
@@ -78,8 +78,8 @@ public class BuffItemConsumptionTest
         var success = await this.ConsumeAsync(player, 13, 44).ConfigureAwait(false); // Seal of Wealth
 
         Assert.That(success, Is.True);
-        var activeSeals = player.MagicEffectList.GetActiveEffectsSnapshot().Where(e => e.Definition.SubType == 24).ToList();
-        Assert.That(activeSeals.Select(e => e.Definition.Number), Is.EqualTo(new short[] { 0x1E }));
+        var activeNumbers = player.MagicEffectList.GetActiveEffectsSnapshot().Select(e => e.Definition.Number).ToList();
+        Assert.That(activeNumbers, Is.EquivalentTo(new short[] { 0x1D, 0x1E }));
     }
 
     private async ValueTask<bool> ConsumeAsync(Player player, byte group, short number)

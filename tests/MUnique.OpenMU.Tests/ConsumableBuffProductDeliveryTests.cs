@@ -127,11 +127,11 @@ public class ConsumableBuffProductDeliveryTests
     }
 
     /// <summary>
-    /// Verifies that consuming a different buff sharing the same SubType replaces the previous effect
-    /// with the new product's duration rather than stacking durations across distinct effects.
+    /// OpenMU-YANG: Verifies that two normal experience seals stack independently with their own durations
+    /// for a non-master character.
     /// </summary>
     [Test]
-    public async Task DifferentBuffWithSameSubTypeReplacesEffectAsync()
+    public async Task NormalExperienceSealsStackIndependentlyAsync()
     {
         var (player, characterId, _, sealAscension, sealWealth) = await this.CreateSetupAsync().ConfigureAwait(false);
 
@@ -141,12 +141,13 @@ public class ConsumableBuffProductDeliveryTests
         await this._actions.UseStorageItemAsync(player, 0, SealAscensionSeq).ConfigureAwait(false);
         await this._actions.UseStorageItemAsync(player, 0, SealWealthSeq).ConfigureAwait(false);
 
-        Assert.That(player.MagicEffectList.ContainsEffect(sealAscension.ConsumeEffect!.Number), Is.False);
-        Assert.That(player.MagicEffectList.TryGetEffect(sealWealth.ConsumeEffect!.Number, out var active), Is.True);
-        Assert.That(active!.TimeLeft, Is.GreaterThan(TimeSpan.FromDays(6)).And.LessThanOrEqualTo(TimeSpan.FromDays(7)));
+        Assert.That(player.MagicEffectList.TryGetEffect(sealAscension.ConsumeEffect!.Number, out var asc), Is.True);
+        Assert.That(asc!.TimeLeft, Is.GreaterThan(TimeSpan.FromDays(29)).And.LessThanOrEqualTo(TimeSpan.FromDays(30)));
+        Assert.That(player.MagicEffectList.TryGetEffect(sealWealth.ConsumeEffect!.Number, out var wealth), Is.True);
+        Assert.That(wealth!.TimeLeft, Is.GreaterThan(TimeSpan.FromDays(6)).And.LessThanOrEqualTo(TimeSpan.FromDays(7)));
 
         var saved = await player.PersistenceContext.GetCharacterActiveEffectsAsync(characterId).ConfigureAwait(false);
-        Assert.That(saved.Select(s => s.MagicEffectNumber), Is.EqualTo(new[] { sealWealth.ConsumeEffect.Number }));
+        Assert.That(saved.Select(s => s.MagicEffectNumber), Is.EquivalentTo(new[] { sealAscension.ConsumeEffect.Number, sealWealth.ConsumeEffect.Number }));
     }
 
     private static Mock<ICashShopViewPlugIn> GetView(Player player)

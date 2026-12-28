@@ -122,15 +122,15 @@ internal class BuffItems : InitializerBase
         var items = new List<ItemDefinition?>
         {
             // Seals. Their experience rates only apply to the normal or to the master experience.
-            // The seals which change the experience share a sub type, so they don't stack.
+            // OpenMU-YANG: Distinct sub types allow same-tier stacking; ExperienceSealRules enforces class gates & cross-tier exclusion.
             // An item drop rate of 150 % in the client data is a bonus item drop rate of 0.5.
             this.CreateItem(13, 43, 1, 1, () => ItemNames.SealOfAscension, MagicEffectNumber.SealAscension, ExperienceSealSubType, SealDuration, false, Boost.Multiply(Stats.ExperienceRate, 1.5f)),
-            this.CreateItem(13, 44, 1, 1, () => ItemNames.SealOfWealth, MagicEffectNumber.SealWealth, ExperienceSealSubType, SealDuration, false, Boost.Multiply(Stats.ExperienceRate, 2f), Boost.Add(Stats.BonusItemDropRate, SealItemDropRateBonus)),
-            this.CreateItem(13, 45, 1, 1, () => ItemNames.SealOfSustenance, MagicEffectNumber.SealSustenance, ExperienceSealSubType, SealDuration, false, Boost.Multiply(Stats.ExperienceRate, 0f), Boost.Multiply(Stats.MasterExperienceRate, 0f), Boost.Multiply(Stats.BonusExperienceRate, 0f)),
-            this.CreateItem(13, 62, 1, 1, () => ItemNames.SealOfHealing, MagicEffectNumber.SealOfHealing, ExperienceSealSubType, SealDuration, false, Boost.Multiply(Stats.ExperienceRate, 1.5f), Boost.Add(Stats.HealthRecoveryMultiplier, 0.05f)),
+            this.CreateItem(13, 44, 1, 1, () => ItemNames.SealOfWealth, MagicEffectNumber.SealWealth, 137, SealDuration, false, Boost.Multiply(Stats.ExperienceRate, 2f), Boost.Add(Stats.BonusItemDropRate, SealItemDropRateBonus)),
+            this.CreateItem(13, 45, 1, 1, () => ItemNames.SealOfSustenance, MagicEffectNumber.SealSustenance, 138, SealDuration, false, Boost.Multiply(Stats.ExperienceRate, 0f), Boost.Multiply(Stats.MasterExperienceRate, 0f), Boost.Multiply(Stats.BonusExperienceRate, 0f)),
+            this.CreateItem(13, 62, 1, 1, () => ItemNames.SealOfHealing, MagicEffectNumber.SealOfHealing, 139, SealDuration, false, Boost.Multiply(Stats.ExperienceRate, 1.5f), Boost.Add(Stats.HealthRecoveryMultiplier, 0.05f)),
             this.CreateItem(13, 63, 1, 1, () => ItemNames.SealOfDivinity, MagicEffectNumber.SealOfDivinity, RecoverySealSubType, SealDuration, false, Boost.Add(Stats.BonusItemDropRate, SealItemDropRateBonus), Boost.Add(Stats.ManaRecoveryMultiplier, 0.05f)),
-            this.CreateItem(13, 93, 1, 1, () => ItemNames.MasterSealOfAscension, MagicEffectNumber.MasterSealOfAscension, ExperienceSealSubType, SealDuration, false, Boost.Multiply(Stats.MasterExperienceRate, 1.5f)),
-            this.CreateItem(13, 94, 1, 1, () => ItemNames.MasterSealOfWealth, MagicEffectNumber.MasterSealOfWealth, ExperienceSealSubType, SealDuration, false, Boost.Multiply(Stats.MasterExperienceRate, 2f), Boost.Add(Stats.BonusItemDropRate, SealItemDropRateBonus)),
+            this.CreateItem(13, 93, 1, 1, () => ItemNames.MasterSealOfAscension, MagicEffectNumber.MasterSealOfAscension, 124, SealDuration, false, Boost.Multiply(Stats.MasterExperienceRate, 1.5f)),
+            this.CreateItem(13, 94, 1, 1, () => ItemNames.MasterSealOfWealth, MagicEffectNumber.MasterSealOfWealth, 140, SealDuration, false, Boost.Multiply(Stats.MasterExperienceRate, 2f), Boost.Add(Stats.BonusItemDropRate, SealItemDropRateBonus)),
             this.CreateItem(13, 116, 1, 1, () => ItemNames.SealOfWealth, MagicEffectNumber.SealOfWealthItemDrop, ItemDropSealSubType, SealDuration, false, Boost.Add(Stats.BonusItemDropRate, SealItemDropRateBonus)),
 
             // Talismans, which protect from the death penalty and from the durability loss of the equipped items.
@@ -153,15 +153,16 @@ internal class BuffItems : InitializerBase
             this.CreateItem(14, 76, 2, 2, () => ItemNames.ScrollOfHealth, MagicEffectNumber.ScrollOfHealth, 71, ScrollDuration, false, Boost.Add(Stats.MaximumHealth, 200f)),
             this.CreateItem(14, 77, 2, 2, () => ItemNames.ScrollOfMana, MagicEffectNumber.ScrollOfMana, 72, ScrollDuration, false, Boost.Add(Stats.MaximumMana, 300f)),
             this.CreateItem(14, 97, 2, 2, () => ItemNames.ScrollOfBattle, MagicEffectNumber.ScrollOfBattle, DamageRateScrollSubType, ScrollDuration, false, Boost.Add(Stats.CriticalDamageChance, 0.2f)),
-            this.CreateItem(14, 98, 2, 2, () => ItemNames.ScrollOfStrength, MagicEffectNumber.ScrollOfStrength, DamageRateScrollSubType, ScrollDuration, false, Boost.Add(Stats.ExcellentDamageChance, 0.2f)),
+            this.CreateItem(14, 98, 2, 2, () => ItemNames.ScrollOfStrength, MagicEffectNumber.ScrollOfStrength, 125, ScrollDuration, false, Boost.Add(Stats.ExcellentDamageChance, 0.2f)),
             this.CreateItem(14, 140, 2, 2, () => ItemNames.ScrollOfHealing, MagicEffectNumber.ScrollOfHealing, 75, ScrollDuration, false, Boost.Add(Stats.HealthRecoveryMultiplier, 0.03f), Boost.Add(Stats.MaximumHealth, 100f)),
 
+            // OpenMU-YANG: Distinct sub types (26, 133..136) allow all five elixirs to stack.
             // Elixirs.
             this.CreateItem(14, 78, 1, 2, () => ItemNames.ElixirOfStrength, MagicEffectNumber.ElixirOfStrength, ElixirSubType, ElixirDuration, false, Boost.AddFinal(Stats.TotalStrength, 50f)),
-            this.CreateItem(14, 79, 1, 2, () => ItemNames.ElixirOfAgility, MagicEffectNumber.ElixirOfAgility, ElixirSubType, ElixirDuration, false, Boost.AddFinal(Stats.TotalAgility, 50f)),
-            this.CreateItem(14, 80, 1, 2, () => ItemNames.ElixirOfHealth, MagicEffectNumber.ElixirOfVitality, ElixirSubType, ElixirDuration, false, Boost.AddFinal(Stats.TotalVitality, 50f)),
-            this.CreateItem(14, 81, 1, 2, () => ItemNames.ElixirOfEnergy, MagicEffectNumber.ElixirOfEnergy, ElixirSubType, ElixirDuration, false, Boost.AddFinal(Stats.TotalEnergy, 50f)),
-            this.CreateItem(14, 82, 1, 2, () => ItemNames.ElixirOfControl, MagicEffectNumber.ElixirOfLeadership, ElixirSubType, ElixirDuration, false, Boost.AddFinal(Stats.TotalLeadership, 50f)),
+            this.CreateItem(14, 79, 1, 2, () => ItemNames.ElixirOfAgility, MagicEffectNumber.ElixirOfAgility, 133, ElixirDuration, false, Boost.AddFinal(Stats.TotalAgility, 50f)),
+            this.CreateItem(14, 80, 1, 2, () => ItemNames.ElixirOfHealth, MagicEffectNumber.ElixirOfVitality, 134, ElixirDuration, false, Boost.AddFinal(Stats.TotalVitality, 50f)),
+            this.CreateItem(14, 81, 1, 2, () => ItemNames.ElixirOfEnergy, MagicEffectNumber.ElixirOfEnergy, 135, ElixirDuration, false, Boost.AddFinal(Stats.TotalEnergy, 50f)),
+            this.CreateItem(14, 82, 1, 2, () => ItemNames.ElixirOfControl, MagicEffectNumber.ElixirOfLeadership, 136, ElixirDuration, false, Boost.AddFinal(Stats.TotalLeadership, 50f)),
         };
 
         return items.OfType<ItemDefinition>().ToList();
