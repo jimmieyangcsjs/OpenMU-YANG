@@ -29,7 +29,7 @@
   - **5 种南瓜灯道具**：祝福 / 愤怒 / 呐喊 / 食物 / 饮料（`14/46~50`）
 - 提供幂等可选更新插件 `DisableConsumableBuffStopByDeathUpdatePlugIn`，既有数据库可在后台一键生效。
 - 新增 `ActiveEffectPersistence.ResendActiveEffectsAsync(Player)`，并在 `PlayerMapTransitions` 的复活与切图就绪点各留 1 行钩子：解决 MuMain 在 `ReceiveRevival` / `ReceiveJoinMapServer` 内调用 `CreateCharacterPointer` → `g_CharacterClearBuff` 清空 `m_BuffMap` 导致客户端印章/卷轴/光环图标消失的问题（无需更新客户端，服务端更新即刻生效）。
-- 注：按 Season 6 原版规则，晋升/财富/维持/治愈/大师晋升/大师财富之印共享 `SubType = 24`，使用同类新印章会顶替旧印章（互斥替换，非死亡清除）。
+- 消耗品 Buff 叠加规则（`ExperienceSealRules` + `SplitConsumableBuffSubTypesUpdatePlugIn`）：21 种 Buff 已拆分独立 `SubType`（`14, 16, 24, 26, 124..140`）；普通经验印章（`13/43, 44, 62`）仅非大师可用且相互叠加，大师经验印章（`13/93, 94`）仅大师可用且相互叠加，普通与大师互斥；**维持之印（`13/45`）普通与大师均可用且自由叠加**；卷轴、南瓜灯、樱花与五种秘药均自由叠加。
 
 ### 4. 全量简体中文（`zh-CN`）服务端汉化
 - 补齐 `PlayerMessage.zh-CN.resx`（游戏内公告、活动提示、命令反馈、决斗/家族/转生/攻城战/狼魂要塞/坎特鲁/冰霜之城等）全部 **355** 条缺失翻译（**417/417**）。
@@ -47,21 +47,23 @@
 
 ## 生产服务器部署与镜像更新
 
-> **目录约定（请勿混淆）：**
-> - **服务端 Fork 源码与镜像构建目录**：`/opt/OpenMU-YANG`（`origin` 指向 `jimmieyangcsjs/OpenMU-YANG.git`）
-> - **客户端登录器补丁目录**：`/opt/mu/patches`（仅用于 `openmu-portal` 只读挂载 `/opt/mu/patches:/patches:ro`，**切勿删除**）
-> - **注意**：`/opt/mu` 根目录指向的是**上游原版** `MUnique/OpenMU.git`，**不要**在 `/opt/mu` 下执行 `git pull` 或构建 `openmu-local:latest`。
+> **生产服务器唯一目录约定（请严格遵守，切勿改用其他目录）：**
+> - **服务端 Fork 源码根目录**：`/opt/mu`（`origin` 指向 `jimmieyangcsjs/OpenMU-YANG.git`）
+> - **Docker 构建目录（Build Context）**：`/opt/mu/src`
+> - **Dockerfile 路径**：`/opt/mu/src/Startup/Dockerfile`
+> - **客户端登录器补丁目录**：`/opt/mu/patches`（用于 `openmu-portal` 只读挂载 `/opt/mu/patches:/patches:ro`，**切勿删除或清空**）
+> - **玩家门户源码目录**：`/opt/openmu-portal`
 
 ```bash
-# 1) 进入服务端 fork 目录，核对 origin 后拉取最新代码并重建镜像
-cd /opt/OpenMU-YANG && git remote -v && git pull origin master && docker build -f src/Startup/Dockerfile -t openmu-local:latest src
+# 1) 进入服务端源码目录，核对 origin 后拉取最新代码，并使用 /opt/mu/src 作为构建上下文重建镜像
+cd /opt/mu && git remote -v && git pull origin master && docker build -f /opt/mu/src/Startup/Dockerfile -t openmu-local:latest /opt/mu/src
 ```
 
-2) 构建完成后，在 Portainer 中对 `openmu-server` 堆栈执行 **Update / Recreate**（重启容器以加载新镜像与缓存配置）。
+2) 构建完成后，在 Portainer / Compose 中对 `openmu-server` 堆栈执行 **Update / Recreate**（重启容器以加载新镜像与强制更新插件）。
 
-> 若需首次克隆到 `/opt/OpenMU-YANG`（国内网络可按需加代理前缀）：
+> 若需首次克隆到 `/opt/mu`（国内网络可按需加代理前缀）：
 > ```bash
-> git clone https://github.com/jimmieyangcsjs/OpenMU-YANG.git /opt/OpenMU-YANG
+> git clone https://github.com/jimmieyangcsjs/OpenMU-YANG.git /opt/mu
 > ```
 
 ---

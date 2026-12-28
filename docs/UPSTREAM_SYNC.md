@@ -166,9 +166,9 @@ dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~Translat
 
 ### 4. 部署到既有生产数据库时的注意事项
 
-1. 确认在服务端 fork 目录 `/opt/OpenMU-YANG`（`origin` 指向 `jimmieyangcsjs/OpenMU-YANG.git`，而非上游 `/opt/mu`）拉取代码并构建镜像（保留 `/opt/mu/patches` 给客户端登录器补丁挂载）：
+1. **生产服务器唯一路径约定**：服务端源码根目录固定为 **`/opt/mu`**（`origin` 指向 `jimmieyangcsjs/OpenMU-YANG.git`），Docker 构建目录（Build Context）固定为 **`/opt/mu/src`**（保留 `/opt/mu/patches` 给客户端登录器补丁只读挂载，**切勿删除**）：
    ```bash
-   cd /opt/OpenMU-YANG && git remote -v && git pull origin master && docker build -f src/Startup/Dockerfile -t openmu-local:latest src
+   cd /opt/mu && git remote -v && git pull origin master && docker build -f /opt/mu/src/Startup/Dockerfile -t openmu-local:latest /opt/mu/src
    ```
 2. 备份 PostgreSQL 数据库后再启动/重建新版 `openmu-server` 容器（启动时会自动执行 `AddCharacterActiveEffects` 建表迁移）。
 3. 进入管理后台 → **更新（Updates）**，按需勾选并应用：
