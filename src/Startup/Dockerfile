@@ -20,33 +20,29 @@ EXPOSE 45980
 FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
 WORKDIR /src
 
-COPY Directory.Packages.props .
-COPY Directory.Build.props .
-
-COPY Startup/*.csproj Startup/
-COPY Persistence/**/*.csproj Persistence/
-
-RUN dotnet restore "Startup/MUnique.OpenMU.Startup.csproj"
+# OpenMU-YANG: disable telemetry/logo, collapse restore+build+publish into one pass,
+# reuse BuildKit NuGet cache, skip .nupkg packing and diagnostic analyzers (source generators still run).
+# Pass --build-arg RUN_ANALYZERS=true to re-enable analyzers during image builds.
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+    DOTNET_NOLOGO=1
+ARG RUN_ANALYZERS=false
 
 COPY . .
 
 WORKDIR /src/Startup
 
-RUN dotnet build "MUnique.OpenMU.Startup.csproj" \
-    -c Release \
-    -o /app/build \
-    -p:ci=true
-
-FROM build AS publish
-RUN dotnet publish "MUnique.OpenMU.Startup.csproj" \
-    -c Release \
-    -o /app/publish \
-    -p:ci=true
+RUN --mount=type=cache,id=openmu-nuget,target=/root/.nuget/packages \
+    dotnet publish "MUnique.OpenMU.Startup.csproj" \
+        -c Release \
+        -o /app/publish \
+        -p:ci=true \
+        -p:GeneratePackageOnBuild=false \
+        -p:RunAnalyzersDuringBuild=${RUN_ANALYZERS}
 
 FROM base AS final
 WORKDIR /app
 
-COPY --from=publish /app/publish .
+COPY --from=build /app/publish .
 
 # The container runs as a non-root user, but /app belongs to root. Directories the
 # application writes to have to be created and made writable beforehand - the data
