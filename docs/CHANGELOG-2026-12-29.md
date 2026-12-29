@@ -53,4 +53,19 @@
 
 1. 按 [README.md](../README.md) 使用 `/opt/mu/src/Startup/Dockerfile` 和构建上下文 `/opt/mu/src` 重建 `openmu-local:latest` 并重启容器（Portainer 更新时勿勾选 `Re-pull image`）。
 2. 打开管理后台 **Setup and updates → Captions**（`/config-captions`），点击 *Link captions again* → 筛选 `zh-CN` → 应用推荐变更 → 重启服务端使 `.resx` 新译名同步进数据库。
-3. **既有 `config."PlugInConfiguration"` 公告刷新**：旧数据库初始化时保存的纯英文 JSON（血色城堡 / 赤色要塞 / 恶魔广场 / 幻影寺院 / 欢乐时光 / 清空背包 / 轮播公告）不会自动被代码默认值覆盖，可在后台插件配置页面或通过 SQL 写入 `||zh-CN=...` 双语文本后重启容器生效。
+3. **既有 `config."PlugInConfiguration"` 公告刷新**：旧数据库初始化时保存的纯英文 JSON（血色城堡 / 赤色要塞 / 恶魔广场 / 幻影寺院 / 欢乐时光 / 清空背包 / 轮播公告 / 任务击杀进度 `416c2231-d7fe-414a-9321-26622e262ef5`）不会自动被代码默认值覆盖，可在后台插件配置页面或通过 SQL 写入 `||zh-CN=...` 双语文本后重启容器生效。
+4. **既有账号语言校准**：`data."Account"."LanguageIsoCode"` 为 `varchar(3)`（旧库默认 `'en'`），若为 `'en'` 则 `player.Culture` 会回退英文导致进场提示、活动公告均显示英文；需执行 `UPDATE data."Account" SET "LanguageIsoCode" = 'zh' WHERE "LanguageIsoCode" = 'en';` 并让玩家重登生效。
+
+---
+
+## 四、后续修复与 Docker 构建优化
+
+- **`0a528723`（编译修复）**：`DerivedStatsSnapshotSender.cs` 补齐 `using MUnique.OpenMU.Network;` 修复 Docker Release 构建 `CS1061`。
+- **`0ca422a0`（默认语言与任务击杀进度双语化）**：
+  - `src/Web/AdminPanel.Operations/AccountWriteOperations.cs`：`CreateAccountAsync` 显式设置 `account.LanguageIsoCode = "zh";`（覆盖门户注册与 API 建号）。
+  - `src/Web/Shared/Services/AccountService.cs`：`CreateNewInModalDialogAsync` 显式设置 `item.LanguageIsoCode = "zh";`（覆盖管理后台界面建号）。
+  - 保留 `src/DataModel/Entities/Account.cs` 中 `[DefaultValue("en")]` 不变，避免破坏 `EntityDataContextModelSnapshot.cs` 产生额外 EF 迁移。
+  - `src/GameLogic/PlugIns/QuestMonsterKillCountPlugInConfiguration.cs`：默认 `Message` 更新为 `"[{0}] Defeat {1} - {2}/{3}||zh-CN=[{0}] 击败 {1} - {2}/{3}"`（已核对 `QuestMonsterKillCountPlugIn.cs:59` 使用 `LocalizedString.GetTranslation(player.Culture)`）。
+  - 线上 `mudb` 已同步更新：14 个账号 `LanguageIsoCode` 置为 `'zh'`；插件 `416c2231-d7fe-414a-9321-26622e262ef5` `Message` 已写入上述双语值并校验 JSON 有效。
+- **`ba3d91cb`（Docker 构建加速）**：
+  - `src/Startup/Dockerfile` 合并 `restore`/`build`/`publish` 为单次 `dotnet publish -c Release -o /app/publish -p:ci=true`；启用 `--mount=type=cache,id=openmu-nuget,target=/root/.nuget/packages`（不加 `# syntax=docker/dockerfile:1`）；默认 `-p:GeneratePackageOnBuild=false` 与 `-p:RunAnalyzersDuringBuild=false`（Source Generator 仍运行，可传 `--build-arg RUN_ANALYZERS=true` 恢复检查）；设置 `DOTNET_CLI_TELEMETRY_OPTOUT=1` / `DOTNET_NOLOGO=1`。

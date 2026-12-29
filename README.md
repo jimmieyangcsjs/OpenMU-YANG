@@ -42,11 +42,12 @@
   - 默认 `CharacterNameRegex` 支持**纯英文数字（3~10 字符）**以及**简体中文 / 中英文混排（2~10 字符）**。
   - 在服务端统一校验固定宽度 UTF-8 封包字节上限（**角色名 ≤ 10 字节，最多 3 个汉字；战盟名 ≤ 8 字节，最多 2 个汉字**）并拦截截断产生的 `\uFFFD`，防止乱码脏数据入库。
   - 修复账号存储 `"zh"` 时 `.NET ResourceManager` 无法自动加载 `zh-CN.resx` 的问题，统一解析 `"zh"` / `"zh-CN"` → 具体文化 `zh-CN`（覆盖玩家进场与管理后台补偿邮件）。
+  - **新建账号默认 `"zh"`（零 EF 迁移规范）**：为避免修改 `Account.cs` `[DefaultValue("en")]` 触发 EF 模型快照分叉，在 `AccountWriteOperations.CreateAccountAsync`（覆盖门户注册与 API 建号）和 `AccountService.CreateNewInModalDialogAsync`（覆盖后台界面建号）中显式写入 `LanguageIsoCode = "zh"`；现有数据库账号须同步设为 `'zh'`（`varchar(3)`），否则服务端下发的 `PlayerMessage` 与 `||zh-CN=...` 公告会回退英文。
 - 提供幂等可选更新插件 `EnableChineseCharacterNamesUpdatePlugIn`，仅升级上游默认纯英文正则，不覆盖管理员自定义规则。
 
 ---
 
-## 最新调整细节与运维注意事项（2026-12-28）
+## 最新调整细节与运维注意事项（2026-12-28 ~ 2026-12-29）
 
 ### 1. 消耗品 Buff `SubType` 拆分与经验印章分层规则
 - 强制幂等更新插件：`src/Persistence/Initialization/Updates/SplitConsumableBuffSubTypesUpdatePlugIn.cs`（`IsMandatory = true`，GUID `08A5629D-5FC9-4216-ACDF-C5658E3BFF0E`），启动时自动核对 21 种消耗品 Buff 的独立 `SubType`（`14, 16, 24, 26, 124..140`）：
@@ -62,7 +63,12 @@
 
 ### 3. 构建、测试与 Portainer 部署注意事项
 - **唯一路径**：源码根目录 `/opt/mu`（`origin` 指向 `jimmieyangcsjs/OpenMU-YANG.git`），Docker 构建上下文 `/opt/mu/src`，保留 `/opt/mu/patches` 给 `openmu-portal` 只读挂载。
-- **构建警告说明**：`docker build` 期间出现 `/src/Web/Shared/Components/Form/ValueTable.razor.cs(67,31): warning SA1129: Do not use default value type constructor` 属于上游 `MUnique/OpenMU` 自带的 **StyleCop 代码风格警告**，**不影响编译结果与游戏运行**；只要最终正常生成 `openmu-local:latest` 且无 `error` 即可部署。
+- **Docker 构建加速规范（`src/Startup/Dockerfile`，`ba3d91cb`）**：
+  - 合并为单次 `dotnet publish -c Release -o /app/publish -p:ci=true`（移除废弃的 `dotnet build -o /app/build` 中间层与重复 restore）。
+  - 启用 BuildKit 持久化缓存挂载 `--mount=type=cache,id=openmu-nuget,target=/root/.nuget/packages`（**不加 `# syntax=docker/dockerfile:1`**，避免国内拉取前端镜像超时）。
+  - 默认 `-p:GeneratePackageOnBuild=false`（跳过无用的 `.nupkg` 打包）与 `-p:RunAnalyzersDuringBuild=false`（跳过 `StyleCop` 等诊断分析器，**Source Generator 仍正常执行**；如需镜像内检查可传 `--build-arg RUN_ANALYZERS=true`），并设置 `DOTNET_CLI_TELEMETRY_OPTOUT=1` / `DOTNET_NOLOGO=1`。
+  - **维护要求**：平时**勿随意执行 `docker builder prune`**，否则会清空 `openmu-nuget` 缓存卷导致下次重下依赖。
+- **历史构建警告说明**：若显式传入 `--build-arg RUN_ANALYZERS=true` 或本地全量编译时看到 `ValueTable.razor.cs(67,31): warning SA1129`，属于上游自带 StyleCop 风格警告，不影响运行。
 - **Portainer 更新堆栈**：点击 **Update the stack** 或对 `openmu-server` 执行 **Recreate** 时，**不要勾选 `Re-pull image`**，否则会拉取失败或覆盖本地镜像。
 - **无需重建门户**：仅修改服务端逻辑或客户端补丁时无需重建 `openmu-portal`。
 
@@ -107,7 +113,7 @@ dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~Translat
 
 ## 版本更新记录
 
-- **2026-12-29**：详见 [docs/CHANGELOG-2026-12-29.md](docs/CHANGELOG-2026-12-29.md)——新增双端权威属性快照 `C1 70 F3 70` v1（112B，`be7a9cac`），依据 `mu.dvg.cn`（`cn-s20-20260802`）完成服务端全量国服精细汉化并补齐入侵/轮播/命令双语默认公告。
+- **2026-12-29**：详见 [docs/CHANGELOG-2026-12-29.md](docs/CHANGELOG-2026-12-29.md)——新增双端权威属性快照 `C1 70 F3 70` v1（112B，`be7a9cac` / 编译修复 `0a528723`），依据 `mu.dvg.cn`（`cn-s20-20260802`）完成服务端全量国服精细汉化与双语默认公告，将新建账号默认 `LanguageIsoCode` 设为 `"zh"` 并补齐 `QuestMonsterKillCountPlugIn` 双语默认值（`0ca422a0`），以及 `src/Startup/Dockerfile` 单次发布与 NuGet 缓存优化（`ba3d91cb`）。
 - **2026-12-27（`c61042b3..532e90c0`）**：详见 [docs/CHANGELOG-2026-12-27.md](docs/CHANGELOG-2026-12-27.md)——完成全量 `zh-CN` 汉化、解除 Buff 24.85 天定时器溢出、新增 `CharacterActiveEffect` 持久化、17 种 Buff 死亡保留、复活/切图自动重发存活 Buff、原生简体中文角色/战盟名与 `zh` → `zh-CN` 映射、X 店真单次 7天/30天 `ConsumableBuffProductDelivery` 直发。
 
 > **运维提醒**：Season 6 协议角色名字段固定 **10 字节 UTF-8**（最多 3 个汉字），请勿在管理后台直接填入 > 10 字节的角色名，否则会导致对应账号拉取角色列表时抛出 `ArgumentException`。
