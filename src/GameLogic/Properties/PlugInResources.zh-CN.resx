@@ -464,10 +464,10 @@
     <value>处理炎狼兽的血色风暴技能，随机将目标一件已装备物品的耐久度减半。</value>
   </data>
   <data name="PollutionSkillPlugIn_Name" xml:space="preserve">
-    <value>幻兽技能</value>
+    <value>聚灵技能</value>
   </data>
   <data name="PollutionSkillPlugIn_Description" xml:space="preserve">
-    <value>处理召唤术师的幻兽技能（污灵之书），有概率将目标向远离攻击者的方向击退两格。</value>
+    <value>处理召唤术师的聚灵技能（污灵之书），有概率将目标向远离攻击者的方向击退两格。</value>
   </data>
   <data name="RequiemSkillPlugIn_Name" xml:space="preserve">
     <value>安魂弥撒技能</value>
@@ -2354,10 +2354,10 @@
     <value>游戏内商城（X店）。停用后无法打开商城，其配置中包含赠礼、储物栏大小等设置。</value>
   </data>
   <data name="GoblinPointsForPlayTimePlugIn_Name" xml:space="preserve">
-    <value>在线时长奖励哥布林点数</value>
+    <value>在线时长奖励小霸王币</value>
   </data>
   <data name="GoblinPointsForPlayTimePlugIn_Description" xml:space="preserve">
-    <value>根据玩家的在线游戏时长发放商城哥布林点数。</value>
+    <value>根据玩家的在线游戏时长发放商城小霸王币。</value>
   </data>
   <data name="ClientSerialCheckFeaturePlugIn_Name" xml:space="preserve">
     <value>客户端序列号校验</value>

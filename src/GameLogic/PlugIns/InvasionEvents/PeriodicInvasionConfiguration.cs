@@ -19,8 +19,8 @@ public class PeriodicInvasionConfiguration : PeriodicTaskConfiguration
     /// </summary>
     public PeriodicInvasionConfiguration()
     {
-        this.StartMessage = "Invasion has started!";
-        this.EndMessage = "Invasion has ended!";
+        this.StartMessage = "Invasion has started!||zh-CN=怪物入侵活动已开始！";
+        this.EndMessage = "Invasion has ended!||zh-CN=怪物入侵活动已结束！";
     }
 
     /// <summary>

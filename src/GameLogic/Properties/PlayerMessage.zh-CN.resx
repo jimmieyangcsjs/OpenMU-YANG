@@ -460,7 +460,7 @@
     <value>第 1 阶段：击败怪物，解除玛雅力量的封印！</value>
   </data>
   <data name="KanturuMayaLeftHandAppeared" xml:space="preserve">
-    <value>玛雅（左手）出现了！摧毁它！</value>
+    <value>玛雅副手（左）出现了！摧毁它！</value>
   </data>
   <data name="KanturuPhase1Cleared" xml:space="preserve">
     <value>第 1 阶段已通关！第 2 阶段将在 2 分钟后开始……</value>
@@ -469,7 +469,7 @@
     <value>第 2 阶段：更多的玛雅仆从已经抵达！</value>
   </data>
   <data name="KanturuMayaRightHandAppeared" xml:space="preserve">
-    <value>玛雅（右手）出现了！摧毁它！</value>
+    <value>玛雅副手（右）出现了！摧毁它！</value>
   </data>
   <data name="KanturuPhase2Cleared" xml:space="preserve">
     <value>第 2 阶段已通关！第 3 阶段将在 2 分钟后开始……</value>
@@ -992,7 +992,7 @@
 扩展背包数：{18}</value>
   </data>
   <data name="CrywolfNotify1" xml:space="preserve">
-    <value>巴卡斯已与困顿军团联手，正准备进攻狼魂要塞。</value>
+    <value>巴卡斯已与昆顿军团联手，正准备进攻狼魂要塞。</value>
   </data>
   <data name="CrywolfNotify2" xml:space="preserve">
     <value>巴卡斯军团已做好进攻狼魂要塞的准备。</value>
@@ -1100,7 +1100,7 @@
     <value>骑乘坐骑时无法与祭坛缔结契约。</value>
   </data>
   <data name="GoblinPointsForPlayTime" xml:space="preserve">
-    <value>你因在线时长获得了 {0} 哥布林点数。</value>
+    <value>你因在线时长获得了 {0} 小霸王币。</value>
   </data>
   <data name="CashShopVaultExtended" xml:space="preserve">
     <value>你的仓库已扩展。</value>
@@ -1121,7 +1121,7 @@
     <value>WCoin (P)</value>
   </data>
   <data name="ShopCurrencyGoblinPoints" xml:space="preserve">
-    <value>哥布林点数</value>
+    <value>小霸王币</value>
   </data>
   <data name="PlayerShopCurrencyNotAllowed" xml:space="preserve">
     <value>个人商店不允许使用 {0} 定价。</value>

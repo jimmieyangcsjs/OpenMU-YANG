@@ -80,7 +80,7 @@ public class ServerAnnouncementsPlugIn : IPeriodicTaskPlugIn, ISupportCustomConf
         {
             Messages =
             {
-                new() { Text = "Our team will never ask you for your password." },
+                new() { Text = "Our team will never ask you for your password.||zh-CN=官方团队绝不会向你索要密码，请注意保护账号安全。" },
             },
         };
     }

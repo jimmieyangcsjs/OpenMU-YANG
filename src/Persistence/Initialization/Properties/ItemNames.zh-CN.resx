@@ -181,13 +181,13 @@
     <value>至尊权杖</value>
   </data>
   <data name="DivineScepterOfArchangel" xml:space="preserve">
-    <value>大天使权杖</value>
+    <value>大天使绝对权杖</value>
   </data>
   <data name="SoleilScepter" xml:space="preserve">
-    <value>圣尊天使之杖</value>
+    <value>圣尊天使权杖</value>
   </data>
   <data name="ShiningScepter" xml:space="preserve">
-    <value>弹奏权杖</value>
+    <value>圣光权杖</value>
   </data>
   <data name="FrostMace" xml:space="preserve">
     <value>巨毒之刺</value>
@@ -289,7 +289,7 @@
     <value>圣灵之弓</value>
   </data>
   <data name="DivineCrossbowOfArchangel" xml:space="preserve">
-    <value>大天使之弓</value>
+    <value>大天使之弩</value>
   </data>
   <data name="GreatReignCrossbow" xml:space="preserve">
     <value>追月神弩</value>
@@ -301,10 +301,10 @@
     <value>紫焰之弓</value>
   </data>
   <data name="AlbatrossBow" xml:space="preserve">
-    <value>神羽之弓</value>
+    <value>碧影魔弓</value>
   </data>
   <data name="StingerBow" xml:space="preserve">
-    <value>傲视魔弓</value>
+    <value>神羽之弓</value>
   </data>
   <data name="AirLynBow" xml:space="preserve">
     <value>圣天使之弓</value>
@@ -1285,13 +1285,13 @@
     <value>凤魂之靴</value>
   </data>
   <data name="WingsOfElf" xml:space="preserve">
-    <value>精灵翅膀</value>
+    <value>精灵之翼</value>
   </data>
   <data name="WingsOfHeaven" xml:space="preserve">
-    <value>天使翅膀</value>
+    <value>天使之翼</value>
   </data>
   <data name="WingsOfSatan" xml:space="preserve">
-    <value>恶魔翅膀</value>
+    <value>恶魔之翼</value>
   </data>
   <data name="WingsOfSpirits" xml:space="preserve">
     <value>圣灵之翼</value>
@@ -1306,7 +1306,7 @@
     <value>暗黑之翼</value>
   </data>
   <data name="OrbOfTwistingSlash" xml:space="preserve">
-    <value>玄月斩之石</value>
+    <value>霹雳回旋斩之石</value>
   </data>
   <data name="OrbOfHealing" xml:space="preserve">
     <value>治疗之石</value>
@@ -1351,7 +1351,7 @@
     <value>星云召唤卷轴</value>
   </data>
   <data name="ScrollOfCriticalDamage" xml:space="preserve">
-    <value>致命圣印卷轴</value>
+    <value>天辉圣印卷轴</value>
   </data>
   <data name="ScrollOfElectricSpark" xml:space="preserve">
     <value>圣极光卷轴</value>
@@ -1453,94 +1453,94 @@
     <value>光之石（5阶）</value>
   </data>
   <data name="SeedSphereFire1" xml:space="preserve">
-    <value>荧光宝石（火，1阶）</value>
+    <value>荧光宝石（火）[阶段：1]</value>
   </data>
   <data name="SeedSphereWater1" xml:space="preserve">
-    <value>荧光宝石（水，1阶）</value>
+    <value>荧光宝石（水）[阶段：1]</value>
   </data>
   <data name="SeedSphereIce1" xml:space="preserve">
-    <value>荧光宝石（冰，1阶）</value>
+    <value>荧光宝石（冰）[阶段：1]</value>
   </data>
   <data name="SeedSphereWind1" xml:space="preserve">
-    <value>荧光宝石（风，1阶）</value>
+    <value>荧光宝石（风）[阶段：1]</value>
   </data>
   <data name="SeedSphereLightning1" xml:space="preserve">
-    <value>荧光宝石（雷，1阶）</value>
+    <value>荧光宝石（雷）[阶段：1]</value>
   </data>
   <data name="SeedSphereEarth1" xml:space="preserve">
-    <value>荧光宝石（土，1阶）</value>
+    <value>荧光宝石（土）[阶段：1]</value>
   </data>
   <data name="SeedSphereFire2" xml:space="preserve">
-    <value>荧光宝石（火，2阶）</value>
+    <value>荧光宝石（火）[阶段：2]</value>
   </data>
   <data name="SeedSphereWater2" xml:space="preserve">
-    <value>荧光宝石（水，2阶）</value>
+    <value>荧光宝石（水）[阶段：2]</value>
   </data>
   <data name="SeedSphereIce2" xml:space="preserve">
-    <value>荧光宝石（冰，2阶）</value>
+    <value>荧光宝石（冰）[阶段：2]</value>
   </data>
   <data name="SeedSphereWind2" xml:space="preserve">
-    <value>荧光宝石（风，2阶）</value>
+    <value>荧光宝石（风）[阶段：2]</value>
   </data>
   <data name="SeedSphereLightning2" xml:space="preserve">
-    <value>荧光宝石（雷，2阶）</value>
+    <value>荧光宝石（雷）[阶段：2]</value>
   </data>
   <data name="SeedSphereEarth2" xml:space="preserve">
-    <value>荧光宝石（土，2阶）</value>
+    <value>荧光宝石（土）[阶段：2]</value>
   </data>
   <data name="SeedSphereFire3" xml:space="preserve">
-    <value>荧光宝石（火，3阶）</value>
+    <value>荧光宝石（火）[阶段：3]</value>
   </data>
   <data name="SeedSphereWater3" xml:space="preserve">
-    <value>荧光宝石（水，3阶）</value>
+    <value>荧光宝石（水）[阶段：3]</value>
   </data>
   <data name="SeedSphereIce3" xml:space="preserve">
-    <value>荧光宝石（冰，3阶）</value>
+    <value>荧光宝石（冰）[阶段：3]</value>
   </data>
   <data name="SeedSphereWind3" xml:space="preserve">
-    <value>荧光宝石（风，3阶）</value>
+    <value>荧光宝石（风）[阶段：3]</value>
   </data>
   <data name="SeedSphereLightning3" xml:space="preserve">
-    <value>荧光宝石（雷，3阶）</value>
+    <value>荧光宝石（雷）[阶段：3]</value>
   </data>
   <data name="SeedSphereEarth3" xml:space="preserve">
-    <value>荧光宝石（土，3阶）</value>
+    <value>荧光宝石（土）[阶段：3]</value>
   </data>
   <data name="SeedSphereFire4" xml:space="preserve">
-    <value>荧光宝石（火，4阶）</value>
+    <value>荧光宝石（火）[阶段：4]</value>
   </data>
   <data name="SeedSphereWater4" xml:space="preserve">
-    <value>荧光宝石（水，4阶）</value>
+    <value>荧光宝石（水）[阶段：4]</value>
   </data>
   <data name="SeedSphereIce4" xml:space="preserve">
-    <value>荧光宝石（冰，4阶）</value>
+    <value>荧光宝石（冰）[阶段：4]</value>
   </data>
   <data name="SeedSphereWind4" xml:space="preserve">
-    <value>荧光宝石（风，4阶）</value>
+    <value>荧光宝石（风）[阶段：4]</value>
   </data>
   <data name="SeedSphereLightning4" xml:space="preserve">
-    <value>荧光宝石（雷，4阶）</value>
+    <value>荧光宝石（雷）[阶段：4]</value>
   </data>
   <data name="SeedSphereEarth4" xml:space="preserve">
-    <value>荧光宝石（土，4阶）</value>
+    <value>荧光宝石（土）[阶段：4]</value>
   </data>
   <data name="SeedSphereFire5" xml:space="preserve">
-    <value>荧光宝石（火，5阶）</value>
+    <value>荧光宝石（火）[阶段：5]</value>
   </data>
   <data name="SeedSphereWater5" xml:space="preserve">
-    <value>荧光宝石（水，5阶）</value>
+    <value>荧光宝石（水）[阶段：5]</value>
   </data>
   <data name="SeedSphereIce5" xml:space="preserve">
-    <value>荧光宝石（冰，5阶）</value>
+    <value>荧光宝石（冰）[阶段：5]</value>
   </data>
   <data name="SeedSphereWind5" xml:space="preserve">
-    <value>荧光宝石（风，5阶）</value>
+    <value>荧光宝石（风）[阶段：5]</value>
   </data>
   <data name="SeedSphereLightning5" xml:space="preserve">
-    <value>荧光宝石（雷，5阶）</value>
+    <value>荧光宝石（雷）[阶段：5]</value>
   </data>
   <data name="SeedSphereEarth5" xml:space="preserve">
-    <value>荧光宝石（土，5阶）</value>
+    <value>荧光宝石（土）[阶段：5]</value>
   </data>
   <data name="PackedJewelOfLife" xml:space="preserve">
     <value>生命宝石组合</value>
@@ -1621,7 +1621,7 @@
     <value>大天使武器</value>
   </data>
   <data name="WizardSRing" xml:space="preserve">
-    <value>战士指环</value>
+    <value>魔法戒指</value>
   </data>
   <data name="RingOfFire" xml:space="preserve">
     <value>火之指环</value>
@@ -1633,7 +1633,7 @@
     <value>风之指环</value>
   </data>
   <data name="RingOfMagic" xml:space="preserve">
-    <value>魔法戒指</value>
+    <value>魔之指环</value>
   </data>
   <data name="PendantOfIce" xml:space="preserve">
     <value>冰之项链</value>
@@ -1672,7 +1672,7 @@
     <value>折断的角</value>
   </data>
   <data name="HornOfFenrir" xml:space="preserve">
-    <value>炎狼兽的角</value>
+    <value>炎狼兽之角</value>
   </data>
   <data name="MoonstonePendant" xml:space="preserve">
     <value>悬石</value>
@@ -1795,7 +1795,7 @@
     <value>帝王之书;荣誉戒指</value>
   </data>
   <data name="BrokenSwordDarkStone" xml:space="preserve">
-    <value>断魂之剑;暗黑之石</value>
+    <value>断魂之剑;神秘水晶</value>
   </data>
   <data name="TearOfElf" xml:space="preserve">
     <value>精灵之泪</value>
@@ -1879,13 +1879,13 @@
     <value>烟花</value>
   </data>
   <data name="FlameOfDeathBeamKnight" xml:space="preserve">
-    <value>天魔菲尼斯的火种</value>
+    <value>炽炎魔的火种</value>
   </data>
   <data name="HornOfHellMaine" xml:space="preserve">
     <value>炽炎魔的角</value>
   </data>
   <data name="FeatherOfDarkPhoenix" xml:space="preserve">
-    <value>丛林召唤者的羽毛</value>
+    <value>天魔菲尼斯的羽毛</value>
   </data>
   <data name="EyeOfAbyssal" xml:space="preserve">
     <value>深渊之眼</value>
@@ -2008,7 +2008,7 @@
     <value>狂暴术羊皮纸</value>
   </data>
   <data name="SleepParchment" xml:space="preserve">
-    <value>昏睡术羊皮纸</value>
+    <value>昏睡术羊皮卷</value>
   </data>
   <data name="WeaknessParchment" xml:space="preserve">
     <value>虚弱阵羊皮纸</value>
@@ -2032,7 +2032,7 @@
     <value>炎龙拳羊皮纸</value>
   </data>
   <data name="DragonSlasherParchment" xml:space="preserve">
-    <value>嗜血之龙羊皮纸</value>
+    <value>噬血之龙羊皮卷</value>
   </data>
   <data name="IgnoreDefenseParchment" xml:space="preserve">
     <value>斗神-破羊皮纸</value>
@@ -2044,7 +2044,7 @@
     <value>斗神-御羊皮纸</value>
   </data>
   <data name="SmallCapeOfLord" xml:space="preserve">
-    <value>小王者披风</value>
+    <value>小帝王披风</value>
   </data>
   <data name="SmallWingOfCurse" xml:space="preserve">
     <value>小灾难之翼</value>
@@ -2053,7 +2053,7 @@
     <value>小精灵之翼</value>
   </data>
   <data name="SmallWingsOfHeaven" xml:space="preserve">
-    <value>小天使之翼</value>
+    <value>小天空之翼</value>
   </data>
   <data name="SmallWingsOfSatan" xml:space="preserve">
     <value>小恶魔之翼</value>
@@ -2212,16 +2212,16 @@
     <value>亚特兰蒂斯之靴</value>
   </data>
   <data name="StormJahadHelm" xml:space="preserve">
-    <value>暴风扎哈德之盔</value>
+    <value>暴风毁灭之盔</value>
   </data>
   <data name="StormJahadArmor" xml:space="preserve">
-    <value>暴风扎哈德之铠</value>
+    <value>暴风毁灭之铠</value>
   </data>
   <data name="StormJahadPants" xml:space="preserve">
-    <value>暴风扎哈德之护腿</value>
+    <value>暴风毁灭护腿</value>
   </data>
   <data name="StormJahadBoots" xml:space="preserve">
-    <value>暴风扎哈德之靴</value>
+    <value>暴风毁灭之靴</value>
   </data>
   <data name="FirstLuckyArmorTicket" xml:space="preserve">
     <value>一阶幸运铠甲券</value>
@@ -2260,10 +2260,10 @@
     <value>提升宝石</value>
   </data>
   <data name="SealOfAscension" xml:space="preserve">
-    <value>晋升之印</value>
+    <value>经验印章</value>
   </data>
   <data name="SealOfWealth" xml:space="preserve">
-    <value>财富之印</value>
+    <value>神圣印章</value>
   </data>
   <data name="SealOfSustenance" xml:space="preserve">
     <value>维持之印</value>
@@ -2275,10 +2275,10 @@
     <value>神圣之印</value>
   </data>
   <data name="MasterSealOfAscension" xml:space="preserve">
-    <value>大师晋升之印</value>
+    <value>大师等级经验印章</value>
   </data>
   <data name="MasterSealOfWealth" xml:space="preserve">
-    <value>大师财富之印</value>
+    <value>大师等级神圣印章</value>
   </data>
   <data name="MaxAgBoostAura" xml:space="preserve">
     <value>最大AG提升光环</value>
@@ -2320,10 +2320,10 @@
     <value>统率秘药</value>
   </data>
   <data name="ScrollOfBattle" xml:space="preserve">
-    <value>战斗卷轴</value>
+    <value>幸运一击卷轴</value>
   </data>
   <data name="ScrollOfStrength" xml:space="preserve">
-    <value>强化卷轴</value>
+    <value>卓越一击卷轴</value>
   </data>
   <data name="ScrollOfHealing" xml:space="preserve">
     <value>治疗卷轴</value>
@@ -2332,7 +2332,7 @@
     <value>幸运符咒</value>
   </data>
   <data name="TalismanOfChaosAssembly" xml:space="preserve">
-    <value>混沌合成符咒</value>
+    <value>合成保护符咒</value>
   </data>
   <data name="InvitationToSantaVillage" xml:space="preserve">
     <value>圣诞村邀请函</value>

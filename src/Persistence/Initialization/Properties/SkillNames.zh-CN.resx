@@ -25,7 +25,7 @@
     <value>冰霜巨蛛坠击</value>
   </data>
   <data name="Ice" xml:space="preserve">
-    <value>冰封术</value>
+    <value>冰封</value>
   </data>
   <data name="Lightning" xml:space="preserve">
     <value>掌心雷</value>
@@ -49,16 +49,16 @@
     <value>守护之光</value>
   </data>
   <data name="Heal" xml:space="preserve">
-    <value>治疗术</value>
+    <value>治疗</value>
   </data>
   <data name="FlameOfEvilMonster" xml:space="preserve">
-    <value>邪恶火焰（怪物）</value>
+    <value>恶魔的咆哮（怪物）</value>
   </data>
   <data name="Poison" xml:space="preserve">
-    <value>毒咒术</value>
+    <value>毒咒</value>
   </data>
   <data name="Meteorite" xml:space="preserve">
-    <value>陨石术</value>
+    <value>陨石</value>
   </data>
   <data name="PowerWave" xml:space="preserve">
     <value>真空波</value>
@@ -76,13 +76,13 @@
     <value>龙卷风</value>
   </data>
   <data name="Flame" xml:space="preserve">
-    <value>火龙术</value>
+    <value>火龙</value>
   </data>
   <data name="Teleport" xml:space="preserve">
     <value>瞬间移动</value>
   </data>
   <data name="FireBall" xml:space="preserve">
-    <value>火球术</value>
+    <value>火球</value>
   </data>
   <data name="Uppercut" xml:space="preserve">
     <value>升龙击</value>
@@ -91,7 +91,7 @@
     <value>圣盾防御</value>
   </data>
   <data name="AquaBeam" xml:space="preserve">
-    <value>极光术</value>
+    <value>极光</value>
   </data>
   <data name="Hellfire" xml:space="preserve">
     <value>地狱火</value>
@@ -100,7 +100,7 @@
     <value>黑龙波</value>
   </data>
   <data name="SummonBali" xml:space="preserve">
-    <value>召唤巴里</value>
+    <value>召唤守护兽巴里</value>
   </data>
   <data name="SummonDarkKnight" xml:space="preserve">
     <value>召唤暗黑骑士</value>
@@ -115,13 +115,13 @@
     <value>召唤石巨人</value>
   </data>
   <data name="FireBreath" xml:space="preserve">
-    <value>火焰吐息</value>
+    <value>流星焰</value>
   </data>
   <data name="Inferno" xml:space="preserve">
     <value>毁灭烈焰</value>
   </data>
   <data name="Cometfall" xml:space="preserve">
-    <value>爆炎术</value>
+    <value>爆炎</value>
   </data>
   <data name="TwistingSlash" xml:space="preserve">
     <value>霹雳回旋斩</value>
@@ -133,7 +133,7 @@
     <value>通用怪物技能</value>
   </data>
   <data name="ForceWave" xml:space="preserve">
-    <value>冲击</value>
+    <value>冲击波</value>
   </data>
   <data name="DeathStab" xml:space="preserve">
     <value>袭风刺</value>
@@ -142,13 +142,13 @@
     <value>雷霆裂闪</value>
   </data>
   <data name="StrikeOfDestruction" xml:space="preserve">
-    <value>毁灭一击</value>
+    <value>致命一击</value>
   </data>
   <data name="InfinityArrow" xml:space="preserve">
     <value>无影箭</value>
   </data>
   <data name="PlasmaStorm" xml:space="preserve">
-    <value>等离子风暴</value>
+    <value>炎狼闪电链</value>
   </data>
   <data name="PowerSlash" xml:space="preserve">
     <value>天雷闪</value>
@@ -160,7 +160,7 @@
     <value>地裂</value>
   </data>
   <data name="Decay" xml:space="preserve">
-    <value>毒炎术</value>
+    <value>毒炎</value>
   </data>
   <data name="IceStorm" xml:space="preserve">
     <value>暴风雪</value>
@@ -178,19 +178,19 @@
     <value>幽冥青狼拳</value>
   </data>
   <data name="BeastUppercut" xml:space="preserve">
-    <value>斗气爆裂拳</value>
+    <value>斗气爆裂</value>
   </data>
   <data name="Pollution" xml:space="preserve">
-    <value>幻兽</value>
+    <value>聚灵</value>
   </data>
   <data name="Requiem" xml:space="preserve">
     <value>安魂弥撒</value>
   </data>
   <data name="Explosion" xml:space="preserve">
-    <value>爆裂击</value>
+    <value>星爆</value>
   </data>
   <data name="PhoenixShot" xml:space="preserve">
-    <value>凤凰射击</value>
+    <value>神圣气旋</value>
   </data>
   <data name="IncreaseBlock" xml:space="preserve">
     <value>斗神-御</value>
@@ -202,7 +202,7 @@
     <value>斗神-破</value>
   </data>
   <data name="DragonSlasher" xml:space="preserve">
-    <value>嗜血之龙</value>
+    <value>噬血之龙</value>
   </data>
   <data name="DragonRoar" xml:space="preserve">
     <value>炎龙拳</value>
@@ -256,7 +256,7 @@
     <value>圣极光</value>
   </data>
   <data name="IncreaseCriticalDamage" xml:space="preserve">
-    <value>会心伤害提升</value>
+    <value>天辉圣印</value>
   </data>
   <data name="Summon" xml:space="preserve">
     <value>星云召唤</value>
@@ -265,7 +265,7 @@
     <value>星云火链</value>
   </data>
   <data name="FlameStrike" xml:space="preserve">
-    <value>烈焰强击</value>
+    <value>火剑袭</value>
   </data>
   <data name="Recovery" xml:space="preserve">
     <value>防护值恢复</value>
@@ -379,10 +379,10 @@
     <value>武器精通</value>
   </data>
   <data name="BeastUppercutMastery" xml:space="preserve">
-    <value>斗气爆裂拳精通</value>
+    <value>斗气爆裂精通</value>
   </data>
   <data name="BeastUppercutStrengthener" xml:space="preserve">
-    <value>斗气爆裂拳强化</value>
+    <value>斗气爆裂强化</value>
   </data>
   <data name="KillingBlowMastery" xml:space="preserve">
     <value>幽冥青狼拳精通</value>
@@ -424,13 +424,13 @@
     <value>火舞旋风强化</value>
   </data>
   <data name="CritDMGIncPowUp3" xml:space="preserve">
-    <value>会心伤害提升(3)</value>
+    <value>天辉圣印强化(3)</value>
   </data>
   <data name="CritDMGIncPowUp2" xml:space="preserve">
-    <value>会心伤害提升(2)</value>
+    <value>天辉圣印强化(2)</value>
   </data>
   <data name="CriticalDMGIncPowUp" xml:space="preserve">
-    <value>会心伤害提升</value>
+    <value>天辉圣印强化</value>
   </data>
   <data name="EarthshakeMastery" xml:space="preserve">
     <value>地裂精通</value>
@@ -448,16 +448,16 @@
     <value>星云火链强化</value>
   </data>
   <data name="ForceWaveStreng" xml:space="preserve">
-    <value>冲击强化</value>
+    <value>冲击波强化</value>
   </data>
   <data name="Force" xml:space="preserve">
-    <value>斗气</value>
+    <value>冲击</value>
   </data>
   <data name="BloodAttackStrengthen" xml:space="preserve">
     <value>嗜血攻击强化</value>
   </data>
   <data name="IceStrengthener" xml:space="preserve">
-    <value>冰封术强化</value>
+    <value>冰封强化</value>
   </data>
   <data name="MagicMastery" xml:space="preserve">
     <value>魔法精通</value>
@@ -469,7 +469,7 @@
     <value>毁灭烈焰强化</value>
   </data>
   <data name="FlameStrengthener" xml:space="preserve">
-    <value>火龙术强化</value>
+    <value>火龙强化</value>
   </data>
   <data name="PowerSlashStreng" xml:space="preserve">
     <value>天雷闪强化</value>
@@ -544,16 +544,16 @@
     <value>无影箭强化</value>
   </data>
   <data name="CrossbowMastery" xml:space="preserve">
-    <value>弩精通</value>
+    <value>弩类精通</value>
   </data>
   <data name="CrossbowStrengthener" xml:space="preserve">
-    <value>弩强化</value>
+    <value>弩类强化</value>
   </data>
   <data name="BowMastery" xml:space="preserve">
-    <value>弓精通</value>
+    <value>弓类精通</value>
   </data>
   <data name="BowStrengthener" xml:space="preserve">
-    <value>弓强化</value>
+    <value>弓类强化</value>
   </data>
   <data name="IceArrowStrengthener" xml:space="preserve">
     <value>冰封箭强化</value>
@@ -586,7 +586,7 @@
     <value>召唤兽强化(1)</value>
   </data>
   <data name="HealStrengthener" xml:space="preserve">
-    <value>治疗术强化</value>
+    <value>治疗强化</value>
   </data>
   <data name="MinimumWizardryInc" xml:space="preserve">
     <value>最小魔法攻击力提升</value>
@@ -613,10 +613,10 @@
     <value>地狱火强化</value>
   </data>
   <data name="DecayStrengthener" xml:space="preserve">
-    <value>毒炎术强化</value>
+    <value>毒炎强化</value>
   </data>
   <data name="PoisonStrengthener" xml:space="preserve">
-    <value>毒咒术强化</value>
+    <value>毒咒强化</value>
   </data>
   <data name="EvilSpiritStreng" xml:space="preserve">
     <value>黑龙波强化</value>
@@ -631,16 +631,16 @@
     <value>生命之光强化</value>
   </data>
   <data name="SpearMastery" xml:space="preserve">
-    <value>矛精通</value>
+    <value>矛类精通</value>
   </data>
   <data name="SpearStrengthener" xml:space="preserve">
-    <value>矛强化</value>
+    <value>矛类强化</value>
   </data>
   <data name="MaceMastery" xml:space="preserve">
-    <value>锤精通</value>
+    <value>锤类精通</value>
   </data>
   <data name="MaceStrengthener" xml:space="preserve">
-    <value>锤强化</value>
+    <value>锤类强化</value>
   </data>
   <data name="OneHandedSwordMast" xml:space="preserve">
     <value>单手剑精通</value>
@@ -661,7 +661,7 @@
     <value>最大生命值提升</value>
   </data>
   <data name="StrikeOfDestrStr" xml:space="preserve">
-    <value>毁灭一击强化</value>
+    <value>致命一击强化</value>
   </data>
   <data name="DeathStabStrengthener" xml:space="preserve">
     <value>袭风刺强化</value>
@@ -751,16 +751,16 @@
     <value>冲锋</value>
   </data>
   <data name="ShieldBurn" xml:space="preserve">
-    <value>护盾燃烧</value>
+    <value>腐蚀咒语</value>
   </data>
   <data name="SpellOfPursuit" xml:space="preserve">
-    <value>追击符咒</value>
+    <value>追踪咒语</value>
   </data>
   <data name="SpellOfRestriction" xml:space="preserve">
-    <value>束缚符咒</value>
+    <value>束缚咒语</value>
   </data>
   <data name="SpellOfProtection" xml:space="preserve">
-    <value>守护符咒</value>
+    <value>保护咒语</value>
   </data>
   <data name="PotionOfSoul" xml:space="preserve">
     <value>灵魂药水</value>
@@ -775,48 +775,48 @@
     <value>魔法攻击免疫</value>
   </data>
   <data name="SummonMonster" xml:space="preserve">
-    <value>召唤怪物</value>
+    <value>怪物召唤</value>
   </data>
   <data name="FireBlast" xml:space="preserve">
-    <value>火焰爆破</value>
+    <value>神圣火焰</value>
   </data>
   <data name="ManaRays" xml:space="preserve">
-    <value>魔力射线</value>
+    <value>幻魔光束</value>
   </data>
   <data name="AbolishMagic" xml:space="preserve">
     <value>解除魔法</value>
   </data>
   <data name="CancelInvisibility" xml:space="preserve">
-    <value>解除隐身</value>
+    <value>解除透明</value>
   </data>
   <data name="Invisibility" xml:space="preserve">
-    <value>隐身术</value>
+    <value>透明术</value>
   </data>
   <data name="SwellMana" xml:space="preserve">
-    <value>魔力增幅</value>
+    <value>增益魔法</value>
   </data>
   <data name="CancelStun" xml:space="preserve">
-    <value>解除眩晕</value>
+    <value>解除束缚</value>
   </data>
   <data name="Stun" xml:space="preserve">
-    <value>眩晕</value>
+    <value>束缚术</value>
   </data>
   <data name="SpiralSlash" xml:space="preserve">
-    <value>螺旋斩</value>
+    <value>风舞回旋斩</value>
   </data>
   <data name="Starfall" xml:space="preserve">
-    <value>星落</value>
+    <value>天堂之箭</value>
   </data>
   <data name="Lance" xml:space="preserve">
-    <value>长枪突刺</value>
+    <value>回旋刃</value>
   </data>
   <data name="CrescentMoonSlash" xml:space="preserve">
-    <value>月牙斩</value>
+    <value>半月斩</value>
   </data>
   <data name="NovaStart" xml:space="preserve">
     <value>星辰一怒（蓄力）</value>
   </data>
   <data name="SummonSoldier" xml:space="preserve">
-    <value>召唤士兵</value>
+    <value>召唤黄金斗士</value>
   </data>
 </root>

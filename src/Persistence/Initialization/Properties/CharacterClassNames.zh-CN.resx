@@ -14,7 +14,7 @@
   <data name="MagicGladiator" xml:space="preserve"><value>魔剑士</value></data>
   <data name="DuelMaster" xml:space="preserve"><value>剑圣</value></data>
   <data name="DarkLord" xml:space="preserve"><value>圣导师</value></data>
-  <data name="LordEmperor" xml:space="preserve"><value>祭祀</value></data>
+  <data name="LordEmperor" xml:space="preserve"><value>祭司</value></data>
   <data name="Summoner" xml:space="preserve"><value>召唤术师</value></data>
   <data name="BloodySummoner" xml:space="preserve"><value>召唤导师</value></data>
   <data name="DimensionMaster" xml:space="preserve"><value>召唤巫师</value></data>
