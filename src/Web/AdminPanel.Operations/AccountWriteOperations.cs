@@ -284,6 +284,7 @@ public sealed class AccountWriteOperations(IPersistenceContextProvider persisten
         account.EMail = email ?? string.Empty;
         account.PasswordHash = BCrypt.Net.BCrypt.HashPassword(password);
         account.State = AccountState.Normal;
+        account.LanguageIsoCode = "zh";
         account.RegistrationDate = DateTime.UtcNow;
         try
         {

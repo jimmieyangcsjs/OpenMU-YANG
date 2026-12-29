@@ -154,6 +154,7 @@ public class AccountService : IDataService<Account>, ISupportDataChangedNotifica
                         item.PasswordHash = BCrypt.Net.BCrypt.HashPassword(accountParameters.Password);
                         item.EMail = accountParameters.EMail;
                         item.State = accountParameters.State;
+                        item.LanguageIsoCode = "zh";
                         item.SecurityCode = accountParameters.SecurityCode;
                         item.RegistrationDate = DateTime.UtcNow;
                         await context.SaveChangesAsync().ConfigureAwait(false);
