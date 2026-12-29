@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.GameServer.RemoteView.Character;
 using System.Buffers.Binary;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.Network;
 
 /// <summary>
 /// Sends an extended derived character stats snapshot (C1 70 F3 70, v1, 112 bytes) so the game client
