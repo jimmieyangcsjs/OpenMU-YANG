@@ -1,4 +1,4 @@
-﻿// <copyright file="UpdateStatsExtendedPlugIn.cs" company="MUnique">
+// <copyright file="UpdateStatsExtendedPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -45,9 +45,13 @@ public class UpdateStatsExtendedPlugIn : UpdateStatsBasePlugIn
         { Stats.BerserkerMaxPhysDmgBonus, OnDerivedStatsChangedAsync },
         { Stats.MinimumWizBaseDmg, OnDerivedStatsChangedAsync },
         { Stats.MaximumWizBaseDmg, OnDerivedStatsChangedAsync },
+        { Stats.BerserkerMinWizDmgBonus, OnDerivedStatsChangedAsync },
+        { Stats.BerserkerMaxWizDmgBonus, OnDerivedStatsChangedAsync },
         { Stats.WizardryAttackDamageIncrease, OnDerivedStatsChangedAsync },
         { Stats.MinimumCurseBaseDmg, OnDerivedStatsChangedAsync },
         { Stats.MaximumCurseBaseDmg, OnDerivedStatsChangedAsync },
+        { Stats.BerserkerMinCurseDmgBonus, OnDerivedStatsChangedAsync },
+        { Stats.BerserkerMaxCurseDmgBonus, OnDerivedStatsChangedAsync },
         { Stats.CurseAttackDamageIncrease, OnDerivedStatsChangedAsync },
         { Stats.DefensePvm, OnDerivedStatsChangedAsync },
         { Stats.GreaterDefenseBonus, OnDerivedStatsChangedAsync },
@@ -62,11 +66,22 @@ public class UpdateStatsExtendedPlugIn : UpdateStatsBasePlugIn
         { Stats.DoubleDamageChance, OnDerivedStatsChangedAsync },
         { Stats.DefenseIgnoreChance, OnDerivedStatsChangedAsync },
         { Stats.DamageReceiveDecrement, OnDerivedStatsChangedAsync },
+        { Stats.SoulBarrierReceiveDecrement, OnDerivedStatsChangedAsync },
         { Stats.DamageReflection, OnDerivedStatsChangedAsync },
+        { Stats.FullyReflectDamageAfterHitChance, OnDerivedStatsChangedAsync },
+        { Stats.FullyRecoverHealthAfterHitChance, OnDerivedStatsChangedAsync },
+        { Stats.FullyRecoverManaAfterHitChance, OnDerivedStatsChangedAsync },
         { Stats.AttackDamageIncrease, OnDerivedStatsChangedAsync },
         { Stats.CriticalDamageBonus, OnDerivedStatsChangedAsync },
         { Stats.ExcellentDamageBonus, OnDerivedStatsChangedAsync },
+        { Stats.GreaterDamageBonus, OnDerivedStatsChangedAsync },
+        { Stats.FinalDamageBonus, OnDerivedStatsChangedAsync },
         { Stats.SkillDamageBonus, OnDerivedStatsChangedAsync },
+        { Stats.ExperienceRate, OnDerivedStatsChangedAsync },
+        { Stats.BonusExperienceRate, OnDerivedStatsChangedAsync },
+        { Stats.MasterExperienceRate, OnDerivedStatsChangedAsync },
+        { Stats.MoneyAmountRate, OnDerivedStatsChangedAsync },
+        { Stats.BonusItemDropRate, OnDerivedStatsChangedAsync },
     }.ToFrozenDictionary();
 
     /// <summary>
