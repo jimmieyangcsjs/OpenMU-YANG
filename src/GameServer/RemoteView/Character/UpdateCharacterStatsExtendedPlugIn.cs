@@ -1,4 +1,4 @@
-﻿// <copyright file="UpdateCharacterStatsExtendedPlugIn.cs" company="MUnique">
+﻿﻿// <copyright file="UpdateCharacterStatsExtendedPlugIn.cs" company="MUnique">
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 // </copyright>
 
@@ -104,6 +104,8 @@ public class UpdateCharacterStatsExtendedPlugIn : IUpdateCharacterStatsPlugIn
         {
             await this._player.InvokeViewPlugInAsync<IUpdateMasterStatsPlugIn>(p => p.SendMasterStatsAsync()).ConfigureAwait(false);
         }
+
+        await DerivedStatsSnapshotSender.SendAsync(this._player).ConfigureAwait(false);
     }
 
     private static ushort ClampTo16Bit(float value) => (ushort)Math.Clamp(value, 0, ushort.MaxValue);

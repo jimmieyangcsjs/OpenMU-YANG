@@ -34,6 +34,39 @@ public class UpdateStatsExtendedPlugIn : UpdateStatsBasePlugIn
         { Stats.CurrentAbility, OnCurrentStatsChangedAsync },
         { Stats.AttackSpeed, OnCurrentStatsChangedAsync },
         { Stats.MagicSpeed, OnCurrentStatsChangedAsync },
+        { Stats.TotalStrength, OnDerivedStatsChangedAsync },
+        { Stats.TotalAgility, OnDerivedStatsChangedAsync },
+        { Stats.TotalVitality, OnDerivedStatsChangedAsync },
+        { Stats.TotalEnergy, OnDerivedStatsChangedAsync },
+        { Stats.TotalLeadership, OnDerivedStatsChangedAsync },
+        { Stats.MinimumPhysBaseDmg, OnDerivedStatsChangedAsync },
+        { Stats.MaximumPhysBaseDmg, OnDerivedStatsChangedAsync },
+        { Stats.BerserkerMinPhysDmgBonus, OnDerivedStatsChangedAsync },
+        { Stats.BerserkerMaxPhysDmgBonus, OnDerivedStatsChangedAsync },
+        { Stats.MinimumWizBaseDmg, OnDerivedStatsChangedAsync },
+        { Stats.MaximumWizBaseDmg, OnDerivedStatsChangedAsync },
+        { Stats.WizardryAttackDamageIncrease, OnDerivedStatsChangedAsync },
+        { Stats.MinimumCurseBaseDmg, OnDerivedStatsChangedAsync },
+        { Stats.MaximumCurseBaseDmg, OnDerivedStatsChangedAsync },
+        { Stats.CurseAttackDamageIncrease, OnDerivedStatsChangedAsync },
+        { Stats.DefensePvm, OnDerivedStatsChangedAsync },
+        { Stats.GreaterDefenseBonus, OnDerivedStatsChangedAsync },
+        { Stats.DefenseDecrement, OnDerivedStatsChangedAsync },
+        { Stats.AttackRatePvm, OnDerivedStatsChangedAsync },
+        { Stats.AttackRatePvp, OnDerivedStatsChangedAsync },
+        { Stats.DefenseRatePvm, OnDerivedStatsChangedAsync },
+        { Stats.IncreaseBlockBonus, OnDerivedStatsChangedAsync },
+        { Stats.DefenseRatePvp, OnDerivedStatsChangedAsync },
+        { Stats.CriticalDamageChance, OnDerivedStatsChangedAsync },
+        { Stats.ExcellentDamageChance, OnDerivedStatsChangedAsync },
+        { Stats.DoubleDamageChance, OnDerivedStatsChangedAsync },
+        { Stats.DefenseIgnoreChance, OnDerivedStatsChangedAsync },
+        { Stats.DamageReceiveDecrement, OnDerivedStatsChangedAsync },
+        { Stats.DamageReflection, OnDerivedStatsChangedAsync },
+        { Stats.AttackDamageIncrease, OnDerivedStatsChangedAsync },
+        { Stats.CriticalDamageBonus, OnDerivedStatsChangedAsync },
+        { Stats.ExcellentDamageBonus, OnDerivedStatsChangedAsync },
+        { Stats.SkillDamageBonus, OnDerivedStatsChangedAsync },
     }.ToFrozenDictionary();
 
     /// <summary>
@@ -64,4 +97,7 @@ public class UpdateStatsExtendedPlugIn : UpdateStatsBasePlugIn
             (ushort)player.Attributes[Stats.AttackSpeed],
             (ushort)player.Attributes[Stats.MagicSpeed]).ConfigureAwait(false);
     }
+
+    private static ValueTask OnDerivedStatsChangedAsync(RemotePlayer player)
+        => DerivedStatsSnapshotSender.SendAsync(player);
 }
