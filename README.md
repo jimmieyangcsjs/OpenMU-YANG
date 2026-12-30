@@ -5,7 +5,7 @@
 - 上游原始说明：[docs/UPSTREAM_README.md](docs/UPSTREAM_README.md)
 - 修改归档与上游合并 SOP：[docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)
 - 最新版本更新记录：[docs/CHANGELOG-2026-12-30.md](docs/CHANGELOG-2026-12-30.md)（历史：[2026-12-29](docs/CHANGELOG-2026-12-29.md) · [2026-12-27](docs/CHANGELOG-2026-12-27.md)）
-- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)（当前 **`v1.0.14`**，已对齐国服 S6 官方汉化标准与 `标准清单 standard-zh-CN`，界面货币统一显示为 `小霸王币`，支持 `C1 70 F3 70` v1 属性快照）
+- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)（当前 **`v1.0.15`**，已对齐国服 S6 官方汉化标准与 `standard-zh-CN`，启用货币 **`小霸王币`**，停用/独立货币严格区分为 **`游戏点数`/`促销点数`/`奖励点数`**，支持 `C1 70 F3 70` v1 属性快照）
 - 配套玩家门户与兑换中心：[openmu-portal](https://github.com/jimmieyangcsjs/openmu-portal)
 
 ---
@@ -113,6 +113,7 @@ dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~Translat
 
 ## 版本更新记录
 
+- **2026-12-30（补充：`v1.0.15` 货币区分）**：`PlayerMessage.zh-CN.resx` 将 `ShopCurrencyWCoinC` 译为 **`游戏点数`**、`ShopCurrencyWCoinP` 译为 **`促销点数`**（`ShopCurrencyGoblinPoints` 保持 **`小霸王币`**、`ShopCurrencyZen` 保持 **`金币`**），不再混淆不同货币。
 - **2026-12-30**：详见 [docs/CHANGELOG-2026-12-30.md](docs/CHANGELOG-2026-12-30.md)——对齐 `mu-client-zh v1.0.14` 国服 S6 汉化标准（`ItemNames` 99、`SkillNames` 54、`MonsterNames` 64、`MagicEffectNames` 1、`QuestNames` 2）：`13/45`→`贡献印章`、4 本技能书→`昏睡羊皮纸`/`魔力强化法书`/`闪电轰顶法书`/`嗜血之龙羊皮纸`、`64`→`致命圣印`、`13/64..65`→`强化恶魔`/`强化天使`、`2/18`→`弹奏权杖`、`12/12`→`雷霆裂闪之石`、`14/21`→`奇迹通宝`、`225`→`污染`；继续保留 `小霸王币`、`13/62..63` 与 `Account.LanguageIsoCode = "zh"`。
 - **2026-12-29**：详见 [docs/CHANGELOG-2026-12-29.md](docs/CHANGELOG-2026-12-29.md)——新增双端权威属性快照 `C1 70 F3 70` v1（112B，`be7a9cac` / 编译修复 `0a528723`），依据 `mu.dvg.cn`（`cn-s20-20260802`）完成服务端全量国服精细汉化与双语默认公告，将新建账号默认 `LanguageIsoCode` 设为 `"zh"` 并补齐 `QuestMonsterKillCountPlugIn` 双语默认值（`0ca422a0`），以及 `src/Startup/Dockerfile` 单次发布与 NuGet 缓存优化（`ba3d91cb`）。
 - **2026-12-27（`c61042b3..532e90c0`）**：详见 [docs/CHANGELOG-2026-12-27.md](docs/CHANGELOG-2026-12-27.md)——完成全量 `zh-CN` 汉化、解除 Buff 24.85 天定时器溢出、新增 `CharacterActiveEffect` 持久化、17 种 Buff 死亡保留、复活/切图自动重发存活 Buff、原生简体中文角色/战盟名与 `zh` → `zh-CN` 映射、X 店真单次 7天/30天 `ConsumableBuffProductDelivery` 直发。

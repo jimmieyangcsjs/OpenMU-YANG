@@ -1115,10 +1115,10 @@
     <value>金币</value>
   </data>
   <data name="ShopCurrencyWCoinC" xml:space="preserve">
-    <value>WCoin (C)</value>
+    <value>游戏点数</value>
   </data>
   <data name="ShopCurrencyWCoinP" xml:space="preserve">
-    <value>WCoin (P)</value>
+    <value>促销点数</value>
   </data>
   <data name="ShopCurrencyGoblinPoints" xml:space="preserve">
     <value>小霸王币</value>

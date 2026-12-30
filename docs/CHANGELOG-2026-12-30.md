@@ -1,6 +1,6 @@
 # 更新日志（2026-12-30）
 
-本次更新对齐 **`mu-client-zh v1.0.14`** 发布的国服 Season 6（`840.2012.011 ~ 840.2014.018`）标准简体中文工程清单（`localization/zh-CN/standard-zh-CN/`）与 **`openmu-portal`**，完成三端术语与编号统一。
+本次更新对齐 **`mu-client-zh v1.0.14 ~ v1.0.15`** 发布的国服 Season 6（`840.2012.011 ~ 840.2014.018`）标准简体中文工程清单（`localization/zh-CN/standard-zh-CN/`）与 **`openmu-portal`**，完成三端术语与编号统一。
 
 ## 1. 国服 S6 精细汉化三端同步（零代码/零迁移变更）
 
@@ -11,6 +11,7 @@
 | `src/Persistence/Initialization/Properties/MonsterNames.zh-CN.resx` | 64 | `CursedKing → 诅咒之王`、`CastleGate → 血色城门`、`StatueOfSaint → 水晶灵柩`、`LifeStone → 复活石`、`ChaosCastle1..12`、`Balram..DarkElf` 训练兵、血色/黑暗怪物与帝国 NPC 等统一（跳过繁体 `死灵巫師`、英文泄漏 `Trap`/`GameMaster` 及原版错位项 `GoldenTitan`/`PetTrainer`/`CanonTower`/`Soldier`/`Tanker`/`GoldenArcher`/`Larva532`） |
 | `src/Persistence/Initialization/Properties/MagicEffectNames.zh-CN.resx` | 1 | `Cold` `寒冷 → 严寒` |
 | `src/Persistence/Initialization/Properties/QuestNames.zh-CN.resx` | 2 | `IntoTheDarknessZone → 前往'黑暗之地'`、`EvidenceOfStrength → 力量的证明` |
+| `src/GameLogic/Properties/PlayerMessage.zh-CN.resx` | 2 | 货币严格区分：`ShopCurrencyWCoinC → 游戏点数`（对齐国服 `#2883`）、`ShopCurrencyWCoinP → 促销点数`（`GoblinPoints` 保持 **`小霸王币`**） |
 
 ### 明确保持不变项
 - **最高优先级货币**：`小霸王币`（`PlayerMessage` / `PlugInResources`）。
