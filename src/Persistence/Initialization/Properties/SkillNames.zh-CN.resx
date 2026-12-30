@@ -52,7 +52,7 @@
     <value>治疗</value>
   </data>
   <data name="FlameOfEvilMonster" xml:space="preserve">
-    <value>恶魔的咆哮（怪物）</value>
+    <value>恶魔的咆哮(怪物)</value>
   </data>
   <data name="Poison" xml:space="preserve">
     <value>毒咒</value>
@@ -178,10 +178,10 @@
     <value>幽冥青狼拳</value>
   </data>
   <data name="BeastUppercut" xml:space="preserve">
-    <value>斗气爆裂</value>
+    <value>斗气爆裂拳</value>
   </data>
   <data name="Pollution" xml:space="preserve">
-    <value>聚灵</value>
+    <value>污染</value>
   </data>
   <data name="Requiem" xml:space="preserve">
     <value>安魂弥撒</value>
@@ -202,7 +202,7 @@
     <value>斗神-破</value>
   </data>
   <data name="DragonSlasher" xml:space="preserve">
-    <value>噬血之龙</value>
+    <value>嗜血之龙</value>
   </data>
   <data name="DragonRoar" xml:space="preserve">
     <value>炎龙拳</value>
@@ -256,7 +256,7 @@
     <value>圣极光</value>
   </data>
   <data name="IncreaseCriticalDamage" xml:space="preserve">
-    <value>天辉圣印</value>
+    <value>致命圣印</value>
   </data>
   <data name="Summon" xml:space="preserve">
     <value>星云召唤</value>
@@ -286,73 +286,73 @@
     <value>击杀怪物恢复魔法</value>
   </data>
   <data name="RecoverHPFromMonsterKills" xml:space="preserve">
-    <value>击杀怪物恢复生命</value>
+    <value>杀怪时生命力恢复</value>
   </data>
   <data name="IncreaseMinimumAttackPower" xml:space="preserve">
-    <value>最小攻击力提升</value>
+    <value>最小攻击力提高</value>
   </data>
   <data name="RecoverSDFromMonsterKills" xml:space="preserve">
-    <value>击杀怪物恢复SD</value>
+    <value>杀怪时SD恢复</value>
   </data>
   <data name="DecreaseMana" xml:space="preserve">
-    <value>魔法消耗降低</value>
+    <value>魔法值减少</value>
   </data>
   <data name="IncreasePvPAttackRate" xml:space="preserve">
-    <value>PvP攻击成功率提升</value>
+    <value>PVP攻击率提高</value>
   </data>
   <data name="IncreaseMaximumMana" xml:space="preserve">
-    <value>最大魔法值提升</value>
+    <value>最大魔法值增加</value>
   </data>
   <data name="IncreaseMaximumHP" xml:space="preserve">
-    <value>最大生命值提升</value>
+    <value>最大生命力增加</value>
   </data>
   <data name="IncreaseAttackSuccessRate" xml:space="preserve">
-    <value>攻击成功率提升</value>
+    <value>攻击成功率提高</value>
   </data>
   <data name="IncreaseDefenseSuccessRate" xml:space="preserve">
-    <value>防御成功率提升</value>
+    <value>防御成功率提高</value>
   </data>
   <data name="IncreasesDefense" xml:space="preserve">
-    <value>防御力提升</value>
+    <value>防御力增加</value>
   </data>
   <data name="DurabilityReduction3" xml:space="preserve">
-    <value>耐久度降低(3)</value>
+    <value>减少耐久 (3)</value>
   </data>
   <data name="DurabilityReduction2" xml:space="preserve">
-    <value>耐久度降低(2)</value>
+    <value>减少耐久 (2)</value>
   </data>
   <data name="DurabilityReduction1" xml:space="preserve">
-    <value>耐久度降低(1)</value>
+    <value>减少耐久 (1)</value>
   </data>
   <data name="IncreaseIceResistance" xml:space="preserve">
-    <value>冰属性抗性提升</value>
+    <value>冰抵抗力提高</value>
   </data>
   <data name="IncreaseLightningResistance" xml:space="preserve">
-    <value>雷属性抗性提升</value>
+    <value>雷抵抗力提高</value>
   </data>
   <data name="IncreasePoisonResistance" xml:space="preserve">
-    <value>毒属性抗性提升</value>
+    <value>毒抵抗力提高</value>
   </data>
   <data name="IncreasesAGRecoveryRate" xml:space="preserve">
-    <value>AG恢复率提升</value>
+    <value>自动AG 恢复力增加</value>
   </data>
   <data name="IncreaseHPRecoveryRate" xml:space="preserve">
-    <value>生命恢复率提升</value>
+    <value>生命力自动恢复力增加</value>
   </data>
   <data name="IncreaseManaRecoveryRate" xml:space="preserve">
-    <value>魔法恢复率提升</value>
+    <value>魔法值自动恢复力增加</value>
   </data>
   <data name="IncreaseSDRecoveryRate" xml:space="preserve">
-    <value>SD恢复率提升</value>
+    <value>SD恢复速度提高</value>
   </data>
   <data name="IncreaseMaximumSD" xml:space="preserve">
-    <value>最大SD提升</value>
+    <value>提高最大SD</value>
   </data>
   <data name="IncreasePvPDefenseRate" xml:space="preserve">
-    <value>PvP防御成功率提升</value>
+    <value>PVP防御率提高</value>
   </data>
   <data name="StaminaIncreaseStrengthener" xml:space="preserve">
-    <value>体力提升强化</value>
+    <value>斗神-命强化</value>
   </data>
   <data name="DefSuccessRateIncMastery" xml:space="preserve">
     <value>防御成功率精通</value>
@@ -379,10 +379,10 @@
     <value>武器精通</value>
   </data>
   <data name="BeastUppercutMastery" xml:space="preserve">
-    <value>斗气爆裂精通</value>
+    <value>斗气爆裂拳精通</value>
   </data>
   <data name="BeastUppercutStrengthener" xml:space="preserve">
-    <value>斗气爆裂强化</value>
+    <value>斗气爆裂拳强化</value>
   </data>
   <data name="KillingBlowMastery" xml:space="preserve">
     <value>幽冥青狼拳精通</value>
@@ -424,13 +424,13 @@
     <value>火舞旋风强化</value>
   </data>
   <data name="CritDMGIncPowUp3" xml:space="preserve">
-    <value>天辉圣印强化(3)</value>
+    <value>致命圣印强化(3)</value>
   </data>
   <data name="CritDMGIncPowUp2" xml:space="preserve">
-    <value>天辉圣印强化(2)</value>
+    <value>致命圣印强化(2)</value>
   </data>
   <data name="CriticalDMGIncPowUp" xml:space="preserve">
-    <value>天辉圣印强化</value>
+    <value>致命圣印强化</value>
   </data>
   <data name="EarthshakeMastery" xml:space="preserve">
     <value>地裂精通</value>
@@ -457,7 +457,7 @@
     <value>嗜血攻击强化</value>
   </data>
   <data name="IceStrengthener" xml:space="preserve">
-    <value>冰封强化</value>
+    <value>冰封术强化</value>
   </data>
   <data name="MagicMastery" xml:space="preserve">
     <value>魔法精通</value>
@@ -478,7 +478,7 @@
     <value>霹雳回旋斩强化</value>
   </data>
   <data name="BlastStrengthener" xml:space="preserve">
-    <value>爆裂强化</value>
+    <value>爆炎强化</value>
   </data>
   <data name="LightningStrengthener" xml:space="preserve">
     <value>掌心雷强化</value>
@@ -520,22 +520,22 @@
     <value>昏睡术强化</value>
   </data>
   <data name="LightningTomeMastery" xml:space="preserve">
-    <value>雷之书精通</value>
+    <value>雷属性之书精通</value>
   </data>
   <data name="LightningTomeStren" xml:space="preserve">
     <value>雷之书强化</value>
   </data>
   <data name="WindTomeMastery" xml:space="preserve">
-    <value>风之书精通</value>
+    <value>风属性之书精通</value>
   </data>
   <data name="WindTomeStrengthener" xml:space="preserve">
-    <value>风之书强化</value>
+    <value>风属性之书强化</value>
   </data>
   <data name="FireTomeMastery" xml:space="preserve">
-    <value>火之书精通</value>
+    <value>火属性之书精通</value>
   </data>
   <data name="FireTomeStrengthener" xml:space="preserve">
-    <value>火之书强化</value>
+    <value>火属性之书强化</value>
   </data>
   <data name="MinimumAttPowerInc" xml:space="preserve">
     <value>最小攻击力提升</value>
@@ -556,16 +556,16 @@
     <value>弓类强化</value>
   </data>
   <data name="IceArrowStrengthener" xml:space="preserve">
-    <value>冰封箭强化</value>
+    <value>冰箭强化</value>
   </data>
   <data name="DefenseIncreaseMastery" xml:space="preserve">
-    <value>防御力提升精通</value>
+    <value>防御力提高精通</value>
   </data>
   <data name="DefenseIncreaseStr" xml:space="preserve">
     <value>防御力提升强化</value>
   </data>
   <data name="AttackIncreaseMastery" xml:space="preserve">
-    <value>攻击力提升精通</value>
+    <value>攻击力提高精通</value>
   </data>
   <data name="AttackIncreaseStr" xml:space="preserve">
     <value>攻击力提升强化</value>
@@ -631,16 +631,16 @@
     <value>生命之光强化</value>
   </data>
   <data name="SpearMastery" xml:space="preserve">
-    <value>矛类精通</value>
+    <value>枪类精通</value>
   </data>
   <data name="SpearStrengthener" xml:space="preserve">
-    <value>矛类强化</value>
+    <value>枪类强化</value>
   </data>
   <data name="MaceMastery" xml:space="preserve">
-    <value>锤类精通</value>
+    <value>钝器类精通</value>
   </data>
   <data name="MaceStrengthener" xml:space="preserve">
-    <value>锤类强化</value>
+    <value>钝器类强化</value>
   </data>
   <data name="OneHandedSwordMast" xml:space="preserve">
     <value>单手剑精通</value>
@@ -655,10 +655,10 @@
     <value>双手剑强化</value>
   </data>
   <data name="MaximumManaIncrease" xml:space="preserve">
-    <value>最大魔法值提升</value>
+    <value>最大魔法值增加</value>
   </data>
   <data name="MaximumLifeIncrease" xml:space="preserve">
-    <value>最大生命值提升</value>
+    <value>最大生命力增加</value>
   </data>
   <data name="StrikeOfDestrStr" xml:space="preserve">
     <value>致命一击强化</value>
@@ -709,19 +709,19 @@
     <value>攻击怪物SD恢复</value>
   </data>
   <data name="ManaReduction" xml:space="preserve">
-    <value>魔法消耗降低</value>
+    <value>魔法值减少</value>
   </data>
   <data name="DefenseSuccessRateInc" xml:space="preserve">
     <value>防御成功率提升</value>
   </data>
   <data name="DefenseIncrease" xml:space="preserve">
-    <value>防御力提升</value>
+    <value>防御力增加</value>
   </data>
   <data name="DurabilityReduction3Name" xml:space="preserve">
-    <value>耐久度降低(3)</value>
+    <value>减少耐久 (3)</value>
   </data>
   <data name="IceResistanceIncrease" xml:space="preserve">
-    <value>冰属性抗性提升</value>
+    <value>冰抵抗力提高</value>
   </data>
   <data name="LightningResistanceInc" xml:space="preserve">
     <value>雷属性抗性提升</value>
@@ -742,7 +742,7 @@
     <value>SD恢复速度提升</value>
   </data>
   <data name="MaximumSDIncrease" xml:space="preserve">
-    <value>最大SD提升</value>
+    <value>提高最大SD</value>
   </data>
   <data name="PvPDefenceRateInc" xml:space="preserve">
     <value>PvP防御成功率提升</value>

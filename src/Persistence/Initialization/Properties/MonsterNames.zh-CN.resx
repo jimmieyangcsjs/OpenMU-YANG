@@ -106,7 +106,7 @@
   <data name="Necron4" xml:space="preserve"><value>暗黑巫师 4</value></data>
   <data name="Schriker4" xml:space="preserve"><value>暗黑傀儡 4</value></data>
   <data name="IllusionOfKundun4" xml:space="preserve"><value>昆顿幻影 4</value></data>
-  <data name="WolfStatus" xml:space="preserve"><value>神狼雕像</value></data>
+  <data name="WolfStatus" xml:space="preserve"><value>战狼神座</value></data>
   <data name="WolfAltar1" xml:space="preserve"><value>神狼护台1</value></data>
   <data name="WolfAltar2" xml:space="preserve"><value>神狼护台2</value></data>
   <data name="WolfAltar3" xml:space="preserve"><value>神狼护台3</value></data>
@@ -141,7 +141,7 @@
   <data name="Schriker6" xml:space="preserve"><value>暗黑傀儡 6</value></data>
   <data name="Kundun" xml:space="preserve"><value>魔王昆顿</value></data>
   <data name="CastleGate1" xml:space="preserve"><value>城门1</value></data>
-  <data name="LifeStone" xml:space="preserve"><value>生命之石</value></data>
+  <data name="LifeStone" xml:space="preserve"><value>复活石</value></data>
   <data name="GuardianStatue" xml:space="preserve"><value>守护石像</value></data>
   <data name="CanonTower" xml:space="preserve"><value>巨弩发射器</value></data>
   <data name="LizardWarrior" xml:space="preserve"><value>冷血变异者</value></data>
@@ -186,23 +186,23 @@
   <data name="Nightmare" xml:space="preserve"><value>咒怨魔王</value></data>
   <data name="MayaHandLeft" xml:space="preserve"><value>玛雅副手（左）</value></data>
   <data name="MayaHandRight" xml:space="preserve"><value>玛雅副手（右）</value></data>
-  <data name="Maya" xml:space="preserve"><value>玛雅</value></data>
+  <data name="Maya" xml:space="preserve"><value>玛雅生命体</value></data>
   <data name="GatewayMachine" xml:space="preserve"><value>传送台</value></data>
   <data name="Elphis" xml:space="preserve"><value>艾尔菲丝</value></data>
   <data name="Osbourne" xml:space="preserve"><value>奥斯本</value></data>
   <data name="Jerridon" xml:space="preserve"><value>杰瑞敦</value></data>
   <data name="ChaosCardMaster" xml:space="preserve"><value>玛雅使者</value></data>
-  <data name="Mirage" xml:space="preserve"><value>弥拉邱</value></data>
+  <data name="Mirage" xml:space="preserve"><value>弥拉丘</value></data>
   <data name="PriestDevin" xml:space="preserve"><value>弟子黛彬</value></data>
   <data name="WerewolfQuarrel" xml:space="preserve"><value>暗黑血狼人扩雷</value></data>
-  <data name="BalramTraineeSoldier" xml:space="preserve"><value>暗黑防御者（训练兵）</value></data>
-  <data name="DeathSpiritTraineeSoldier" xml:space="preserve"><value>暗黑咒术师（训练兵）</value></data>
-  <data name="SoramTraineeSoldier" xml:space="preserve"><value>暗黑扫荡者（训练兵）</value></data>
-  <data name="DarkElfTraineeSoldier" xml:space="preserve"><value>暗黑指挥官（训练兵）</value></data>
+  <data name="BalramTraineeSoldier" xml:space="preserve"><value>暗黑防御者(训练兵)</value></data>
+  <data name="DeathSpiritTraineeSoldier" xml:space="preserve"><value>暗黑咒术师(训练兵)</value></data>
+  <data name="SoramTraineeSoldier" xml:space="preserve"><value>暗黑扫荡者(训练兵)</value></data>
+  <data name="DarkElfTraineeSoldier" xml:space="preserve"><value>暗黑指挥官(训练兵)</value></data>
   <data name="StrangeRabbit" xml:space="preserve"><value>怪异的兔子</value></data>
   <data name="PollutedButterfly" xml:space="preserve"><value>污染之蝶</value></data>
   <data name="HideousRabbit" xml:space="preserve"><value>疯狂的兔子</value></data>
-  <data name="Werewolf421" xml:space="preserve"><value>狼人</value></data>
+  <data name="Werewolf421" xml:space="preserve"><value>暗黑血狼人</value></data>
   <data name="CursedLich" xml:space="preserve"><value>诅咒巫师</value></data>
   <data name="TotemGolem" xml:space="preserve"><value>图腾树人</value></data>
   <data name="Grizzly" xml:space="preserve"><value>灰熊</value></data>
@@ -256,20 +256,20 @@
   <data name="DoppelgangerDarkLord" xml:space="preserve"><value>生魂圣导师</value></data>
   <data name="DoppelgangerSummoner" xml:space="preserve"><value>生魂召唤术师</value></data>
   <data name="Lugard" xml:space="preserve"><value>陆迦德</value></data>
-  <data name="BloodyOrc" xml:space="preserve"><value>血色兽人</value></data>
-  <data name="BloodyDeathRider" xml:space="preserve"><value>血色亡灵</value></data>
-  <data name="BloodyGolem" xml:space="preserve"><value>血色石人</value></data>
-  <data name="BloodyWitchQueen" xml:space="preserve"><value>血色魔女王</value></data>
-  <data name="BerserkerWarrior" xml:space="preserve"><value>狂暴战士</value></data>
-  <data name="KentaurosWarrior" xml:space="preserve"><value>半人马战士</value></data>
-  <data name="GigantisWarrior" xml:space="preserve"><value>巨人战士</value></data>
-  <data name="GenociderWarrior" xml:space="preserve"><value>刽子手战士</value></data>
-  <data name="SapiQueen" xml:space="preserve"><value>邪恶女王</value></data>
-  <data name="DarkMammoth" xml:space="preserve"><value>黑暗猛犸</value></data>
-  <data name="DarkGiant" xml:space="preserve"><value>黑暗巨人</value></data>
-  <data name="DarkCoolutin" xml:space="preserve"><value>黑暗魔蛛</value></data>
-  <data name="DarkIronKnight" xml:space="preserve"><value>黑暗钢铁骑士</value></data>
-  <data name="VenomousChainScorpion" xml:space="preserve"><value>猛毒钩蝎</value></data>
+  <data name="BloodyOrc" xml:space="preserve"><value>血色残暴者</value></data>
+  <data name="BloodyDeathRider" xml:space="preserve"><value>血色暗杀者</value></data>
+  <data name="BloodyGolem" xml:space="preserve"><value>血色生命体</value></data>
+  <data name="BloodyWitchQueen" xml:space="preserve"><value>血色女巫师</value></data>
+  <data name="BerserkerWarrior" xml:space="preserve"><value>黑暗疯魔</value></data>
+  <data name="KentaurosWarrior" xml:space="preserve"><value>黑暗寒冰刺客</value></data>
+  <data name="GigantisWarrior" xml:space="preserve"><value>黑暗刀刃猎手</value></data>
+  <data name="GenociderWarrior" xml:space="preserve"><value>黑暗屠夫</value></data>
+  <data name="SapiQueen" xml:space="preserve"><value>邪恶树妖</value></data>
+  <data name="DarkMammoth" xml:space="preserve"><value>黑暗冰之魔象</value></data>
+  <data name="DarkGiant" xml:space="preserve"><value>黑暗冰之巨魔</value></data>
+  <data name="DarkCoolutin" xml:space="preserve"><value>黑暗冰之魔蛛</value></data>
+  <data name="DarkIronKnight" xml:space="preserve"><value>黑暗冰铁剑魂</value></data>
+  <data name="VenomousChainScorpion" xml:space="preserve"><value>剧毒勾尾蝎</value></data>
   <data name="BoneScorpion" xml:space="preserve"><value>白骨勾尾蝎</value></data>
   <data name="Orcus" xml:space="preserve"><value>黑暗独角猿</value></data>
   <data name="Gollock" xml:space="preserve"><value>黑暗四臂猿</value></data>
@@ -306,13 +306,13 @@
     <value>竞技场守卫</value>
   </data>
   <data name="Bali" xml:space="preserve">
-    <value>巴里</value>
+    <value>守护兽巴里</value>
   </data>
   <data name="GoldenArcher" xml:space="preserve">
     <value>黄金弓箭手</value>
   </data>
   <data name="CursedKing" xml:space="preserve">
-    <value>骷髅王</value>
+    <value>诅咒之王</value>
   </data>
   <data name="EliteOrc" xml:space="preserve">
     <value>精英兽人</value>
@@ -330,16 +330,16 @@
     <value>黄金泰坦</value>
   </data>
   <data name="GoldenSoldier" xml:space="preserve">
-    <value>黄金士兵</value>
+    <value>黄金斗士</value>
   </data>
   <data name="GoldenBudgeDragon" xml:space="preserve">
     <value>黄金幼龙</value>
   </data>
   <data name="LaserTrap" xml:space="preserve">
-    <value>激光陷阱</value>
+    <value>激光塔</value>
   </data>
   <data name="CanonTrap" xml:space="preserve">
-    <value>火炮陷阱</value>
+    <value>炮塔</value>
   </data>
   <data name="CherryBlossomTree" xml:space="preserve">
     <value>樱花树</value>
@@ -381,28 +381,28 @@
     <value>守卫</value>
   </data>
   <data name="CrownSwitch2" xml:space="preserve">
-    <value>王座开关2</value>
+    <value>皇冠开关2</value>
   </data>
   <data name="CrownSwitch1" xml:space="preserve">
-    <value>王座开关1</value>
+    <value>皇冠开关1</value>
   </data>
   <data name="Crown" xml:space="preserve">
-    <value>王座</value>
+    <value>皇冠</value>
   </data>
   <data name="MarketUnionMemberJulia" xml:space="preserve">
     <value>市场传送师朱丽亚</value>
   </data>
   <data name="LeoTheHelper" xml:space="preserve">
-    <value>助手里奥</value>
+    <value>雷奥导师</value>
   </data>
   <data name="GensDuprian" xml:space="preserve">
     <value>多普瑞恩家族管家</value>
   </data>
   <data name="SlingshotDefense" xml:space="preserve">
-    <value>守城投石车</value>
+    <value>防御投石车</value>
   </data>
   <data name="SlingshotAttack" xml:space="preserve">
-    <value>攻城投石车</value>
+    <value>攻击投石车</value>
   </data>
   <data name="CastleGateSwitch" xml:space="preserve">
     <value>城门开关</value>
@@ -438,7 +438,7 @@
     <value>杰瑞</value>
   </data>
   <data name="Raymond" xml:space="preserve">
-    <value>雷蒙德</value>
+    <value>帝国副司令</value>
   </data>
   <data name="Lucas" xml:space="preserve">
     <value>卢卡斯</value>
@@ -474,7 +474,7 @@
     <value>恶魔领主</value>
   </data>
   <data name="CombatInstructor" xml:space="preserve">
-    <value>战斗教官</value>
+    <value>帝国教官</value>
   </data>
   <data name="QuarterMaster" xml:space="preserve">
     <value>军需官</value>
@@ -489,40 +489,40 @@
     <value>赤色要塞怪物 13</value>
   </data>
   <data name="ChaosCastle12" xml:space="preserve">
-    <value>赤色要塞怪物 12</value>
+    <value>赤色要塞12</value>
   </data>
   <data name="ChaosCastle11" xml:space="preserve">
-    <value>赤色要塞怪物 11</value>
+    <value>赤色要塞11</value>
   </data>
   <data name="ChaosCastle10" xml:space="preserve">
-    <value>赤色要塞怪物 10</value>
+    <value>赤色要塞10</value>
   </data>
   <data name="ChaosCastle9" xml:space="preserve">
-    <value>赤色要塞怪物 9</value>
+    <value>赤色要塞9</value>
   </data>
   <data name="ChaosCastle8" xml:space="preserve">
-    <value>赤色要塞怪物 8</value>
+    <value>赤色要塞8</value>
   </data>
   <data name="ChaosCastle7" xml:space="preserve">
-    <value>赤色要塞怪物 7</value>
+    <value>赤色要塞7</value>
   </data>
   <data name="ChaosCastle6" xml:space="preserve">
-    <value>赤色要塞怪物 6</value>
+    <value>赤色要塞6</value>
   </data>
   <data name="ChaosCastle5" xml:space="preserve">
-    <value>赤色要塞怪物 5</value>
+    <value>赤色要塞5</value>
   </data>
   <data name="ChaosCastle4" xml:space="preserve">
-    <value>赤色要塞怪物 4</value>
+    <value>赤色要塞4</value>
   </data>
   <data name="ChaosCastle3" xml:space="preserve">
-    <value>赤色要塞怪物 3</value>
+    <value>赤色要塞3</value>
   </data>
   <data name="ChaosCastle2" xml:space="preserve">
-    <value>赤色要塞怪物 2</value>
+    <value>赤色要塞2</value>
   </data>
   <data name="ChaosCastle1" xml:space="preserve">
-    <value>赤色要塞怪物 1</value>
+    <value>赤色要塞1</value>
   </data>
   <data name="MagicSkeleton8" xml:space="preserve">
     <value>骷髅巫师 8</value>
@@ -546,10 +546,10 @@
     <value>大天使</value>
   </data>
   <data name="CastleGate" xml:space="preserve">
-    <value>城门</value>
+    <value>血色城门</value>
   </data>
   <data name="StatueOfSaint" xml:space="preserve">
-    <value>圣天使雕像</value>
+    <value>水晶灵柩</value>
   </data>
   <data name="MagicSkeleton7" xml:space="preserve">
     <value>骷髅巫师 7</value>
@@ -678,22 +678,22 @@
     <value>骷髅战士队长 1</value>
   </data>
   <data name="Doppelganger" xml:space="preserve">
-    <value>生魂分身</value>
+    <value>生魂</value>
   </data>
   <data name="ShadowMaster" xml:space="preserve">
-    <value>影子武士</value>
+    <value>黑暗武士</value>
   </data>
   <data name="IceNapin" xml:space="preserve">
-    <value>寒冰耐皮</value>
+    <value>寒冰巨人</value>
   </data>
   <data name="DestructiveOgreArcher" xml:space="preserve">
-    <value>破坏兽人弓箭手</value>
+    <value>毁灭弓手</value>
   </data>
   <data name="DestructiveOgreSoldier" xml:space="preserve">
-    <value>破坏兽人士兵</value>
+    <value>毁灭武士</value>
   </data>
   <data name="WhiteWizard" xml:space="preserve">
-    <value>白魔法师</value>
+    <value>白色魔法师</value>
   </data>
   <data name="GoldenTantallos" xml:space="preserve">
     <value>黄金破坏骑士</value>
@@ -759,10 +759,10 @@
     <value>奖励宝箱</value>
   </data>
   <data name="TransformedSnowman" xml:space="preserve">
-    <value>变异雪人</value>
+    <value>变身雪人</value>
   </data>
   <data name="CursedSanta" xml:space="preserve">
-    <value>诅咒圣诞老人</value>
+    <value>诅咒的圣诞老人</value>
   </data>
   <data name="LittleSantaPink" xml:space="preserve">
     <value>粉色小圣诞老人</value>
@@ -792,13 +792,13 @@
     <value>雪人</value>
   </data>
   <data name="Gatekeeper" xml:space="preserve">
-    <value>守门人</value>
+    <value>门卫</value>
   </data>
   <data name="IllusionSorcerer" xml:space="preserve">
-    <value>幻影术士</value>
+    <value>幻影教团</value>
   </data>
   <data name="MUAllies" xml:space="preserve">
-    <value>奇迹盟军</value>
+    <value>奇迹联军</value>
   </data>
   <data name="BattleGuard2" xml:space="preserve">
     <value>战斗守卫2</value>
@@ -807,10 +807,10 @@
     <value>战斗守卫1</value>
   </data>
   <data name="Guardian" xml:space="preserve">
-    <value>守护者</value>
+    <value>咖迪恩</value>
   </data>
   <data name="Shield" xml:space="preserve">
-    <value>防护盾</value>
+    <value>保护膜</value>
   </data>
   <data name="IllusionItemStorage" xml:space="preserve">
     <value>幻影物品仓库</value>
@@ -822,7 +822,7 @@
     <value>幻影长老</value>
   </data>
   <data name="MUAlliesGeneral" xml:space="preserve">
-    <value>奇迹盟军将军</value>
+    <value>奇迹联军队长</value>
   </data>
   <data name="StoneStatue" xml:space="preserve">
     <value>石像</value>

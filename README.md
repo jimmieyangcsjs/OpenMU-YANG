@@ -4,8 +4,8 @@
 
 - 上游原始说明：[docs/UPSTREAM_README.md](docs/UPSTREAM_README.md)
 - 修改归档与上游合并 SOP：[docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)
-- 最新版本更新记录：[docs/CHANGELOG-2026-12-29.md](docs/CHANGELOG-2026-12-29.md)（历史：[2026-12-27](docs/CHANGELOG-2026-12-27.md)）
-- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)（当前 **`v1.0.13`**，界面货币统一显示为 `小霸王币`，支持 `C1 70 F3 70` v1 属性快照）
+- 最新版本更新记录：[docs/CHANGELOG-2026-12-30.md](docs/CHANGELOG-2026-12-30.md)（历史：[2026-12-29](docs/CHANGELOG-2026-12-29.md) · [2026-12-27](docs/CHANGELOG-2026-12-27.md)）
+- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)（当前 **`v1.0.14`**，已对齐国服 S6 官方汉化标准与 `标准清单 standard-zh-CN`，界面货币统一显示为 `小霸王币`，支持 `C1 70 F3 70` v1 属性快照）
 - 配套玩家门户与兑换中心：[openmu-portal](https://github.com/jimmieyangcsjs/openmu-portal)
 
 ---
@@ -29,13 +29,13 @@
   - **5 种南瓜灯道具**：祝福 / 愤怒 / 呐喊 / 食物 / 饮料（`14/46~50`）
 - 提供幂等可选更新插件 `DisableConsumableBuffStopByDeathUpdatePlugIn`，既有数据库可在后台一键生效。
 - 新增 `ActiveEffectPersistence.ResendActiveEffectsAsync(Player)`，并在 `PlayerMapTransitions` 的复活与切图就绪点各留 1 行钩子：解决 MuMain 在 `ReceiveRevival` / `ReceiveJoinMapServer` 内调用 `CreateCharacterPointer` → `g_CharacterClearBuff` 清空 `m_BuffMap` 导致客户端印章/卷轴/光环图标消失的问题（无需更新客户端，服务端更新即刻生效）。
-- 消耗品 Buff 叠加规则（`ExperienceSealRules` + `SplitConsumableBuffSubTypesUpdatePlugIn`）：21 种 Buff 已拆分独立 `SubType`（`14, 16, 24, 26, 124..140`）；普通经验印章（`13/43, 44, 62`）仅非大师可用且相互叠加，大师经验印章（`13/93, 94`）仅大师可用且相互叠加，普通与大师互斥；**维持之印（`13/45`）普通与大师均可用且自由叠加**；卷轴、南瓜灯、樱花与五种秘药均自由叠加。
+- 消耗品 Buff 叠加规则（`ExperienceSealRules` + `SplitConsumableBuffSubTypesUpdatePlugIn`）：21 种 Buff 已拆分独立 `SubType`（`14, 16, 24, 26, 124..140`）；普通经验印章（`13/43, 44, 62`）仅非大师可用且相互叠加，大师经验印章（`13/93, 94`）仅大师可用且相互叠加，普通与大师互斥；**贡献印章（`13/45`，原维持之印）普通与大师均可用且自由叠加**；卷轴、南瓜灯、樱花与五种秘药均自由叠加。
 
 ### 4. 全量简体中文（`zh-CN`）服务端汉化（已对齐国服权威资料站 `mu.dvg.cn`）
 - 补齐 `PlayerMessage.zh-CN.resx`（游戏内公告、活动提示、命令反馈、决斗/家族/转生/攻城战/狼魂要塞/坎特鲁/冰霜之城等）全部 **355** 条缺失翻译（**417/417**）。
 - 同步补齐 `GameLogic`、`GameServer`、`Persistence.Initialization`、`Web.Map`、`Web.Shared`、`Web.AdminPanel`、`DataModel`、`Discord` 等全部 **10 个核心资源文件**的简体中文翻译（**0 缺失**），全部通过占位符与 HTML 标签一致性校验。
 - 为全部定期活动与入侵事件默认配置（血色城堡 / 赤色要塞 / 恶魔广场 / 幻影寺院 / 坎特鲁 / 欢乐时光 / 黄金怪入侵 / 火龙王入侵 / 白色魔法师军团入侵 / 通用入侵 / 清空背包命令 / 轮播公告）补充 `||zh-CN=...` 双语默认值。
-- 依据 [奇迹MU小册子 `mu.dvg.cn`](https://mu.dvg.cn/)（`cn-s20-20260802`）精细校订 `ItemNames` / `ItemSetNames` / `MonsterNames` / `SkillNames` / `QuestNames` / `WarpNames` / `CharacterClassNames` / `PlayerMessage` / `PlugInResources`，修复多项历史错位/对调（如 `2:15↔2:18`、`4:22..24`、`60↔62`、`305↔307`、`12:7`、`14:66/67`）并统一货币为 `小霸王币`、保留 S6 语义与 `维持之印`/`羊皮卷` 等项目约定；详见 [docs/CHANGELOG-2026-12-29.md](docs/CHANGELOG-2026-12-29.md)。
+- 依据 [奇迹MU小册子 `mu.dvg.cn`](https://mu.dvg.cn/)（`cn-s20-20260802`）精细校订 `ItemNames` / `ItemSetNames` / `MonsterNames` / `SkillNames` / `QuestNames` / `WarpNames` / `CharacterClassNames` / `PlayerMessage` / `PlugInResources`，修复多项历史错位/对调（如 `2:15↔2:18`、`4:22..24`、`60↔62`、`305↔307`、`12:7`、`14:66/67`）并统一货币为 `小霸王币`；2026-12-30 起依据国服 S6 官方客户端数据进一步精修并将 `13/45` 与 4 本技能书改为 **`贡献印章` / `羊皮纸` / `法书`**，详见 [docs/CHANGELOG-2026-12-30.md](docs/CHANGELOG-2026-12-30.md)。
 
 ### 5. 原生简体中文角色名 / 战盟名与语言解析支持
 - 新增 `src/GameLogic/ForkSupport/ChineseLocalizationSupport.cs` 统一管理中文兼容性：
@@ -53,7 +53,7 @@
 - 强制幂等更新插件：`src/Persistence/Initialization/Updates/SplitConsumableBuffSubTypesUpdatePlugIn.cs`（`IsMandatory = true`，GUID `08A5629D-5FC9-4216-ACDF-C5658E3BFF0E`），启动时自动核对 21 种消耗品 Buff 的独立 `SubType`（`14, 16, 24, 26, 124..140`）：
   - **普通经验印章**（`13/43`→`24`, `13/44`→`137`, `13/62`→`139`）：**仅非大师职业可用**，同阶相互叠加，与大师印章互斥。
   - **大师经验印章**（`13/93`→`124`, `13/94`→`140`）：**仅大师职业可用**，同阶相互叠加，与普通印章互斥。
-  - **维持之印**（`13/45`→`138`）：**普通与大师职业均可用**，可与任意印章及 Buff 自由叠加（卡级专用）。
+  - **贡献印章**（`13/45`→`138`，原维持之印）：**普通与大师职业均可用**，可与任意印章及 Buff 自由叠加（卡级专用）。
   - **其他消耗品 Buff 全部自由叠加**（同名续期，不顶替异类）：战斗/强化卷轴（`14/97`→`14`, `14/98`→`125`）、南瓜灯 5 种（`14/46~50`→`16, 126..129`）、樱花 3 种（`14/85~87`→`130..132`）、五种秘药（`14/78~82`→`26, 133..136`）。
 - 职业校验与跨阶互斥逻辑集中隔离在 `src/GameLogic/ForkSupport/ExperienceSealRules.cs`，并接入 X 店直发（`ConsumableBuffProductDelivery`）、背包使用（`ApplyMagicEffectConsumeHandlerPlugIn`）与进场恢复（`ActiveEffectPersistence.RestoreAsync`）；职业不符时弹蓝字提示且**不扣除物品**。
 
@@ -113,6 +113,7 @@ dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~Translat
 
 ## 版本更新记录
 
+- **2026-12-30**：详见 [docs/CHANGELOG-2026-12-30.md](docs/CHANGELOG-2026-12-30.md)——对齐 `mu-client-zh v1.0.14` 国服 S6 汉化标准（`ItemNames` 99、`SkillNames` 54、`MonsterNames` 64、`MagicEffectNames` 1、`QuestNames` 2）：`13/45`→`贡献印章`、4 本技能书→`昏睡羊皮纸`/`魔力强化法书`/`闪电轰顶法书`/`嗜血之龙羊皮纸`、`64`→`致命圣印`、`13/64..65`→`强化恶魔`/`强化天使`、`2/18`→`弹奏权杖`、`12/12`→`雷霆裂闪之石`、`14/21`→`奇迹通宝`、`225`→`污染`；继续保留 `小霸王币`、`13/62..63` 与 `Account.LanguageIsoCode = "zh"`。
 - **2026-12-29**：详见 [docs/CHANGELOG-2026-12-29.md](docs/CHANGELOG-2026-12-29.md)——新增双端权威属性快照 `C1 70 F3 70` v1（112B，`be7a9cac` / 编译修复 `0a528723`），依据 `mu.dvg.cn`（`cn-s20-20260802`）完成服务端全量国服精细汉化与双语默认公告，将新建账号默认 `LanguageIsoCode` 设为 `"zh"` 并补齐 `QuestMonsterKillCountPlugIn` 双语默认值（`0ca422a0`），以及 `src/Startup/Dockerfile` 单次发布与 NuGet 缓存优化（`ba3d91cb`）。
 - **2026-12-27（`c61042b3..532e90c0`）**：详见 [docs/CHANGELOG-2026-12-27.md](docs/CHANGELOG-2026-12-27.md)——完成全量 `zh-CN` 汉化、解除 Buff 24.85 天定时器溢出、新增 `CharacterActiveEffect` 持久化、17 种 Buff 死亡保留、复活/切图自动重发存活 Buff、原生简体中文角色/战盟名与 `zh` → `zh-CN` 映射、X 店真单次 7天/30天 `ConsumableBuffProductDelivery` 直发。
 

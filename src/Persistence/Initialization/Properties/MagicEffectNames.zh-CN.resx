@@ -34,7 +34,7 @@
     <value>中毒</value>
   </data>
   <data name="Cold" xml:space="preserve">
-    <value>寒冷</value>
+    <value>严寒</value>
   </data>
   <data name="InfinityArrowSkillEffect" xml:space="preserve">
     <value>无影箭效果</value>
