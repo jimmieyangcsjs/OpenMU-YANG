@@ -84,11 +84,14 @@
 > - **玩家门户源码目录**：`/opt/openmu-portal`
 
 ```bash
-# 1) 进入服务端源码目录，核对 origin 后拉取最新代码，并使用 /opt/mu/src 作为构建上下文重建镜像
+# 1) 服务端拉取并重建镜像（严格使用 /opt/mu/src 作为构建上下文）
 cd /opt/mu && git remote -v && git pull origin master && docker build -f /opt/mu/src/Startup/Dockerfile -t openmu-local:latest /opt/mu/src
+
+# 2) 门户拉取并重建镜像（如有门户改动一并执行）
+cd /opt/openmu-portal && git pull origin main && docker build -t openmu-portal-local:latest .
 ```
 
-2) 构建完成后，在 Portainer / Compose 中对 `openmu-server` 堆栈执行 **Update / Recreate**（重启容器以加载新镜像与强制更新插件）。
+3) 构建完成后，在 Portainer / Compose 中对 `openmu-server`（及 `openmu-portal`）堆栈执行 **Update / Recreate**（**勿勾选 `Re-pull image`**；平时勿执行 `docker builder prune`），以加载新镜像与强制更新插件。
 
 > 若需首次克隆到 `/opt/mu`（国内网络可按需加代理前缀）：
 > ```bash
