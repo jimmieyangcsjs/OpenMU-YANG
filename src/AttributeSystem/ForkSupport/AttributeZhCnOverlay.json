@@ -1,0 +1,620 @@
+{
+  "names": {
+    "Bonus Item Drop Rate": "额外物品掉落率",
+    "Crafting bonus percentage": "合成成功率加成（百分比）",
+    "Crystal Sword Ice Chance": "水晶之剑冰冻触发概率",
+    "Death Penalty Protection": "死亡惩罚保护",
+    "Dragon Slasher Shield Damage Chance (skill attribute)": "嗜血之龙削减防护值概率（技能属性）",
+    "Dragon Slasher Shield Damage Rate (skill attribute)": "嗜血之龙削减防护值比例（技能属性）",
+    "Health loss after getting hit": "受击后生命损耗",
+    "Health loss inflicted on attacker": "反弹攻击者生命损耗",
+    "Hit Shock Chance": "受击僵直概率",
+    "Hit Shock Damage Threshold": "受击僵直伤害阈值",
+    "Is Imp Equipped": "是否装备小恶魔",
+    "Is Uniria Equipped": "是否装备彩云兽（独角兽）",
+    "Is Wing Equipped": "是否装备翅膀",
+    "Item Durability Protection": "装备耐久保护",
+    "Over-shield Burst Damage Ratio": "破盾爆发伤害比例",
+    "Registered Lucky Coins": "已登记幸运币数量",
+    "Shield Ratio": "防护值（SD）分摊比例",
+    "Skill Final Damage Multiplier (PvM) (skill attribute)": "技能最终伤害倍率（对怪物，技能属性）",
+    "Skill health loss after hitting a target": "技能命中后自身生命损耗",
+    "Talisman of Mobility Map": "移动符咒保存地图",
+    "Talisman of Mobility X": "移动符咒保存 X 坐标",
+    "Talisman of Mobility Y": "移动符咒保存 Y 坐标",
+    "Vulcanus Experience Rate": "囚禁之岛经验加成"
+  },
+  "descriptions": {
+    "Ability Recovery Absolute Increase": "每次恢复周期额外增加的技能值（AG）固定恢复量。",
+    "Ability Recovery Multiplier": "技能值（AG）自然恢复量的乘数倍率（1.0 = 100% 原始恢复量）。",
+    "Ability recover after Monster kill, absolute": "每击杀一只怪物立即恢复的技能值（AG）固定点数。",
+    "Ability recover after Monster kill, multiplier of max ability": "每击杀一只怪物按最大技能值（AG）比例恢复技能值（小数，如 0.125 = 12.5%）。",
+    "Ammunition damage increase": "弓箭/弩箭等弹药类装备附加的伤害增加值。",
+    "Are two weapons equipped": "布尔标记（0/1）：角色左右手同时装备两把武器时为 1，用于双持判定。",
+    "Attack Damage Increase Multiplier": "物理攻击伤害总乘数倍率（1.0 = 100% 原始伤害，如 1.3 = +30%）。",
+    "Attack Rate (PvM)": "角色攻击怪物时的命中率评分（PvM 攻击成功率）。",
+    "Attack Rate (PvP)": "角色攻击其他玩家时的命中率评分（PvP 攻击成功率）。",
+    "Attack Speed": "角色物理攻击速度（决定普攻与物理技能出手间隔）。",
+    "Attack Speed by Weapons": "由当前已装备武器贡献的攻击速度总和。",
+    "Attack rate of the dark raven.": "圣导师宠物天鹰攻击目标时的命中率评分。",
+    "Attack speed of the dark raven.": "圣导师宠物天鹰的攻击速度。",
+    "Base Defense": "角色基础防御力（未计入buff与最终倍率修正前的防具及敏捷防御）。",
+    "Base Energy": "角色基础智力点数（含初始值、加点与果实，不含装备加成）。",
+    "Base Leadership": "角色基础统率点数（圣导师专属，含初始值、加点与果实）。",
+    "Base Vitality": "角色基础体力点数（含初始值、加点与果实，不含装备加成）。",
+    "Berserker Maximum Curse Damage Bonus": "召唤术师狂暴术附加的最大基础诅咒伤害值。",
+    "Berserker Maximum Physical Damage Bonus": "召唤术师狂暴术附加的最大基础物理伤害值。",
+    "Berserker Maximum Wizardry Damage Bonus": "召唤术师狂暴术附加的最大基础魔法伤害值。",
+    "Berserker Minimum Curse Damage Bonus": "召唤术师狂暴术附加的最小基础诅咒伤害值。",
+    "Berserker Minimum Physical Damage Bonus": "召唤术师狂暴术附加的最小基础物理伤害值。",
+    "Berserker Minimum Wizardry Damage Bonus": "召唤术师狂暴术附加的最小基础魔法伤害值。",
+    "Bleeding Damage Multiplier": "出血持续伤害的乘数倍率（1.0 = 100%）。",
+    "Bonus Item Drop Rate": "叠加在基础掉率倍率（1.0）之上的额外掉率加成（小数，如 0.5 = 物品掉落率 +50%），通常由印章提供。",
+    "Book Bonus Base Damage (MST)": "大师技能提供的魔法书基础伤害固定加成值。",
+    "Book Rise Percentage": "召唤术师魔法书提供的诅咒伤害增幅比例（百分比数值，由装备等级决定）。",
+    "Bow Strengthener Bonus Damage (MST)": "大师技能“弓强化”提供的额外伤害加成值。",
+    "Combo Bonus": "剑士连击技能触发时附加的额外伤害加成。",
+    "Crafting bonus percentage": "加到玛雅哥布林等合成成功率上的百分点（如 10 = +10%，负数则降低成功率）。",
+    "Critical Damage Chance": "触发幸运一击（蓝色伤害，取最大攻击力）的概率（0~1 小数，如 0.05 = 5%）。",
+    "Cross Bow Mastery PvP Bonus Damage (MST)": "大师技能“弩精通”在 PvP 战斗中提供的额外伤害加成。",
+    "Cross Bow Strengthener Bonus Damage (MST)": "大师技能“弩强化”提供的额外伤害加成值。",
+    "Crystal Sword Ice Chance": "水晶之剑攻击时将本次攻击转为冰冻技能效果的概率（0~1 小数）。",
+    "Current Ability": "角色当前剩余技能值（AG，运行时动态属性）。",
+    "Current Health": "角色或怪物当前剩余生命值（HP，运行时动态属性）。",
+    "Current Mana": "角色当前剩余魔法值（MP，运行时动态属性）。",
+    "Current Shield": "角色当前剩余防护值（SD，运行时动态属性）。",
+    "Curse Base Damage (min and max)": "同时作用于召唤术师最小和最大基础诅咒伤害的加成。",
+    "Damage Increase Bonus (absolute) With equipped Scepter": "圣导师装备权杖时增加的固定伤害值。",
+    "Damage Increase Bonus (absolute) With equipped Scepter Command Divisor (MST)": "大师技能计算权杖额外伤害时，用于除算统率点数的分母系数。",
+    "Damage Receive From Dark Horse Multiplier": "骑乘黑王马时的承受伤害乘数倍率（小于 1 表示减伤，如 0.85 = 减伤 15%）。",
+    "Damage Receive Multiplier": "角色或怪物最终承受伤害的总倍率（1.0 = 100%，如 0.7 = 减伤 30%）。",
+    "Damage Reflection": "将受到的伤害反弹给攻击者的比例（0~1 小数，如 0.05 = 反射 5%）。",
+    "Dark Horse Level": "当前骑乘黑王马的等级（1~50，运行时由坐骑经验计算）。",
+    "Dark Raven Bonus Damage (MST)": "大师技能提供的圣导师天鹰额外攻击伤害加成。",
+    "Dark Raven Level": "当前装备天鹰的等级（1~50，运行时由宠物经验计算）。",
+    "Death Penalty Protection": "大于 0 时角色被怪物击杀不损失经验值与金币（由守护符咒提供）。",
+    "Defense (PvM)": "角色受到怪物攻击时生效的防御力数值。",
+    "Defense (PvP)": "角色受到其他玩家攻击时生效的防御力数值。",
+    "Defense Ignore Chance": "攻击时无视目标防御力的概率（0~1 小数，如 0.03 = 3%，常见于三代翅膀）。",
+    "Defense Increase Bonus (absolute) With equipped Horse (MST)": "大师技能在骑乘黑王马时提供的固定防御力加成。",
+    "Defense Increase Bonus (absolute) With equipped Shield (MST)": "大师技能在装备盾牌时提供的固定防御力加成。",
+    "Defense Increase Multiplier With Equipped Shield": "装备盾牌时对防御力生效的乘数倍率（1.0 = 100%）。",
+    "Defense Rate (PvM)": "角色闪避怪物攻击的防御成功率评分（PvM）。",
+    "Defense Rate (PvM) Increase Bonus (absolute) With equipped Shield (MST)": "大师技能在装备盾牌时提供的 PvM 防御成功率固定加成。",
+    "Defense Rate (PvP)": "角色闪避其他玩家攻击的防御成功率评分（PvP）。",
+    "Double Damage Chance": "攻击造成双倍伤害的概率（0~1 小数，如 0.1 = 10%）。",
+    "Double Wield Weapon Count": "当前参与双持判定的武器数量（运行时内部计算属性）。",
+    "Dragon Slasher Shield Damage Chance (skill attribute)": "嗜血之龙技能触发额外削减目标防护值（SD）的概率（0~1 小数）。",
+    "Dragon Slasher Shield Damage Rate (skill attribute)": "嗜血之龙技能削减目标当前防护值（SD）的比例（0~1 小数）。",
+    "Drain Life Strengthener Bonus Healing (MST)": "大师技能“摄魂咒强化”提供的额外生命吸取治疗量。",
+    "Durability Reduction Factor": "装备耐久度损耗速率系数（1.0 = 正常，大于 1 表示更慢或按公式修正损耗）。",
+    "Earth Damage Bonus": "地属性技能伤害的额外加成数值。",
+    "Earth Resistance": "对地属性技能效果（如击退/眩晕）的抵抗力（数值越高越难触发异常）。",
+    "Equipped Weapon Count": "角色当前装备栏中已佩戴的武器数量（0/1/2）。",
+    "Excellent Damage Chance": "触发卓越一击（绿色伤害，最大攻击 × 1.2）的概率（0~1 小数，如 0.1 = 10%）。",
+    "Fenrir Base Damage": "炎狼兽技能或普攻的基础伤害值。",
+    "Final Berserker health decrement": "狂暴术最终生效的生命值上限降低比例（负数小数）。",
+    "Final Damage Increase (PvP)": "PvP 战斗中在伤害计算末尾叠加的固定额外伤害（如 380 装备与部分大师属性）。",
+    "Final Defense": "计入所有百分比与 Buff 后最终生效的防御力。",
+    "Fire Damage Bonus": "火属性技能伤害的额外加成数值。",
+    "Fire Resistance": "对火属性攻击与灼烧效果的抵抗力。",
+    "Flag, if the character is located in a safezone of a game map": "布尔标记（0/1）：角色位于地图安全区时为 1，此时可额外恢复防护值（SD）及生命/技能值。",
+    "Glove Weapon Bonus Damage (MST)": "格斗家大师技能提供的拳刃额外伤害加成。",
+    "Glove Weapon Mastery Double Damage Chance (MST)": "格斗家大师技能“拳刃精通”提供的双倍伤害概率（0~1 小数）。",
+    "Greater Damage Bonus": "弓箭手“攻击力提高”（战神之力）Buff 提供的攻击力加成值。",
+    "Greater Defense Bonus": "弓箭手“防御力提高”（守护之光）Buff 提供的防御力加成值。",
+    "Health Recovery Absolute Increase": "每次恢复周期额外增加的生命值（HP）固定恢复量。",
+    "Health Recovery Multiplier": "生命值（HP）自然恢复量的乘数倍率（1.0 = 100%）。",
+    "Health loss after getting hit": "受到攻击后自身扣除的额外生命损耗（通常由骑乘黑王马产生）。",
+    "Health loss inflicted on attacker": "攻击者命中自身后承受的额外生命损耗（通常由彩云兽产生）。",
+    "Health recover after Monster kill, absolute": "每击杀一只怪物立即恢复的生命值（HP）固定点数。",
+    "Health recover after Monster kill, multiplier of max health": "每击杀一只怪物按最大生命值（HP）比例恢复生命（0~1 小数，如 0.125 = 12.5%）。",
+    "Hit Shock Chance": "满足伤害阈值时触发受击僵直（Hit Shock）的概率（0~1 小数）。",
+    "Hit Shock Damage Threshold": "触发受击僵直（Hit Shock）所需的单次最小伤害数值。",
+    "Ice Damage Bonus": "冰属性技能伤害的额外加成数值。",
+    "Ice Resistance": "对冰属性攻击与减速/冰冻效果的抵抗力。",
+    "Increase Block Bonus": "格斗家技能“斗神-御”提供的防御成功率加成值。",
+    "Is 'Gain Hero Status' Quest completed?": "布尔标记（0/1）：完成二转/220 级“英雄资格”（马尔隆）任务后为 1，可开启连击或相关加成。",
+    "Is Book Equipped": "布尔标记（0/1）：副手装备召唤术师魔法书时为 1。",
+    "Is Bow Equipped": "布尔标记（0/1）：装备弓类武器时为 1。",
+    "Is Cross Bow Equipped": "布尔标记（0/1）：装备弩类武器时为 1。",
+    "Is Dinorant Equipped": "布尔标记（0/1）：骑乘彩云兽时为 1。",
+    "Is Glove Weapon Equipped": "布尔标记（0/1）：装备格斗家拳刃武器时为 1。",
+    "Is Horse Equipped": "布尔标记（0/1）：骑乘黑王马时为 1。",
+    "Is Imp Equipped": "布尔标记（0/1）：装备小恶魔宠物时为 1。",
+    "Is MU Helper active": "布尔标记（0/1）：角色开启奇迹挂机助手时为 1。",
+    "Is Mace Equipped": "布尔标记（0/1）：装备槌/棒类武器时为 1。",
+    "Is One Handed Staff Equipped": "布尔标记（0/1）：装备单手法杖时为 1。",
+    "Is One Handed Sword Equipped": "布尔标记（0/1）：装备单手剑时为 1。",
+    "Is Pet Skeleton Equipped": "布尔标记（0/1）：装备幼龙骨架（骷髅宠物）时为 1。",
+    "Is Scepter Equipped": "布尔标记（0/1）：装备圣导师权杖时为 1。",
+    "Is Shield Equipped": "布尔标记（0/1）：副手装备盾牌时为 1。",
+    "Is Shield Recovery Active": "布尔标记（0/1）：当前是否满足恢复防护值（SD）的条件（如位于安全区或允许全局恢复）。",
+    "Is Skill Combo Available": "布尔标记（0/1）：角色是否已解锁连击技能机制（骑士完成英雄资格任务）。",
+    "Is Spear Equipped": "布尔标记（0/1）：装备长矛类武器时为 1。",
+    "Is Stick Equipped": "布尔标记（0/1）：装备召唤术师召唤法杖时为 1。",
+    "Is Two Handed Staff Equipped": "布尔标记（0/1）：装备双手法杖时为 1。",
+    "Is Two Handed Sword Equipped": "布尔标记（0/1）：装备双手剑时为 1。",
+    "Is Two-Handed Weapon Equipped": "布尔标记（0/1）：当前是否装备任意双手武器。",
+    "Is Uniria Equipped": "布尔标记（0/1）：骑乘彩云兽前身（独角兽）时为 1。",
+    "Is Wing Equipped": "布尔标记（0/1）：翅膀槽位已装备翅膀或披风时为 1。",
+    "Item Durability Protection": "大于 0 时角色已装备物品（宠物除外）不消耗耐久度（由装备保护符咒提供）。",
+    "Jewelry And Wings Duration Increase (MST)": "大师技能提供的首饰与翅膀耐久消耗减缓倍率（数值越大耐久越耐用）。",
+    "Lightning Damage Bonus": "雷属性技能伤害的额外加成数值。",
+    "Lightning Resistance": "对雷属性攻击与麻痹/击退效果的抵抗力。",
+    "Mace Bonus Damage (MST)": "大师技能提供的槌类武器额外物理伤害加成。",
+    "Mace Mastery Stun Chance (MST)": "大师技能“槌精通”击中目标触发眩晕的概率（0~1 小数）。",
+    "Magic Speed": "角色施法速度（决定魔法师/召唤术师等法系技能施放间隔）。",
+    "Mana Recovery Absolute Increase": "每次恢复周期额外增加的魔法值（MP）固定恢复量。",
+    "Mana Recovery Multiplier": "魔法值（MP）自然恢复量的乘数倍率（1.0 = 100%）。",
+    "Mana recover after Monster kill, absolute": "每击杀一只怪物立即恢复的魔法值（MP）固定点数。",
+    "Mana recover after Monster kill, multiplier of max mana": "每击杀一只怪物按最大魔法值（MP）比例恢复魔法（0~1 小数，如 0.125 = 12.5%）。",
+    "Master Experience Rate": "三转大师角色获取大师经验值的倍率（1.0 = 100%，可由大师印章叠加）。",
+    "Master Skill Value (skill attribute)": "当前大师技能等级计算出的实时数值（技能内部计算属性）。",
+    "Maximum Ability": "角色最大技能值（AG）上限。",
+    "Maximum Alliance Size": "一个战盟联盟最多可容纳的战盟数量（S6 默认 5）。",
+    "Maximum Curse Base Damage": "召唤术师最大基础诅咒伤害。",
+    "Maximum Guild Size": "单个战盟可容纳的最大成员数上限（受盟主等级及该值限制）。",
+    "Maximum Health": "角色或怪物最大生命值（HP）上限。",
+    "Maximum Mana": "角色最大魔法值（MP）上限。",
+    "Maximum Physical Base Damage": "角色最大基础物理攻击力。",
+    "Maximum Physical Base Damage By Right Weapon": "由右手武器提供的最大基础物理伤害。",
+    "Maximum Physical Base Damage By Weapon": "由已装备武器提供的最大基础物理伤害总和。",
+    "Maximum Shield": "角色最大防护值（SD）上限。",
+    "Maximum Wizardry Base Damage": "角色最大基础魔法攻击力。",
+    "Maximum damage of the dark raven.": "圣导师宠物天鹰的最大攻击伤害。",
+    "Min Berserker health decrement": "召唤术师狂暴术生命值上限降低的下限值（避免扣血过度）。",
+    "Minimum Curse Base Damage": "召唤术师最小基础诅咒伤害。",
+    "Minimum Physical Base Damage": "角色最小基础物理攻击力。",
+    "Minimum Physical Base Damage By Right Weapon": "由右手武器提供的最小基础物理伤害。",
+    "Minimum Physical Base Damage By Weapon": "由已装备武器提供的最小基础物理伤害总和。",
+    "Minimum Wizardry And Curse Base Damage Bonus (MST)": "大师技能提供的最小魔法与诅咒基础伤害固定加成。",
+    "Minimum Wizardry Base Damage": "角色最小基础魔法攻击力。",
+    "Minimum damage of the dark raven.": "圣导师宠物天鹰的最小攻击伤害。",
+    "One Handed Staff Bonus Base Damage (MST)": "大师技能提供的单手法杖基础魔法伤害加成。",
+    "One Handed Sword Bonus Damage (MST)": "大师技能提供的单手剑基础物理伤害加成。",
+    "Over-shield Burst Damage Ratio": "溢出防护值（SD）的生命伤害占比阈值，达到后触发客户端破盾爆发特效（0~1 小数）。",
+    "Party Experience Multiplier": "每多一名队友时的队伍经验倍率（如 1.05 = 第 2 人 +5%，第 3 人 1.05×1.05）；设 ≤0 则禁用。",
+    "Pet Duration Increase (MST)": "大师技能提供的普通宠物（小恶魔/天使等）耐久消耗减缓系数。",
+    "Physical Base Damage (min and max)": "同时作用于角色最小和最大基础物理伤害的固定加成。",
+    "Physical Base Damage Increase": "基础物理伤害的乘数或百分比增量（取决于聚合类型）。",
+    "Poison Damage Bonus": "毒属性技能伤害的额外加成数值。",
+    "Poison Damage Multiplier": "中毒持续伤害的乘数倍率（1.0 = 100%）。",
+    "Poison Resistance": "对毒属性攻击与中毒持续伤害的抵抗力。",
+    "Rageful Blow Mastery Durability Decrease Chance (MST)": "大师技能“霹雳回旋斩精通”降低目标装备耐久度的触发概率（0~1 小数）。",
+    "Raven critical damage chance": "圣导师天鹰触发幸运一击的概率（0~1 小数）。",
+    "Raven exc damage chance": "圣导师天鹰触发卓越一击的概率（0~1 小数）。",
+    "Registered Lucky Coins": "角色已在 NPC 德尔加多（Delgado）处登记的幸运币数量。",
+    "Scepter Mastery PvP Bonus Damage (MST)": "圣导师大师技能“权杖精通”在 PvP 中提供的额外伤害加成。",
+    "Scepter Pet Bonus Damage (MST)": "圣导师大师技能提供的权杖对天鹰/黑王马等宠物的额外伤害加成。",
+    "Scepter Rise Percentage": "圣导师权杖对宠物攻击力的增幅比例（百分比数值）。",
+    "Scepter Strengthener Bonus Damage (MST)": "圣导师大师技能“权杖强化”提供的额外伤害加成。",
+    "Shield Bypass Chance": "攻击时无视目标防护值（SD）直接打击生命值的概率（0~1 小数）。",
+    "Shield Defense (item)": "盾牌物品自身提供的防御力数值。",
+    "Shield Item Defense Increase Multiplier": "盾牌物品基础防御力的乘数倍率（1.0 = 100%）。",
+    "Shield Ratio": "PvP 受击伤害中分摊到防护值（SD）的比例（0~1 小数，默认约 0.9 = 90% 由 SD 承担）。",
+    "Shield Recovery Absolute": "每次恢复周期额外增加的防护值（SD）固定恢复量。",
+    "Shield Recovery Multiplier": "防护值（SD）自然恢复量的乘数倍率（1.0 = 100%）。",
+    "Shield recover after Monster kill, absolute": "每击杀一只怪物立即恢复的防护值（SD）固定点数。",
+    "Shield recover after Monster kill, multiplier of max shield": "每击杀一只怪物按最大防护值（SD）比例恢复防护值（0~1 小数）。",
+    "Skill Base Damage Bonus (skill attribute)": "叠加在技能基础伤害上的固定加成（技能内部属性）。",
+    "Skill Base Damage Multiplier (skill attribute)": "技能基础伤害乘数倍率（技能内部属性，1.0 = 100%）。",
+    "Skill Damage Multiplier": "角色技能伤害总乘数倍率（受智力及职业公式影响）。",
+    "Skill Final Damage Bonus (skill attribute)": "在技能最终伤害末尾叠加的固定加成（技能内部属性）。",
+    "Skill Final Damage Multiplier (PvM) (skill attribute)": "技能在 PvM 对怪物时的最终伤害乘数倍率（1.0 = 100%，技能内部属性）。",
+    "Skill Final Damage Multiplier (skill attribute)": "技能最终伤害乘数倍率（技能内部属性，1.0 = 100%）。",
+    "Skill health loss after hitting a target": "技能命中目标后施法者自身扣除的生命损耗。",
+    "Sleep Strengthener Bonus Chance (MST)": "召唤术师大师技能“昏睡术强化”增加的成功触发概率（0~1 小数）。",
+    "Spear Bonus Damage (MST)": "大师技能提供的长矛武器额外物理伤害加成。",
+    "Spear Mastery Double Damage Chance (MST)": "大师技能“矛精通”触发双倍伤害的概率（0~1 小数）。",
+    "Staff Rise Percentage": "法杖提供的魔法伤害增幅比例（百分比数值，由武器等级决定）。",
+    "Stats defense": "由角色敏捷点数计算出的基础防御力。",
+    "Stats max wiz and curse base dmg": "由角色智力点数计算出的最大基础魔法及诅咒伤害。",
+    "Stats min wiz and curse base dmg": "由角色智力点数计算出的最小基础魔法及诅咒伤害。",
+    "Stick Bonus Base Damage (MST)": "召唤术师大师技能提供的召唤法杖基础魔法/诅咒伤害加成。",
+    "Stick Mastery PvP Bonus Damage (MST)": "召唤术师大师技能“召唤法杖精通”在 PvP 中的额外伤害加成。",
+    "Summoned Monster Defense Increase": "弓箭手召唤兽额外获得的防御力数值加成。",
+    "Summoned Monster Health Increase %": "弓箭手召唤兽额外获得的生命值上限百分比加成。",
+    "Swell Life Health Increase": "剑士“生命之光”Buff 提供的最大生命值加成比例/数值。",
+    "Swell Life Mana Increase": "大师“生命之光”Buff 提供的最大魔法值加成比例/数值。",
+    "Talisman of Mobility Map": "移动符咒记录的地图编号加 1（值为 0 表示尚未保存位置）。",
+    "Talisman of Mobility X": "移动符咒记录的传送目标 X 坐标。",
+    "Talisman of Mobility Y": "移动符咒记录的传送目标 Y 坐标。",
+    "Temp Defense Bonus multiplier with Shield": "装备盾牌时的临时防御倍率修正（内部计算中间属性）。",
+    "Total Agility Requirement Value": "用于计算装备穿戴所需总敏捷的需求基准值，受装备属性、掉落等级和强化等级影响。",
+    "Total Energy": "角色基础智力加装备、Buff 等所有加成后的总智力点数。",
+    "Total Energy Requirement Value": "用于计算装备穿戴所需总智力的需求基准值，受装备属性、掉落等级和强化等级影响。",
+    "Total Leadership": "角色基础统率加装备、Buff 等所有加成后的总统率点数。",
+    "Total Leadership Requirement Value": "用于计算装备穿戴所需总统率的需求基准值，受装备属性、掉落等级和强化等级影响。",
+    "Total Strength Requirement Value": "用于计算装备穿戴所需总力量的需求基准值，受装备属性、掉落等级和强化等级影响。",
+    "Total Strength and Agility": "角色总力量与总敏捷之和（内部计算属性）。",
+    "Total Vitality": "角色基础体力加装备、Buff 等所有加成后的总体力点数。",
+    "Total Vitality Requirement Value": "用于计算装备穿戴所需总体力的需求基准值，受装备属性、掉落等级和强化等级影响。",
+    "Trainable Pet Duration Increase (MST)": "大师技能提供的黑王马与天鹰耐久消耗减缓系数。",
+    "Two Handed Staff Bonus Base Damage (MST)": "大师技能提供的双手法杖基础魔法伤害加成。",
+    "Two Handed Staff Mastery PvP Bonus Damage (MST)": "大师技能“双手法杖精通”在 PvP 中提供的额外伤害加成。",
+    "Two Handed Sword Mastery PvP Bonus Damage (MST)": "大师技能“双手剑精通”在 PvP 中提供的额外伤害加成。",
+    "Two Handed Sword Strengthener Bonus Damage (MST)": "大师技能“双手剑强化”提供的额外伤害加成。",
+    "Vitality Skill Damage Multiplier": "与体力相关的技能伤害倍率（主要供格斗家技能公式使用）。",
+    "Vulcanus Experience Rate": "角色位于囚禁之岛（Vulcanus）时额外叠加的经验倍率（如 0.2 = +20%）。",
+    "Walk Speed": "角色或怪物的移动速度（决定每格移动间隔）。",
+    "Water Damage Bonus": "水属性技能伤害的额外加成数值。",
+    "Water Resistance": "对水属性攻击与相关异常效果的抵抗力。",
+    "Weapon And Armor Duration Increase (MST)": "大师技能提供的武器和防具耐久消耗减缓系数。",
+    "Weapon Duration Increase": "武器耐久度消耗减缓系数。",
+    "Wind Damage Bonus": "风属性技能伤害的额外加成数值。",
+    "Wind Resistance": "对风属性攻击与击退效果的抵抗力。",
+    "Wizardry And Curse Base Damage Bonus (min and max, MST)": "大师技能同时加在最小与最大基础魔法/诅咒伤害上的固定值。",
+    "Wizardry Base Damage (min and max)": "同时作用于角色最小和最大基础魔法伤害的固定加成。",
+    "Wizardry Base Damage Increase": "基础魔法伤害的增量或乘数加成（取决于聚合类型）。"
+  },
+  "builtInDescriptions": {
+    "Ability Usage Reduction": [
+      "Factor (0~1) which describes how much of required ability of a skill is not consumed."
+    ],
+    "Agility Requirement reduction": [
+      "Items with this option require less agility, according to the option's value."
+    ],
+    "Ammunition Damage Bonus": [
+      "The ammunition damage bonus (relative) which is multiplied by the min/max base damage."
+    ],
+    "Archery Attack Mode": [
+      "The elf's archery attack mode switch."
+    ],
+    "Archery Maximum Damage": [
+      "The elf's maximum archery damage, which is added to projectile weapon attacks."
+    ],
+    "Archery Minimum Damage": [
+      "The elf's minimum archery damage, which is added to projectile weapon attacks."
+    ],
+    "Armor Damage Decrease": [
+      "The total excellent, harmony, and socket options damage decrease multiplier which is multiplied with the final damage and subtracted from it."
+    ],
+    "Attack Speed Any": [
+      "The any attack speed which contributes to both attack speed and magic speed."
+    ],
+    "Base Agility": [
+      "The base agility of the character."
+    ],
+    "Base Damage Bonus (physical and wizardry, min and max)": [
+      "A bonus value which gets added to physical and wizardry base min and max damage values during the damage calculation."
+    ],
+    "Base Max Damage Bonus (physical and wizardry)": [
+      "A bonus value which gets added to physical and wizardry base max damage values during the damage calculation."
+    ],
+    "Base Min Damage Bonus (physical and wizardry)": [
+      "A bonus value which gets added to physical and wizardry base min damage values during the damage calculation."
+    ],
+    "Base Strength": [
+      "The base strength of the character."
+    ],
+    "Berserker Curse Multiplier (MST)": [
+      "The berserker strengthener curse damage multiplier which is multiplied with the base min/max and added to it."
+    ],
+    "Berserker Health Decrement": [
+      "The berserker health decrement which should have a maximum value of -10%."
+    ],
+    "Berserker Mana Multiplier": [
+      "The berserker mana multiplier which is used to increase both the caster's mana and damage (any type)."
+    ],
+    "Berserker Proficiency Multiplier (MST)": [
+      "The berserker proficiency damage multiplier which is added to the wizardry multiplier but also by itself is multiplied by the wizardry/curse final damage and added to it."
+    ],
+    "Berserker Wizardry Multiplier": [
+      "The berserker wizardry damage multiplier which is multiplied with the base min/max and added to it."
+    ],
+    "Bonus Experience Rate": [
+      "The bonus experience rate which is added to the base experience rate multiplier."
+    ],
+    "Bonus Item Drop Rate": [
+      "The bonus which is added to the item drop rate multiplier of 1.0, e.g. 0.5 for 50 % more item drops. It's increased by seals."
+    ],
+    "Chance to fully recover health when getting hit": [
+      "3rd Wing Option"
+    ],
+    "Chance to fully recover mana when getting hit": [
+      "3rd Wing Option"
+    ],
+    "Chance to fully reflect damage when getting hit": [
+      "3rd Wing Option"
+    ],
+    "Character to Monster transformation": [
+      "This value is > 0, when the character got transformed into a monster, by wearing a transformation ring. The value specifies the type of monster (skin)."
+    ],
+    "Crafting bonus percentage": [
+      "Defines the percentage points which are added to the success rate of item craftings, e.g. of the chaos machine. A negative value decreases it."
+    ],
+    "Critical Damage Bonus": [
+      "A bonus value which gets added to the damage calculation when the damage is calculated and critical damage applies."
+    ],
+    "Curse Attack Damage Increase Multiplier": [
+      "The cursed damage increase which is multiplied with the min/max curse base damage and added to it."
+    ],
+    "Death Penalty Protection": [
+      "If it's greater than 0, the player doesn't lose experience or money when it's killed by a monster. It's set by the Talisman of Guardian."
+    ],
+    "Defense Decrement": [
+      "The defense decrement due to magic effects of various skills, which is multiplied with the final defense and subtracted from it."
+    ],
+    "Energy Requirement reduction": [
+      "Items with this option require less energy, according to the option's value."
+    ],
+    "Excellent Damage Bonus": [
+      "A bonus value which gets added to the damage calculation when the damage is calculated and excellent damage applies."
+    ],
+    "Experience Rate": [
+      "Defines the experience rate multiplier of a character. By default it's 1.0 and may be modified by seals or other stuff."
+    ],
+    "Explosion Bonus Damage (MST)": [
+      "The explosion skill (book of samut) bonus damage, which rises with fire tome strengthener and is added at a late stage."
+    ],
+    "Extra Projectiles": [
+      "The number of extra projectiles which is added to every multi-projectile skill which uses them."
+    ],
+    "Flag, if the character is located in a safezone of a game map": [
+      "Characters at the safezone recover shield and additional ability.",
+      "Characters at the safezone recover additional health and shield."
+    ],
+    "Flag, if the character is located on an underwater game map": [
+      "Characters on underwater maps use underwater movement speed attributes."
+    ],
+    "Flag, if the character is resting (sitting, leaning or hanging)": [
+      "Characters resting recover additional health and mana."
+    ],
+    "Has Double Wield": [
+      "A double weapon wield grants a 10% increase in physical damage. Only DK, MG, and RF can double wield."
+    ],
+    "Health loss after getting hit": [
+      "Caused by equipping a dark horse"
+    ],
+    "Health loss after hitting a target": [
+      "Caused by wearing wings"
+    ],
+    "Health loss inflicted on attacker": [
+      "A health toll caused on an attacking a player by equipping a dinorant"
+    ],
+    "Hit Shock Chance": [
+      "The chance between 0 and 1 that a qualifying hit causes hit shock."
+    ],
+    "Hit Shock Damage Threshold": [
+      "The minimum damage required for a hit to cause hit shock."
+    ],
+    "Innovation Defense Decrement": [
+      "The defense decrement due to the magic effect of innovation skill, which is multiplied with the final defense and subtracted from it."
+    ],
+    "Is VIP": [
+      "The flag, if an account is a VIP."
+    ],
+    "Is asleep": [
+      "The player is asleep and can't move until hit."
+    ],
+    "Is bleeding": [
+      "The player is damaged every second for a while."
+    ],
+    "Is frozen": [
+      "The player can't move because he is frozen (ice arrow)."
+    ],
+    "Is iced": [
+      "The player can only move slowly"
+    ],
+    "Is invisible": [
+      "This value is > 0, when the character is either a game master which used the hide-command, or when a player is spectating a duel."
+    ],
+    "Is poisoned": [
+      "The player is poisoned and loses health"
+    ],
+    "Is stunned": [
+      "The player is stunned and can't move."
+    ],
+    "Item Durability Protection": [
+      "If it's greater than 0, the equipped items of the player, except pets, don't lose durability. It's set by the Talisman of Item Protection."
+    ],
+    "Late Damage Bonus (any type)": [
+      "A bonus value which gets added to the final damage value during the damage calculation."
+    ],
+    "Leadership Requirement reduction": [
+      "Items with this option require less leadership, according to the option's value."
+    ],
+    "Level": [
+      "The level of the character."
+    ],
+    "Mana Usage Reduction": [
+      "Factor (0~1) which describes how much of required mana of a skill is not consumed."
+    ],
+    "Master Level": [
+      "The level of the character."
+    ],
+    "Master Skill Physical Bonus Damage (MST)": [
+      "A generic master tree physical damage bonus attribute, which serves as a bucket for late stage bonus physical damage."
+    ],
+    "Master points per master Level up": [
+      "Defines the master level up points per achieved master level."
+    ],
+    "Mastery Move Target Chance (MST)": [
+      "A generic master tree move target chance attribute, which serves as a bucket for \"mastery\" skills."
+    ],
+    "Mastery Stun Chance (MST)": [
+      "A generic master tree stun chance attribute, which serves as a bucket for \"mastery\" skills."
+    ],
+    "Maximum shield level pow intermediate": [
+      "Intermediate value for maximum shield"
+    ],
+    "Melee Attack Mode": [
+      "The elf's melee attack mode switch."
+    ],
+    "Melee Maximum Damage": [
+      "The elf's maximum melee damage, which is added to close range attacks."
+    ],
+    "Melee Minimum Damage": [
+      "The elf's minimum melee damage, which is added to close range attacks."
+    ],
+    "Money Drop Amount Rate": [
+      "Defines a multiplier for the amount of a money drop."
+    ],
+    "Movement Speed": [
+      "The movement speed of a character on regular terrain."
+    ],
+    "Movement Speed Factor": [
+      "The factor which is applied to the final movement speed of a character."
+    ],
+    "Nearby party member count": [
+      "Defines how many party members are currently nearby."
+    ],
+    "Nova Stage Damage": [
+      "The currently reached nova stage bonus which depends on the duration of the skill."
+    ],
+    "Over-shield Burst Damage Ratio": [
+      "The over-shield health damage ratio that triggers a shield burst effect to be displayed."
+    ],
+    "Party Experience Multiplier": [
+      "Defines the experience multiplier of a party for each additional party member (1.05 = 5% more experience for the second member, which is multiplied for each further member, so a party of 3 members gets 1.05 * 1.05). A value of 0 or less disables it."
+    ],
+    "Points Per Reset": [
+      "The number of points the player will receive for reset, overwrites the default 'PointsPerReset' value of the reset configuration."
+    ],
+    "Points per Level up": [
+      "Defines the level up points per achieved level."
+    ],
+    "Pollution Bonus Damage (MST)": [
+      "The pollution skill (book of lagle) bonus damage, which rises with lightning tome strengthener and is added at a late stage."
+    ],
+    "Random Experience Max Multiplier": [
+      "Defines the maximum multiplier for the randomized experience gain."
+    ],
+    "Random Experience Min Multiplier": [
+      "Defines the minimum multiplier for the randomized experience gain."
+    ],
+    "Raven Attack Damage Increase Multiplier": [
+      "The raven damage increase which is multiplied with the min/max raven base damage and added to it."
+    ],
+    "Registered Lucky Coins": [
+      "The count of the lucky coins which were registered at the NPC Delgado."
+    ],
+    "Registered Renas": [
+      "Progress towards next item registration reward"
+    ],
+    "Requiem Bonus Damage (MST)": [
+      "The requiem skill (book of neil) bonus damage, which rises with wind tome strengthener and is added at a late stage."
+    ],
+    "Requirement of the Icarus map.": [
+      "You can enter Icarus only with wings, dinorant, fenrir."
+    ],
+    "Requirement of the Kanturu Event Map during the event.": [
+      "You can enter the Kanturu Event only with an equipped Moonstone Pendant."
+    ],
+    "Resets": [
+      "Reset quantity of current character"
+    ],
+    "SD Rate Increase": [
+      "Increases the shield’s damage absorb rate in PVP according to set value."
+    ],
+    "SD decrease rate increase": [
+      "The damage absorbed by the opponents' shield in PVP directly translates into HP damange according to set value."
+    ],
+    "Set Party Experience Bonus": [
+      "Defines the experience bonus which is added to the experience multiplier of a set party, as fraction of the experience (0.02 = 2%)."
+    ],
+    "Shield Ratio": [
+      "The ratio that defines how much of the hit damage goes to shield."
+    ],
+    "Shield Recovery Active Everywhere": [
+      "By default, shield recovery is limited to the safezone only. With this attribute (value >= 1), recovery works everywhere on a map."
+    ],
+    "Shield Recovery Hiatus": [
+      "The seconds since when shield recovery was last interrupted, either by leaving a safezone, the shield being damaged or maxing out."
+    ],
+    "Shield Recovery Ramp Factor": [
+      "The factor by which shield recovery increases. Rises linearly with the uninterrupted shield recovery duration."
+    ],
+    "Skill Damage Bonus": [
+      "A bonus value which gets added to the damage calculation when the damage is calculated with a skill."
+    ],
+    "Skill Extra Projectiles": [
+      "The number of extra projectiles which a multi-projectile skill actually shoots."
+    ],
+    "Skill extra mana cost": [
+      "Caused by infinity arrow effect"
+    ],
+    "Skill level": [
+      "Defines the level of a skill."
+    ],
+    "Soul Barrier Damage Receive Decrement": [
+      "The soul barrier skill receive damage multiplier which is multiplied with the final damage and subtracted from it."
+    ],
+    "Soul Barrier Mana Toll Per Received Hit": [
+      "A mana requirement which must be met for the soul barrier skill decrement."
+    ],
+    "Strength Requirement reduction": [
+      "Items with this option require less strength, according to the option's value."
+    ],
+    "Talisman of Mobility Map": [
+      "The map number of the place which was saved with the Talisman of Mobility, plus 1. 0 means that no place is saved."
+    ],
+    "Talisman of Mobility X": [
+      "The x coordinate of the place which was saved with the Talisman of Mobility."
+    ],
+    "Talisman of Mobility Y": [
+      "The y coordinate of the place which was saved with the Talisman of Mobility."
+    ],
+    "The amount of ammo which is equipped.": [
+      "You can only execute certain skills if you have enough ammo, or if the ammo consumption rate is 0."
+    ],
+    "The amount of ammo which is required to perform certain skills.": [
+      "You can only execute certain skills if you have enough ammo, or if this rate is 0."
+    ],
+    "Total Agility": [
+      "The total agility of the character."
+    ],
+    "Total Agility Requirement Value": [
+      "The total agility requirement value of an item, which is used to calculate the required total agility of a character to equip an item. The required total agility depends on the options, drop level and level of the item."
+    ],
+    "Total Energy Requirement Value": [
+      "The total energy requirement value of an item, which is used to calculate the required total energy of a character to equip an item. The required total energy depends on the options, drop level and level of the item."
+    ],
+    "Total Leadership Requirement Value": [
+      "The total leadership requirement value of an item, which is used to calculate the required total leadership of a character to equip an item. The required total leadership depends on the options, drop level and level of the item."
+    ],
+    "Total Level": [
+      "The level plus the master level of the character."
+    ],
+    "Total Registered Renas": [
+      "Total registered items (all-time counter)"
+    ],
+    "Total Strength": [
+      "The total strength of the character, which contains the base strength and additional strength powerups"
+    ],
+    "Total Strength Requirement Value": [
+      "The total strength requirement value of an item, which is used to calculate the required total strength of a character to equip an item. The required total strength depends on the options, drop level and level of the item."
+    ],
+    "Total Vitality Requirement Value": [
+      "The total vitality requirement value of an item, which is used to calculate the required total vitality of a character to equip an item. The required total vitality depends on the options, drop level and level of the item."
+    ],
+    "TotalEnergy minus 15": [
+      "TotalEnergy minus 15"
+    ],
+    "Triple Shot Extra Projectiles": [
+      "The number of extra projectiles granted by the triple shot mastery."
+    ],
+    "Two-Handed Weapon Physical Damage Increase (Ancient Option)": [
+      "The physical damage increase which is multiplied with the final damage and added to it when using a two-handed weapon."
+    ],
+    "Underwater Movement Speed": [
+      "The movement speed of a character on underwater terrain."
+    ],
+    "Vitality Requirement reduction": [
+      "Items with this option require less vitality, according to the option's value."
+    ],
+    "Vulcanus Experience Rate": [
+      "The experience rate which is added while the player is in Vulcanus."
+    ],
+    "Weakness Physical Damage Decrement": [
+      "The inflicted physical damage decrement due to the magic effects of weakness or killing blow skills, which is multiplied with the final damage and subtracted from it."
+    ],
+    "Weapon Mastery Bonus Attack Speed (MST)": [
+      "A generic master tree attack speed bonus attribute, which serves as a bucket for \"mastery\" skills."
+    ],
+    "Wizardry Attack Damage Increase Multiplier": [
+      "The wizardry damage increase which is multiplied with the min/max wiz base damage and added to it."
+    ]
+  }
+}

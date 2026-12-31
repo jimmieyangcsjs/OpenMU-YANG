@@ -17,4 +17,9 @@
 	<DocumentationFile>..\..\bin\Release\MUnique.OpenMU.AttributeSystem.xml</DocumentationFile>
   </PropertyGroup>
 
+  <!-- OpenMU-YANG: Embed fork-isolated Simplified Chinese attribute overlay. -->
+  <ItemGroup>
+    <EmbeddedResource Include="ForkSupport\AttributeZhCnOverlay.json" />
+  </ItemGroup>
+
 </Project>

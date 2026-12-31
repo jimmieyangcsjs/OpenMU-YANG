@@ -8,6 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using MUnique.OpenMU.DataModel.ForkSupport;
 using MUnique.OpenMU.Web.Shared.Components.Toast;
 
 /// <summary>
@@ -101,7 +102,10 @@ public sealed class ToastService : IToastService, IDisposable
 
     private void Show(ToastLevel level, string message, string? heading)
     {
-        var toast = new ToastInstance(level, message, heading);
+        // OpenMU-YANG: Translate common English AdminPanel.Operations messages in Simplified Chinese.
+        var localizedMessage = AdminZhCnOverlay.TranslateAdminMessage(message);
+        var localizedHeading = heading is null ? null : AdminZhCnOverlay.TranslateAdminMessage(heading);
+        var toast = new ToastInstance(level, localizedMessage, localizedHeading);
         var cts = new CancellationTokenSource();
         lock (this._lock)
         {

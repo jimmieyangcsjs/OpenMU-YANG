@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.AttributeSystem;
 
 using System.Globalization;
 using System.Resources;
+using MUnique.OpenMU.AttributeSystem.ForkSupport;
 
 /// <summary>
 /// Localizes built-in attribute text without changing names used by configuration updates.
@@ -19,6 +20,12 @@ public static class AttributeDisplayNames
     /// <returns>The localized name or the original name.</returns>
     public static string? GetDisplayName(this AttributeDefinition attribute)
     {
+        // OpenMU-YANG: Fill missing Simplified Chinese attribute captions without editing upstream .resx files.
+        if (AttributeZhCnOverlay.TryGetName(attribute.Designation) is { } overlayName)
+        {
+            return overlayName;
+        }
+
         var key = GetKey(attribute.Designation);
         return Resources.GetString("Name_" + key, CultureInfo.InvariantCulture) == attribute.Designation
             ? Resources.GetString("Name_" + key, CultureInfo.CurrentUICulture) ?? attribute.Designation
@@ -37,6 +44,13 @@ public static class AttributeDisplayNames
     public static string? GetDisplayDescription(this AttributeDefinition attribute)
     {
         var key = GetKey(attribute.Designation);
+
+        // OpenMU-YANG: Fill missing/mismatched Simplified Chinese attribute descriptions without overwriting custom edits.
+        if (AttributeZhCnOverlay.TryGetDescription(attribute.Designation, attribute.Description, Resources.GetString("Description_" + key, CultureInfo.InvariantCulture)) is { } overlayDescription)
+        {
+            return overlayDescription;
+        }
+
         return Resources.GetString("Name_" + key, CultureInfo.InvariantCulture) == attribute.Designation
             && Resources.GetString("Description_" + key, CultureInfo.InvariantCulture) == attribute.Description
                 ? Resources.GetString("Description_" + key, CultureInfo.CurrentUICulture) ?? attribute.Description

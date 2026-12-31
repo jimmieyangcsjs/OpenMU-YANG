@@ -9,6 +9,11 @@
 
 <Breadcrumb Caption="@this.Model.GetName()" />
 <h1>@Resources.Edit @this.ModelType.GetTypeCaption()</h1>
+@* OpenMU-YANG: Show localized configuration type description below the page title. *@
+@if (this.ModelType.GetTypeDescription() is { Length: > 0 } typeDescription)
+{
+    <p class="text-muted mb-3">@typeDescription</p>
+}
 @((MarkupString)(this.DownloadMarkup ?? string.Empty))
 @((MarkupString)(this.EditorsMarkup ?? string.Empty))
 

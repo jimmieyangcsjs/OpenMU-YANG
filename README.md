@@ -5,7 +5,7 @@
 - 上游原始说明：[docs/UPSTREAM_README.md](docs/UPSTREAM_README.md)
 - 修改归档与上游合并 SOP：[docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)
 - 最新版本更新记录：[docs/CHANGELOG-2026-12-30.md](docs/CHANGELOG-2026-12-30.md)（历史：[2026-12-29](docs/CHANGELOG-2026-12-29.md) · [2026-12-27](docs/CHANGELOG-2026-12-27.md)）
-- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)（当前 **`v1.0.15`**，已对齐国服 S6 官方汉化标准与 `standard-zh-CN`，启用货币 **`小霸王币`**，停用/独立货币严格区分为 **`游戏点数`/`促销点数`/`奖励点数`**，支持 `C1 70 F3 70` v1 属性快照）
+- 配套简体中文客户端与启动器：[mu-client-zh](https://github.com/jimmieyangcsjs/mu-client-zh)（当前 **`v1.0.18`**，已对齐国服 S6 官方汉化标准与 `standard-zh-CN`，启用货币 **`小霸王币`**，停用/独立货币严格区分为 **`游戏点数`/`促销点数`/`奖励点数`**，支持 `C1 70 F3 70` v1 属性快照）
 - 配套玩家门户与兑换中心：[openmu-portal](https://github.com/jimmieyangcsjs/openmu-portal)
 
 ---
@@ -44,6 +44,13 @@
   - 修复账号存储 `"zh"` 时 `.NET ResourceManager` 无法自动加载 `zh-CN.resx` 的问题，统一解析 `"zh"` / `"zh-CN"` → 具体文化 `zh-CN`（覆盖玩家进场与管理后台补偿邮件）。
   - **新建账号默认 `"zh"`（零 EF 迁移规范）**：为避免修改 `Account.cs` `[DefaultValue("en")]` 触发 EF 模型快照分叉，在 `AccountWriteOperations.CreateAccountAsync`（覆盖门户注册与 API 建号）和 `AccountService.CreateNewInModalDialogAsync`（覆盖后台界面建号）中显式写入 `LanguageIsoCode = "zh"`；现有数据库账号须同步设为 `'zh'`（`varchar(3)`），否则服务端下发的 `PlayerMessage` 与 `||zh-CN=...` 公告会回退英文。
 - 提供幂等可选更新插件 `EnableChineseCharacterNamesUpdatePlugIn`，仅升级上游默认纯英文正则，不覆盖管理员自定义规则。
+
+### 6. 管理后台全量简体中文覆盖层与实操说明（零上游 `.resx` 冲突）
+- 采用 Fork 独立嵌入式 JSON 覆盖层（`src/AttributeSystem/ForkSupport/AttributeZhCnOverlay.{cs,json}` + `src/DataModel/ForkSupport/AdminZhCnOverlay.{cs,json}`）搭配最小化 `// OpenMU-YANG:` 钩子，**零改动上游 `*.resx` 与 `src/Web/AdminPanel.Operations/`**，确保后续低成本合并上游更新。
+- 全面覆盖 **1,370** 条模型标题/实操说明、**352/352** 条 `AttributeDefinition` 展示名与说明（保留管理员自定义描述不覆盖）、**6 类 25 条**纯字符串系统实体展示名（仅展示层中文化，不改数据库原值）、**16+19** 条插件译文纠偏/术语替换，以及 **116+26** 条 `ToastService` 集中报错翻译。
+- 在页面 `<h1>` 下方渲染页面级 `TypeDescription`（`EditShell.razor` / `EditConfigGrid.razor`），并在字段旁渲染 `(i)` 简明实操说明弹窗（复用原生 `FieldLabel.razor` 并补齐 `GameRules.razor`）。
+- 管理后台默认文化设为 **`zh-CN`**（无 Cookie 时直入简体中文，保留右上角语言切换器）。
+- 统一锁定货币术语：**`小霸王币`**（`GoblinPoints`）、**`游戏点数`**（`WCoinC`）、**`促销点数`**（`WCoinP`）、**`奖励点数`**（`Bonus Points`）、**`金币`**（`Zen`）。
 
 ---
 
@@ -107,15 +114,20 @@ cd /opt/openmu-portal && git pull origin main && docker build -t openmu-portal-l
 git grep "OpenMU-YANG:"
 
 # 运行核心回归测试
-dotnet test tests/MUnique.OpenMU.Tests --filter "FullyQualifiedName~MagicEffectTimerTests|FullyQualifiedName~ActiveEffectPersistenceTests|FullyQualifiedName~ConsumableBuffProductDeliveryTests|FullyQualifiedName~ChineseLocalizationSupportTests|FullyQualifiedName~CompiledModelTests|FullyQualifiedName~GameConfigurationLoaderGeneratorTest"
+dotnet test tests/MUnique.OpenMU.Tests --filter "FullyQualifiedName~MagicEffectTimerTests|FullyQualifiedName~ActiveEffectPersistenceTests|FullyQualifiedName~ConsumableBuffProductDeliveryTests|FullyQualifiedName~ChineseLocalizationSupportTests|FullyQualifiedName~AdminZhCnOverlayTests|FullyQualifiedName~CompiledModelTests|FullyQualifiedName~GameConfigurationLoaderGeneratorTest"
 dotnet test tests/MUnique.OpenMU.Persistence.Initialization.Tests --filter "FullyQualifiedName~BuffItemsDataTest"
-dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~TranslationCoverageTests|FullyQualifiedName~TranslatedResourcesTests"
+dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~TranslationCoverageTests|FullyQualifiedName~TranslatedResourcesTests|FullyQualifiedName~AdminZhCnOverlayWebTests"
 ```
 
 ---
 
 ## 版本更新记录
 
+- **2026-12-31（管理后台全量中文覆盖层 + 实操说明 + 默认 `zh-CN`）**：新增 Fork 独立嵌入式 JSON 中文覆盖层（`AttributeZhCnOverlay` + `AdminZhCnOverlay`）与最小化 `// OpenMU-YANG:` 钩子，**零改动上游 `*.resx` 与 `src/Web/AdminPanel.Operations/`**：
+  - 覆盖 **1,370** 条模型标题/实操说明、**352/352** 条属性定义名与说明、**6 类 25 条**纯字符串系统实体展示名、**16+19** 条插件译文纠偏/术语替换（`摩斯`、`幽冥青龙拳`、锁定货币等）以及 **116+26** 条 `ToastService` 集中报错翻译。
+  - 在 `EditShell`/`EditConfigGrid` 标题下渲染页面级 `TypeDescription`，在 `GameRules` 与原生 `FieldLabel` 提供 `(i)` 实操说明弹窗；管理后台默认文化设为 `zh-CN`（无 Cookie 时默认中文，保留语言切换）。
+  - 线上 `mudb` 仅增量补齐原生 `LocalizedString` 字段（保留英文原文 + `||zh-CN=...`）：`ConfigurationUpdate` **154** 条、`ItemDropItemGroup` **2** 条、`ItemOptionType` **13** 条；纯字符串表（`AttributeDefinition` 等）保持 0 改动。
+  - 新增 `AdminZhCnOverlayTests`（12 项）与 `AdminZhCnOverlayWebTests`（3 项）；配套 `mu-client-zh` 已更新至 **`v1.0.18`**。
 - **2026-12-31（底层汉化对齐 + `Kantata` 数值修复）**：依据国服 S6 官方 `Data/Local` 文本基准 + `mu-client-zh` 14 项冲突裁决（`C-01`~`C-14`）及实机核验，完成服务端与线上 `mudb` 全面对齐：
   - **数值修复（`C-12`）**：`AncientSets.cs` 修复 `Kantata`（菲斯特）#6 `ExcellentDamageChance` 从 `10.0f`（1000%）改为 **`0.10f`**（10%）。
   - **幻术园怪物实机核验（`C-11`）**：仅修正 3 个独立键：`PollutedButterfly`（419）→ `疯狂的兔子`、`HideousRabbit`（420）→ `狼人`、`Werewolf421`（421）→ `污染之蝶`（不影响 #313 `Werewolf`）。

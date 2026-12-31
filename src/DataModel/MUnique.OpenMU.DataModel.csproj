@@ -50,4 +50,9 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <!-- OpenMU-YANG: Embed fork-isolated Simplified Chinese AdminPanel overlay. -->
+  <ItemGroup>
+    <EmbeddedResource Include="ForkSupport\AdminZhCnOverlay.json" />
+  </ItemGroup>
+
 </Project>

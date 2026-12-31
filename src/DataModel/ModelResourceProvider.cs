@@ -10,6 +10,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Resources;
 using System.Text.RegularExpressions;
+using MUnique.OpenMU.DataModel.ForkSupport;
 
 /// <summary>
 /// Provides access to the model resources like type and property captions and descriptions.
@@ -165,7 +166,11 @@ public static class ModelResourceProvider
     {
         cultureInfo ??= CultureInfo.CurrentUICulture;
         var resourceKey = $"{typeof(TEnum).Name}_{enumValue}_Caption";
-        return GetResourceManager(typeof(TEnum))?.GetString(resourceKey, cultureInfo) ?? SeparateWords(enumValue?.ToString() ?? string.Empty);
+
+        // OpenMU-YANG: Check fork-isolated Simplified Chinese overlay before upstream resources.
+        return AdminZhCnOverlay.TryGetModelResource(resourceKey, cultureInfo)
+            ?? GetResourceManager(typeof(TEnum))?.GetString(resourceKey, cultureInfo)
+            ?? SeparateWords(enumValue?.ToString() ?? string.Empty);
     }
 
     /// <summary>
@@ -180,7 +185,11 @@ public static class ModelResourceProvider
     {
         cultureInfo ??= CultureInfo.CurrentUICulture;
         var resourceKey = $"{enumType.Name}_{enumValue}_Caption";
-        return GetResourceManager(enumType)?.GetString(resourceKey, cultureInfo) ?? SeparateWords(enumValue.ToString());
+
+        // OpenMU-YANG: Check fork-isolated Simplified Chinese overlay before upstream resources.
+        return AdminZhCnOverlay.TryGetModelResource(resourceKey, cultureInfo)
+            ?? GetResourceManager(enumType)?.GetString(resourceKey, cultureInfo)
+            ?? SeparateWords(enumValue.ToString());
     }
 
     /// <summary>
@@ -194,7 +203,16 @@ public static class ModelResourceProvider
     {
         for (Type? type = modelType; type is not null; type = type.BaseType)
         {
-            var value = GetResourceManager(type)?.GetString($"{type.Name}_{keySuffix}", cultureInfo);
+            var key = $"{type.Name}_{keySuffix}";
+
+            // OpenMU-YANG: Check fork-isolated Simplified Chinese overlay before upstream resources.
+            var overlayValue = AdminZhCnOverlay.TryGetModelResource(key, cultureInfo);
+            if (overlayValue is not null)
+            {
+                return overlayValue;
+            }
+
+            var value = GetResourceManager(type)?.GetString(key, cultureInfo);
             if (value is not null)
             {
                 return value;

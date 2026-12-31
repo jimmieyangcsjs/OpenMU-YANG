@@ -10,6 +10,11 @@
     var typeCaption = this.Type.GetPluralizedTypeCaption();
     
     <h1>@typeCaption</h1>
+    @* OpenMU-YANG: Show localized configuration type description below the grid heading. *@
+    @if (this.Type.GetTypeDescription() is { Length: > 0 } typeDescription)
+    {
+        <p class="text-muted mb-2">@typeDescription</p>
+    }
     <PageTitle>@typeCaption</PageTitle>
     <Breadcrumb Caption=@typeCaption IsFirstFromRoot="true"></Breadcrumb>
 }

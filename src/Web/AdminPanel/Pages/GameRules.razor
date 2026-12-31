@@ -26,7 +26,17 @@ else
             @foreach (var value in this._rates)
             {
                 <div class="col-sm-6 col-lg-3">
-                    <label class="form-label" for="@value.Id">@value.Caption</label>
+                    <label class="form-label" for="@value.Id" title="@value.Description">
+                        @value.Caption
+                        @* OpenMU-YANG: Add clickable description popup for game rates. *@
+                        @if (!string.IsNullOrWhiteSpace(value.Description))
+                        {
+                            <details class="info-popup ms-2" @onclick:stopPropagation>
+                                <summary></summary>
+                                <div class="alert alert-secondary shadow me-3"><span class="oi oi-info" aria-hidden="true"></span> @value.Description</div>
+                            </details>
+                        }
+                    </label>
                     <input id="@value.Id" class="form-control" type="number" min="0" step="any" required @bind="value.Text" />
                 </div>
             }
@@ -42,12 +52,32 @@ else
                     {
                         <div class="form-check form-switch mt-lg-4">
                             <input id="@value.Id" class="form-check-input" type="checkbox" checked="@(value.Text == "true")" @onchange="@(e => value.Text = e.Value is true ? "true" : "false")" />
-                            <label class="form-check-label" for="@value.Id" title="@value.Description">@value.Caption</label>
+                            <label class="form-check-label" for="@value.Id" title="@value.Description">
+                                @value.Caption
+                                @* OpenMU-YANG: Add clickable description popup for boolean game rules. *@
+                                @if (!string.IsNullOrWhiteSpace(value.Description))
+                                {
+                                    <details class="info-popup ms-2" @onclick:stopPropagation>
+                                        <summary></summary>
+                                        <div class="alert alert-secondary shadow me-3"><span class="oi oi-info" aria-hidden="true"></span> @value.Description</div>
+                                    </details>
+                                }
+                            </label>
                         </div>
                     }
                     else
                     {
-                        <label class="form-label" for="@value.Id" title="@value.Description">@value.Caption</label>
+                        <label class="form-label" for="@value.Id" title="@value.Description">
+                            @value.Caption
+                            @* OpenMU-YANG: Add clickable description popup for scalar game rules. *@
+                            @if (!string.IsNullOrWhiteSpace(value.Description))
+                            {
+                                <details class="info-popup ms-2" @onclick:stopPropagation>
+                                    <summary></summary>
+                                    <div class="alert alert-secondary shadow me-3"><span class="oi oi-info" aria-hidden="true"></span> @value.Description</div>
+                                </details>
+                            }
+                        </label>
                         <input id="@value.Id" class="form-control" type="@(value.IsNumber ? "number" : "text")" step="any" required @bind="value.Text" />
                     }
                 </div>

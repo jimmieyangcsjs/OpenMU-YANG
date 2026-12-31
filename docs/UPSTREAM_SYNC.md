@@ -42,6 +42,12 @@
 | `tests/MUnique.OpenMU.Tests/ChineseLocalizationSupportTests.cs` | 中文/混排角色名、战盟名 UTF-8 字节上限与截断保护、`zh`→`zh-CN` 文化映射与公告解析测试 |
 | `docs/UPSTREAM_README.md` | 上游原始 README 归档 |
 | `docs/UPSTREAM_SYNC.md` | 本文件 |
+| `src/AttributeSystem/ForkSupport/AttributeZhCnOverlay.cs` | `zh-CN` 属性名与实操说明覆盖层读取器（在内置回退之后、管理员自定义描述不覆盖的前提下补齐 352 条属性说明与 23 条缺失属性名） |
+| `src/AttributeSystem/ForkSupport/AttributeZhCnOverlay.json` | 嵌入式简体中文属性覆盖资源（`EmbeddedResource`） |
+| `src/DataModel/ForkSupport/AdminZhCnOverlay.cs` | 管理后台 `zh-CN` 模型标题/实操说明、纯字符串实体展示名、插件译文纠偏与 `Toast` 错误翻译覆盖层 |
+| `src/DataModel/ForkSupport/AdminZhCnOverlay.json` | 嵌入式管理后台中文覆盖资源（1,370 条模型标题/说明、25 条纯字符串实体展示名、16+19 条插件纠偏与术语替换、116+26 条操作错误译文） |
+| `tests/MUnique.OpenMU.Tests/AdminZhCnOverlayTests.cs` | 覆盖层加载、锁定货币术语、属性/插件/错误翻译与非 `zh-CN` 隔离单元测试（12 项） |
+| `tests/MUnique.OpenMU.Web.Tests/Localization/AdminZhCnOverlayWebTests.cs` | `EditShell`/`EditConfigGrid`/`GameRules`/`TextField`/`ToastService` 渲染与弹窗翻译测试（3 项） |
 
 ---
 
@@ -69,6 +75,19 @@
 | `src/GameLogic/PlugIns/PeriodicTasks/*StartConfiguration.cs`、`HappyHourConfiguration.cs` | 默认活动公告补充 `\|\|zh-CN=...` 双语文本 | 极低 |
 | `src/**/\*.zh-CN.resx`（9 个既有文件） | 补齐全部缺失的简体中文翻译（详见下节） | 中（上游新增 key 时按需补译） |
 | `tests/MUnique.OpenMU.Tests/MagicEffectTimerTests.cs` | 增加 30 天无溢出、60 天缩减/重置、短定时过期、分段重装 4 个测试 | 极低 |
+| `src/AttributeSystem/AttributeDisplayNames.cs` | `zh-CN` 下接入 `AttributeZhCnOverlay`（保留管理员自定义描述与英文原样） | 极低 |
+| `src/AttributeSystem/MUnique.OpenMU.AttributeSystem.csproj` | 嵌入 `ForkSupport\AttributeZhCnOverlay.json` | 极低 |
+| `src/DataModel/ModelResourceProvider.cs` | `zh-CN` 下接入 `AdminZhCnOverlay` 模型标题/说明覆写与回退（不改上游 `.resx`） | 极低 |
+| `src/DataModel/MUnique.OpenMU.DataModel.csproj` | 嵌入 `ForkSupport\AdminZhCnOverlay.json` | 极低 |
+| `src/Persistence/ObjectExtensions.cs` | `GetName` 对纯字符串系统实体（`ItemStatProfile` 等 6 类）在 `zh-CN` 下仅作展示层中文化 | 极低 |
+| `src/Web/Shared/Components/Form/TextField.razor` | 纯字符串展示名回退与提示对齐 | 极低 |
+| `src/Web/Shared/Services/PlugInController.cs` | `zh-CN` 插件名称/描述纠偏（`摩斯`、`小霸王币`、`游戏点数`/`促销点数`、`幽冥青龙拳` 等） | 极低 |
+| `src/Web/Shared/Services/ToastService.cs` | 集中翻译 `AdminPanel.Operations` 等报错消息（零改动 `AdminPanel.Operations`） | 极低 |
+| `src/Web/AdminPanel/Components/Layout/EditShell.razor` | 在 `<h1>` 下方渲染页面级 `TypeDescription` 中文实操说明 | 极低 |
+| `src/Web/AdminPanel/Pages/EditConfigGrid.razor` | 在配置列表页 `<h1>` 下方渲染 `TypeDescription` 中文实操说明 | 极低 |
+| `src/Web/AdminPanel/Pages/GameRules.razor` | 为游戏规则字段渲染 `(i)` 实操说明弹窗 | 极低 |
+| `src/Web/AdminPanel/WebApplicationExtensions.cs` | 将管理后台默认文化设为 `zh-CN`（无 Cookie 时默认简体中文，保留语言切换器） | 极低 |
+| `tests/MUnique.OpenMU.Web.Tests/Localization/ModelLocalizationTests.cs` | 同步 `Account.LoginName` 字段已有说明后 `<label>` 含 `(i)` 弹窗的断言 | 极低 |
 
 ---
 
@@ -159,9 +178,9 @@ dotnet ef dbcontext optimize --no-build --configuration Release --project . --st
 
 ```bash
 git grep "OpenMU-YANG:"
-dotnet test tests/MUnique.OpenMU.Tests --filter "FullyQualifiedName~MagicEffectTimerTests|FullyQualifiedName~ActiveEffectPersistenceTests|FullyQualifiedName~ConsumableBuffProductDeliveryTests|FullyQualifiedName~ChineseLocalizationSupportTests|FullyQualifiedName~CompiledModelTests|FullyQualifiedName~GameConfigurationLoaderGeneratorTest|FullyQualifiedName~ChangeLanguageChatCommandPlugInTest|FullyQualifiedName~CharacterInitializationTest|FullyQualifiedName~BuffItemConsumptionTest"
+dotnet test tests/MUnique.OpenMU.Tests --filter "FullyQualifiedName~MagicEffectTimerTests|FullyQualifiedName~ActiveEffectPersistenceTests|FullyQualifiedName~ConsumableBuffProductDeliveryTests|FullyQualifiedName~ChineseLocalizationSupportTests|FullyQualifiedName~AdminZhCnOverlayTests|FullyQualifiedName~CompiledModelTests|FullyQualifiedName~GameConfigurationLoaderGeneratorTest|FullyQualifiedName~ChangeLanguageChatCommandPlugInTest|FullyQualifiedName~CharacterInitializationTest|FullyQualifiedName~BuffItemConsumptionTest"
 dotnet test tests/MUnique.OpenMU.Persistence.Initialization.Tests --filter "FullyQualifiedName~BuffItemsDataTest"
-dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~TranslationCoverageTests|FullyQualifiedName~TranslatedResourcesTests"
+dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~TranslationCoverageTests|FullyQualifiedName~TranslatedResourcesTests|FullyQualifiedName~AdminZhCnOverlayWebTests"
 ```
 
 ### 4. 部署到既有生产数据库时的注意事项

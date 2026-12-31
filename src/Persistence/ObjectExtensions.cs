@@ -10,6 +10,7 @@ using System.Reflection;
 using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.DataModel.Entities;
+using MUnique.OpenMU.DataModel.ForkSupport;
 using MUnique.OpenMU.Interfaces;
 
 /// <summary>
@@ -94,7 +95,9 @@ public static class ObjectExtensions
         var result = nameProperty.GetValue(item) switch
         {
             LocalizedString localizedString => localizedString.ToString(),
-            string str => str!,
+
+            // OpenMU-YANG: Show Simplified Chinese hints for pure-string config entities without changing DB values.
+            string str => AdminZhCnOverlay.TryGetEntityDisplayName(item.GetType(), str) ?? str,
             null => string.Empty,
             _ => item.ToString(),
         };

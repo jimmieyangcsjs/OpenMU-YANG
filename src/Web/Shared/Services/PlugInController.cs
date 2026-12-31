@@ -9,6 +9,7 @@ using System.Globalization;
 using System.Reflection;
 using Microsoft.AspNetCore.Components;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.DataModel.ForkSupport;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.PlugIns;
 using MUnique.OpenMU.Web.AdminPanel.Operations;
@@ -376,8 +377,9 @@ public class PlugInController : IDataService<PlugInConfigurationViewItem>, ISupp
             ConfigurationType = plugInType.GetCustomConfigurationType(),
             TypeId = plugInConfiguration.TypeId,
             TypeName = plugInType.FullName,
-            PlugInName = plugInAttribute?.GetName(),
-            PlugInDescription = plugInAttribute?.GetDescription(),
+            // OpenMU-YANG: Apply fork-isolated Simplified Chinese plugin name/description overrides.
+            PlugInName = AdminZhCnOverlay.LocalizePlugInText(plugInAttribute?.Name, plugInAttribute?.GetName()),
+            PlugInDescription = AdminZhCnOverlay.LocalizePlugInText(plugInAttribute?.Description, plugInAttribute?.GetDescription()),
         };
 
         if (plugInPoint != null)
@@ -417,7 +419,10 @@ public class PlugInController : IDataService<PlugInConfigurationViewItem>, ISupp
 
     private static string GetPlugInName(Type plugInType)
     {
-        return plugInType.GetCustomAttribute<DisplayAttribute>()?.GetName() ?? plugInType.Name;
+        var display = plugInType.GetCustomAttribute<DisplayAttribute>();
+
+        // OpenMU-YANG: Apply fork-isolated Simplified Chinese plugin name overrides.
+        return AdminZhCnOverlay.LocalizePlugInText(display?.Name, display?.GetName()) ?? plugInType.Name;
     }
 
     private static Type? GetPlugInExtensionPointType(Type plugInType)
@@ -518,7 +523,10 @@ public class PlugInController : IDataService<PlugInConfigurationViewItem>, ISupp
             return true;
         }
 
-        var description = plugInType.GetCustomAttribute<DisplayAttribute>()?.GetDescription();
+        var display = plugInType.GetCustomAttribute<DisplayAttribute>();
+
+        // OpenMU-YANG: Match plugin search filter against localized Simplified Chinese overrides.
+        var description = AdminZhCnOverlay.LocalizePlugInText(display?.Description, display?.GetDescription());
         return GetPlugInName(plugInType).Contains(this.NameFilter, StringComparison.InvariantCultureIgnoreCase)
             || (description?.Contains(this.NameFilter, StringComparison.InvariantCultureIgnoreCase) ?? false);
     }

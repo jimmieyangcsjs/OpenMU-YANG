@@ -57,7 +57,9 @@ public class ModelLocalizationTests
             var component = context.Render<FieldLabel<string>>(parameters => parameters
                 .Add(field => field.ValueExpression, () => account.LoginName)
                 .Add(field => field.Text, label));
-            Assert.That(component.Find("label").TextContent.Trim(), Is.EqualTo(expectedCaption));
+            // OpenMU-YANG: Account.LoginName now includes its Simplified Chinese operational description popup inside <label>.
+            Assert.That(component.Find("label").TextContent.Trim(), Does.StartWith(expectedCaption));
+            Assert.That(component.Find("details.info-popup").TextContent.Trim(), Is.Not.Empty);
         }
         finally
         {

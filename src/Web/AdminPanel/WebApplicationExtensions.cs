@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Web.AdminPanel;
 using System.IO;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting.StaticWebAssets;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
@@ -61,6 +62,10 @@ public static class WebApplicationExtensions
             {
                 o.AddSupportedCultures(supportedCultures);
                 o.AddSupportedUICultures(supportedCultures);
+
+                // OpenMU-YANG: Default AdminPanel UI to Simplified Chinese when no culture cookie is set.
+                o.SetDefaultCulture("zh-CN");
+                o.RequestCultureProviders = [new QueryStringRequestCultureProvider(), new CookieRequestCultureProvider()];
             })
             .Configure<ContentLanguageOptions>(builder.Configuration.GetSection("AdminPanel"));
         services.AddRazorComponents()
