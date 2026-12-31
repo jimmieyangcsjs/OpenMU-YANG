@@ -172,7 +172,7 @@
     <value>五重箭</value>
   </data>
   <data name="DoppelgangerSelfExplosion" xml:space="preserve">
-    <value>生魂分身自爆</value>
+    <value>生魂广场自爆技能</value>
   </data>
   <data name="KillingBlow" xml:space="preserve">
     <value>幽冥青狼拳</value>
@@ -187,7 +187,7 @@
     <value>安魂弥撒</value>
   </data>
   <data name="Explosion" xml:space="preserve">
-    <value>星爆</value>
+    <value>爆裂击</value>
   </data>
   <data name="PhoenixShot" xml:space="preserve">
     <value>神圣气旋</value>
@@ -283,7 +283,7 @@
     <value>生命之光</value>
   </data>
   <data name="RecoverManaMonsterKills" xml:space="preserve">
-    <value>击杀怪物恢复魔法</value>
+    <value>杀怪时魔力恢复</value>
   </data>
   <data name="RecoverHPFromMonsterKills" xml:space="preserve">
     <value>杀怪时生命力恢复</value>
@@ -355,10 +355,10 @@
     <value>斗神-命强化</value>
   </data>
   <data name="DefSuccessRateIncMastery" xml:space="preserve">
-    <value>防御成功率精通</value>
+    <value>斗神-御精通</value>
   </data>
   <data name="DefSuccessRateIncPowUp" xml:space="preserve">
-    <value>防御成功率强化</value>
+    <value>斗神-御强化</value>
   </data>
   <data name="EquippedWeaponMastery" xml:space="preserve">
     <value>装备武器精通</value>
@@ -391,25 +391,25 @@
     <value>幽冥青狼拳强化</value>
   </data>
   <data name="PetDurabilityStr" xml:space="preserve">
-    <value>宠物耐久强化</value>
+    <value>宠物生命值强化</value>
   </data>
   <data name="DarkSpiritStr3" xml:space="preserve">
-    <value>黑鹰强化(3)</value>
+    <value>天鹰强化 (3)</value>
   </data>
   <data name="DarkSpiritStr2" xml:space="preserve">
-    <value>黑鹰强化(2)</value>
+    <value>天鹰强化 (2)</value>
   </data>
   <data name="DarkSpiritStr" xml:space="preserve">
-    <value>黑鹰强化</value>
+    <value>天鹰强化</value>
   </data>
   <data name="CommandAttackInc" xml:space="preserve">
-    <value>统率攻击力提升</value>
+    <value>统帅攻击力增加</value>
   </data>
   <data name="ShieldMastery" xml:space="preserve">
-    <value>盾牌精通</value>
+    <value>盾牌类精通</value>
   </data>
   <data name="ShieldStrengthener" xml:space="preserve">
-    <value>盾牌强化</value>
+    <value>盾牌类强化</value>
   </data>
   <data name="ScepterMastery" xml:space="preserve">
     <value>权杖精通</value>
@@ -418,16 +418,16 @@
     <value>权杖强化</value>
   </data>
   <data name="UseScepterPetStr" xml:space="preserve">
-    <value>使用权杖时的宠物强化</value>
+    <value>权杖强化 : 宠物强化</value>
   </data>
   <data name="FireScreamStren" xml:space="preserve">
     <value>火舞旋风强化</value>
   </data>
   <data name="CritDMGIncPowUp3" xml:space="preserve">
-    <value>致命圣印强化(3)</value>
+    <value>致命一击增加强化 (3)</value>
   </data>
   <data name="CritDMGIncPowUp2" xml:space="preserve">
-    <value>致命圣印强化(2)</value>
+    <value>致命一击增加强化 (2)</value>
   </data>
   <data name="CriticalDMGIncPowUp" xml:space="preserve">
     <value>致命圣印强化</value>
@@ -439,7 +439,7 @@
     <value>地裂强化</value>
   </data>
   <data name="DarkHorseStreng1" xml:space="preserve">
-    <value>黑王马强化(1)</value>
+    <value>黑王马强化</value>
   </data>
   <data name="FireBurstMastery" xml:space="preserve">
     <value>星云火链精通</value>
@@ -454,10 +454,10 @@
     <value>冲击</value>
   </data>
   <data name="BloodAttackStrengthen" xml:space="preserve">
-    <value>嗜血攻击强化</value>
+    <value>玄月斩强化</value>
   </data>
   <data name="IceStrengthener" xml:space="preserve">
-    <value>冰封术强化</value>
+    <value>冰封强化</value>
   </data>
   <data name="MagicMastery" xml:space="preserve">
     <value>魔法精通</value>
@@ -487,7 +487,7 @@
     <value>旋风斩强化</value>
   </data>
   <data name="MinimumWizCurseInc" xml:space="preserve">
-    <value>最小魔法/诅咒攻击力提升</value>
+    <value>最小魔法攻击力/诅咒力提高</value>
   </data>
   <data name="BerserkerProficiency" xml:space="preserve">
     <value>狂暴术熟练</value>
@@ -523,7 +523,7 @@
     <value>雷属性之书精通</value>
   </data>
   <data name="LightningTomeStren" xml:space="preserve">
-    <value>雷之书强化</value>
+    <value>雷属性之书强化</value>
   </data>
   <data name="WindTomeMastery" xml:space="preserve">
     <value>风属性之书精通</value>
@@ -538,13 +538,13 @@
     <value>火属性之书强化</value>
   </data>
   <data name="MinimumAttPowerInc" xml:space="preserve">
-    <value>最小攻击力提升</value>
+    <value>最小攻击力提高</value>
   </data>
   <data name="InfinityArrowStr" xml:space="preserve">
     <value>无影箭强化</value>
   </data>
   <data name="CrossbowMastery" xml:space="preserve">
-    <value>弩类精通</value>
+    <value>弩类强化</value>
   </data>
   <data name="CrossbowStrengthener" xml:space="preserve">
     <value>弩类强化</value>
@@ -562,16 +562,16 @@
     <value>防御力提高精通</value>
   </data>
   <data name="DefenseIncreaseStr" xml:space="preserve">
-    <value>防御力提升强化</value>
+    <value>防御力提高强化</value>
   </data>
   <data name="AttackIncreaseMastery" xml:space="preserve">
     <value>攻击力提高精通</value>
   </data>
   <data name="AttackIncreaseStr" xml:space="preserve">
-    <value>攻击力提升强化</value>
+    <value>攻击力提高强化</value>
   </data>
   <data name="SummonedMonsterStr2" xml:space="preserve">
-    <value>召唤兽强化(2)</value>
+    <value>召唤兽强化 (2)</value>
   </data>
   <data name="TripleShotMastery" xml:space="preserve">
     <value>多重箭精通</value>
@@ -583,13 +583,13 @@
     <value>穿透箭强化</value>
   </data>
   <data name="SummonedMonsterStr1" xml:space="preserve">
-    <value>召唤兽强化(1)</value>
+    <value>召唤兽强化 (1)</value>
   </data>
   <data name="HealStrengthener" xml:space="preserve">
     <value>治疗强化</value>
   </data>
   <data name="MinimumWizardryInc" xml:space="preserve">
-    <value>最小魔法攻击力提升</value>
+    <value>最小魔法攻击力提高</value>
   </data>
   <data name="SoulBarrierProficie" xml:space="preserve">
     <value>守护之魂熟练</value>
@@ -688,31 +688,31 @@
     <value>天地十字剑强化</value>
   </data>
   <data name="AttackSuccRateInc" xml:space="preserve">
-    <value>攻击成功率提升</value>
+    <value>攻击成功率提高</value>
   </data>
   <data name="PvPAttackRate" xml:space="preserve">
-    <value>PvP攻击成功率</value>
+    <value>PVP攻击率提高</value>
   </data>
   <data name="MonsterAttackManaInc" xml:space="preserve">
-    <value>攻击怪物魔法恢复</value>
+    <value>杀怪时魔法值恢复</value>
   </data>
   <data name="MonsterAttackLifeInc" xml:space="preserve">
-    <value>攻击怪物生命恢复</value>
+    <value>杀怪时生命力恢复</value>
   </data>
   <data name="MinimumAttackPowerInc" xml:space="preserve">
-    <value>最小攻击力提升</value>
+    <value>最小攻击力提高</value>
   </data>
   <data name="SwellLifeProficiency" xml:space="preserve">
     <value>生命之光熟练</value>
   </data>
   <data name="MonsterAttackSDInc" xml:space="preserve">
-    <value>攻击怪物SD恢复</value>
+    <value>杀怪时SD恢复</value>
   </data>
   <data name="ManaReduction" xml:space="preserve">
     <value>魔法值减少</value>
   </data>
   <data name="DefenseSuccessRateInc" xml:space="preserve">
-    <value>防御成功率提升</value>
+    <value>防御成功率提高</value>
   </data>
   <data name="DefenseIncrease" xml:space="preserve">
     <value>防御力增加</value>
@@ -724,28 +724,28 @@
     <value>冰抵抗力提高</value>
   </data>
   <data name="LightningResistanceInc" xml:space="preserve">
-    <value>雷属性抗性提升</value>
+    <value>雷抵抗力提高</value>
   </data>
   <data name="PoisonResistanceInc" xml:space="preserve">
-    <value>毒属性抗性提升</value>
+    <value>毒抵抗力提高</value>
   </data>
   <data name="AutomaticAGRecInc" xml:space="preserve">
-    <value>AG自动恢复提升</value>
+    <value>AG值自动恢复力提高</value>
   </data>
   <data name="AutomaticHPRecInc" xml:space="preserve">
-    <value>生命自动恢复提升</value>
+    <value>生命值自动恢复力提高</value>
   </data>
   <data name="AutomaticManaRecInc" xml:space="preserve">
-    <value>魔法自动恢复提升</value>
+    <value>魔法值自动恢复力提高</value>
   </data>
   <data name="SDRecoverySpeedInc" xml:space="preserve">
-    <value>SD恢复速度提升</value>
+    <value>SD自动恢复力提高</value>
   </data>
   <data name="MaximumSDIncrease" xml:space="preserve">
     <value>提高最大SD</value>
   </data>
   <data name="PvPDefenceRateInc" xml:space="preserve">
-    <value>PvP防御成功率提升</value>
+    <value>PVP防御率提高</value>
   </data>
   <data name="Charge" xml:space="preserve">
     <value>冲锋</value>

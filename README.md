@@ -116,6 +116,11 @@ dotnet test tests/MUnique.OpenMU.Web.Tests --filter "FullyQualifiedName~Translat
 
 ## 版本更新记录
 
+- **2026-12-31（底层汉化对齐 + `Kantata` 数值修复）**：依据国服 S6 官方 `Data/Local` 文本基准 + `mu-client-zh` 14 项冲突裁决（`C-01`~`C-14`）及实机核验，完成服务端与线上 `mudb` 全面对齐：
+  - **数值修复（`C-12`）**：`AncientSets.cs` 修复 `Kantata`（菲斯特）#6 `ExcellentDamageChance` 从 `10.0f`（1000%）改为 **`0.10f`**（10%）。
+  - **幻术园怪物实机核验（`C-11`）**：仅修正 3 个独立键：`PollutedButterfly`（419）→ `疯狂的兔子`、`HideousRabbit`（420）→ `狼人`、`Werewolf421`（421）→ `污染之蝶`（不影响 #313 `Werewolf`）。
+  - **Buff/状态栏统一（`C-06`）**：`MagicEffectNames.zh-CN.resx` 25 条状态效果名统一为 `<名称>效果（<核心效果>）` 格式（如 `反射效果（反射伤害的部份）`），并与客户端 `Buffs.json` 完全一致。
+  - **NPC / 道具 / 技能 / 套装 / 商城 / 货币全量同步**：`492` 摩斯（清除全部「苔藓/莫斯」）、`14:24` 暗黑之石与任务 3、`13:116` 富饶的印章、`12:70..74` 光之石（1~5阶）、45 个 NPC/帝国要塞/圣诞怪、41 条技能名、38 条套装属性（统一至 49 唯一套装基准并修「帕西→帕希」）、40+ 商城礼包名对齐实际发放道具，货币统一为 `小霸王币` / `游戏点数` / `促销点数`。
 - **2026-12-30（补充：`v1.0.15` 货币区分）**：`PlayerMessage.zh-CN.resx` 将 `ShopCurrencyWCoinC` 译为 **`游戏点数`**、`ShopCurrencyWCoinP` 译为 **`促销点数`**（`ShopCurrencyGoblinPoints` 保持 **`小霸王币`**、`ShopCurrencyZen` 保持 **`金币`**），不再混淆不同货币。
 - **2026-12-30**：详见 [docs/CHANGELOG-2026-12-30.md](docs/CHANGELOG-2026-12-30.md)——对齐 `mu-client-zh v1.0.14` 国服 S6 汉化标准（`ItemNames` 99、`SkillNames` 54、`MonsterNames` 64、`MagicEffectNames` 1、`QuestNames` 2）：`13/45`→`贡献印章`、4 本技能书→`昏睡羊皮纸`/`魔力强化法书`/`闪电轰顶法书`/`嗜血之龙羊皮纸`、`64`→`致命圣印`、`13/64..65`→`强化恶魔`/`强化天使`、`2/18`→`弹奏权杖`、`12/12`→`雷霆裂闪之石`、`14/21`→`奇迹通宝`、`225`→`污染`；继续保留 `小霸王币`、`13/62..63` 与 `Account.LanguageIsoCode = "zh"`。
 - **2026-12-29**：详见 [docs/CHANGELOG-2026-12-29.md](docs/CHANGELOG-2026-12-29.md)——新增双端权威属性快照 `C1 70 F3 70` v1（112B，`be7a9cac` / 编译修复 `0a528723`），依据 `mu.dvg.cn`（`cn-s20-20260802`）完成服务端全量国服精细汉化与双语默认公告，将新建账号默认 `LanguageIsoCode` 设为 `"zh"` 并补齐 `QuestMonsterKillCountPlugIn` 双语默认值（`0ca422a0`），以及 `src/Startup/Dockerfile` 单次发布与 NuGet 缓存优化（`ba3d91cb`）。

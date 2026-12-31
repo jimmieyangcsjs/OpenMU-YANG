@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root xmlns:ns1="urn:schemas-microsoft-com:xml-msdata" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:schema id="root">
     <xs:import namespace="http://www.w3.org/XML/1998/namespace" />
@@ -692,16 +692,16 @@
     <value>处理 /removenpc &lt;id&gt;。</value>
   </data>
   <data name="ShowFireworksEffectChatCommandPlugIn_Name" xml:space="preserve">
-    <value>烟花命令</value>
+    <value>爆竹命令</value>
   </data>
   <data name="ShowFireworksEffectChatCommandPlugIn_Description" xml:space="preserve">
-    <value>处理 /fireworks &lt;x&gt; &lt;y&gt;，在指定坐标显示烟花效果。</value>
+    <value>处理 /fireworks &lt;x&gt; &lt;y&gt;，在指定坐标显示爆竹效果。</value>
   </data>
   <data name="ShowXmasFireworksEffectChatCommandPlugIn_Name" xml:space="preserve">
-    <value>圣诞烟花命令</value>
+    <value>圣诞爆竹命令</value>
   </data>
   <data name="ShowXmasFireworksEffectChatCommandPlugIn_Description" xml:space="preserve">
-    <value>处理 /xmasfireworks &lt;x&gt; &lt;y&gt;，在指定坐标显示圣诞烟花效果。</value>
+    <value>处理 /xmasfireworks &lt;x&gt; &lt;y&gt;，在指定坐标显示圣诞鞭炮效果。</value>
   </data>
   <data name="SkinChatCommandPlugIn_Name" xml:space="preserve">
     <value>变身命令</value>
@@ -1588,34 +1588,90 @@
   <data name="ActorHitRecorderPlugIn_Description" xml:space="preserve">
     <value>将脚本测试角色造成和受到的攻击记录到其事件流中。</value>
   </data>
-  <data name="MonsterAttributeScalerConfiguration_HealthPercentage_Caption" xml:space="preserve"><value>最大生命值增幅（%）</value></data>
-  <data name="MonsterAttributeScalerConfiguration_DefensePercentage_Caption" xml:space="preserve"><value>防御力增幅（%）</value></data>
-  <data name="MonsterAttributeScalerConfiguration_DefenseRatePercentage_Caption" xml:space="preserve"><value>防御成功率增幅（%）</value></data>
-  <data name="MonsterAttributeScalerConfiguration_AttackRatePercentage_Caption" xml:space="preserve"><value>攻击成功率增幅（%）</value></data>
-  <data name="MonsterAttributeScalerConfiguration_DamagePercentage_Caption" xml:space="preserve"><value>伤害增幅（%）</value></data>
-  <data name="MonsterAttributeScalerConfiguration_ScaleAllPercentage_Caption" xml:space="preserve"><value>全部属性增幅（%）</value></data>
-  <data name="MaximumConnectionsPerIpPlugInConfiguration_MaximumConnectionsPerIp_Caption" xml:space="preserve"><value>每个 IP 的最大同时连接数</value></data>
-  <data name="SpeedHackDetectConfiguration_AttackSpeedMinIntervalMs_Caption" xml:space="preserve"><value>最短攻击间隔（毫秒）</value></data>
-  <data name="SpeedHackDetectConfiguration_AttackSpeedScalingFactor_Caption" xml:space="preserve"><value>攻击速度换算系数</value></data>
-  <data name="SpeedHackDetectConfiguration_AttackSpeedBaseDelayMs_Caption" xml:space="preserve"><value>攻击基础间隔（毫秒）</value></data>
-  <data name="SpeedHackDetectConfiguration_MaxAttackTokens_Caption" xml:space="preserve"><value>攻击令牌上限</value></data>
-  <data name="SpeedHackDetectConfiguration_MaxAllowedWalkStartOffset_Caption" xml:space="preserve"><value>允许的最大移动起点偏差</value></data>
-  <data name="SpeedHackDetectConfiguration_WalkSpeedToleranceMs_Caption" xml:space="preserve"><value>移动速度容差（毫秒）</value></data>
-  <data name="SpeedHackDetectConfiguration_WarningHistoryHours_Caption" xml:space="preserve"><value>警告记录保留时间（小时）</value></data>
-  <data name="SpeedHackDetectConfiguration_AlertDebounceSeconds_Caption" xml:space="preserve"><value>告警最小间隔（秒）</value></data>
-  <data name="SpeedHackDetectConfiguration_MaxWarnings_Caption" xml:space="preserve"><value>警告次数上限</value></data>
-  <data name="SpeedHackDetectConfiguration_DisconnectOnViolation_Caption" xml:space="preserve"><value>违规时断开连接</value></data>
-  <data name="SpeedHackDetectConfiguration_AutoBan_Caption" xml:space="preserve"><value>自动封禁</value></data>
-  <data name="InvasionSpawnConfiguration_Y_Caption" xml:space="preserve"><value>Y 坐标</value></data>
-  <data name="InvasionSpawnConfiguration_X_Caption" xml:space="preserve"><value>X 坐标</value></data>
-  <data name="InvasionSpawnConfiguration_IsSpawnOnAllMaps_Caption" xml:space="preserve"><value>在所有选中地图上刷新</value></data>
-  <data name="InvasionSpawnConfiguration_AnnounceDeath_Caption" xml:space="preserve"><value>公告怪物死亡</value></data>
-  <data name="InvasionSpawnConfiguration_MapStrategy_Caption" xml:space="preserve"><value>地图选择方式</value></data>
-  <data name="InvasionSpawnConfiguration_MapIds_Caption" xml:space="preserve"><value>地图 ID 列表</value></data>
-  <data name="InvasionSpawnConfiguration_Count_Caption" xml:space="preserve"><value>数量</value></data>
-  <data name="InvasionSpawnConfiguration_MonsterId_Caption" xml:space="preserve"><value>怪物 ID</value></data>
-  <data name="KanturuStartConfiguration_EventDefinition_Caption" xml:space="preserve"><value>副本定义</value></data>
-  <data name="BlessJewelConsumeHandlerPlugInConfiguration_RepairTargetItems_Caption" xml:space="preserve"><value>修复目标物品</value></data>
+  <data name="MonsterAttributeScalerConfiguration_HealthPercentage_Caption" xml:space="preserve">
+    <value>最大生命值增幅（%）</value>
+  </data>
+  <data name="MonsterAttributeScalerConfiguration_DefensePercentage_Caption" xml:space="preserve">
+    <value>防御力增幅（%）</value>
+  </data>
+  <data name="MonsterAttributeScalerConfiguration_DefenseRatePercentage_Caption" xml:space="preserve">
+    <value>防御成功率增幅（%）</value>
+  </data>
+  <data name="MonsterAttributeScalerConfiguration_AttackRatePercentage_Caption" xml:space="preserve">
+    <value>攻击成功率增幅（%）</value>
+  </data>
+  <data name="MonsterAttributeScalerConfiguration_DamagePercentage_Caption" xml:space="preserve">
+    <value>伤害增幅（%）</value>
+  </data>
+  <data name="MonsterAttributeScalerConfiguration_ScaleAllPercentage_Caption" xml:space="preserve">
+    <value>全部属性增幅（%）</value>
+  </data>
+  <data name="MaximumConnectionsPerIpPlugInConfiguration_MaximumConnectionsPerIp_Caption" xml:space="preserve">
+    <value>每个 IP 的最大同时连接数</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_AttackSpeedMinIntervalMs_Caption" xml:space="preserve">
+    <value>最短攻击间隔（毫秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_AttackSpeedScalingFactor_Caption" xml:space="preserve">
+    <value>攻击速度换算系数</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_AttackSpeedBaseDelayMs_Caption" xml:space="preserve">
+    <value>攻击基础间隔（毫秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_MaxAttackTokens_Caption" xml:space="preserve">
+    <value>攻击令牌上限</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_MaxAllowedWalkStartOffset_Caption" xml:space="preserve">
+    <value>允许的最大移动起点偏差</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_WalkSpeedToleranceMs_Caption" xml:space="preserve">
+    <value>移动速度容差（毫秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_WarningHistoryHours_Caption" xml:space="preserve">
+    <value>警告记录保留时间（小时）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_AlertDebounceSeconds_Caption" xml:space="preserve">
+    <value>告警最小间隔（秒）</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_MaxWarnings_Caption" xml:space="preserve">
+    <value>警告次数上限</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_DisconnectOnViolation_Caption" xml:space="preserve">
+    <value>违规时断开连接</value>
+  </data>
+  <data name="SpeedHackDetectConfiguration_AutoBan_Caption" xml:space="preserve">
+    <value>自动封禁</value>
+  </data>
+  <data name="InvasionSpawnConfiguration_Y_Caption" xml:space="preserve">
+    <value>Y 坐标</value>
+  </data>
+  <data name="InvasionSpawnConfiguration_X_Caption" xml:space="preserve">
+    <value>X 坐标</value>
+  </data>
+  <data name="InvasionSpawnConfiguration_IsSpawnOnAllMaps_Caption" xml:space="preserve">
+    <value>在所有选中地图上刷新</value>
+  </data>
+  <data name="InvasionSpawnConfiguration_AnnounceDeath_Caption" xml:space="preserve">
+    <value>公告怪物死亡</value>
+  </data>
+  <data name="InvasionSpawnConfiguration_MapStrategy_Caption" xml:space="preserve">
+    <value>地图选择方式</value>
+  </data>
+  <data name="InvasionSpawnConfiguration_MapIds_Caption" xml:space="preserve">
+    <value>地图 ID 列表</value>
+  </data>
+  <data name="InvasionSpawnConfiguration_Count_Caption" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="InvasionSpawnConfiguration_MonsterId_Caption" xml:space="preserve">
+    <value>怪物 ID</value>
+  </data>
+  <data name="KanturuStartConfiguration_EventDefinition_Caption" xml:space="preserve">
+    <value>副本定义</value>
+  </data>
+  <data name="BlessJewelConsumeHandlerPlugInConfiguration_RepairTargetItems_Caption" xml:space="preserve">
+    <value>修复目标物品</value>
+  </data>
   <data name="LostConnectionDetectionPlugIn_Name" xml:space="preserve">
     <value>断线检测</value>
   </data>
@@ -1820,17 +1876,39 @@
   <data name="TalismanOfMobilityConsumeHandlerPlugIn_Description" xml:space="preserve">
     <value>处理机动护身符。第一次使用保存角色的位置，第二次使用将角色传送回保存的位置。</value>
   </data>
-  <data name="StartIllusionTempleEventChatCommandPlugIn_Name" xml:space="preserve"><value>开启幻影寺院活动命令</value></data>
-  <data name="StartIllusionTempleEventChatCommandPlugIn_Description" xml:space="preserve"><value>处理 /startit 命令，在下一个允许的时机开启幻影寺院活动。</value></data>
-  <data name="LoginTimeoutPlugIn_Name" xml:space="preserve"><value>登录超时</value></data>
-  <data name="LoginTimeoutPlugIn_Description" xml:space="preserve"><value>客户端连接后若未在设定时间内登录，则断开连接。</value></data>
-  <data name="LoginTimeoutPlugInConfiguration_Timeout_Caption" xml:space="preserve"><value>超时时长</value></data>
-  <data name="IllusionTempleStoneStatueTalkPlugIn_Name" xml:space="preserve"><value>幻影寺院石像交互</value></data>
-  <data name="IllusionTempleStoneStatueTalkPlugIn_Description" xml:space="preserve"><value>处理玩家与幻影寺院石像的交互，玩家可从石像处取得圣物。</value></data>
-  <data name="IllusionTempleAllianceStorageTalkPlugIn_Name" xml:space="preserve"><value>幻影寺院盟军物品仓库交互</value></data>
-  <data name="IllusionTempleAllianceStorageTalkPlugIn_Description" xml:space="preserve"><value>处理玩家与幻影寺院盟军物品仓库的交互。盟军将圣物送至此处可获得一分。</value></data>
-  <data name="IllusionTempleIllusionStorageTalkPlugIn_Name" xml:space="preserve"><value>幻影寺院幻影物品仓库交互</value></data>
-  <data name="IllusionTempleIllusionStorageTalkPlugIn_Description" xml:space="preserve"><value>处理玩家与幻影寺院幻影物品仓库的交互。幻影军将圣物送至此处可获得一分。</value></data>
+  <data name="StartIllusionTempleEventChatCommandPlugIn_Name" xml:space="preserve">
+    <value>开启幻影寺院活动命令</value>
+  </data>
+  <data name="StartIllusionTempleEventChatCommandPlugIn_Description" xml:space="preserve">
+    <value>处理 /startit 命令，在下一个允许的时机开启幻影寺院活动。</value>
+  </data>
+  <data name="LoginTimeoutPlugIn_Name" xml:space="preserve">
+    <value>登录超时</value>
+  </data>
+  <data name="LoginTimeoutPlugIn_Description" xml:space="preserve">
+    <value>客户端连接后若未在设定时间内登录，则断开连接。</value>
+  </data>
+  <data name="LoginTimeoutPlugInConfiguration_Timeout_Caption" xml:space="preserve">
+    <value>超时时长</value>
+  </data>
+  <data name="IllusionTempleStoneStatueTalkPlugIn_Name" xml:space="preserve">
+    <value>幻影寺院石像交互</value>
+  </data>
+  <data name="IllusionTempleStoneStatueTalkPlugIn_Description" xml:space="preserve">
+    <value>处理玩家与幻影寺院石像的交互，玩家可从石像处取得圣物。</value>
+  </data>
+  <data name="IllusionTempleAllianceStorageTalkPlugIn_Name" xml:space="preserve">
+    <value>幻影寺院盟军物品仓库交互</value>
+  </data>
+  <data name="IllusionTempleAllianceStorageTalkPlugIn_Description" xml:space="preserve">
+    <value>处理玩家与幻影寺院盟军物品仓库的交互。盟军将圣物送至此处可获得一分。</value>
+  </data>
+  <data name="IllusionTempleIllusionStorageTalkPlugIn_Name" xml:space="preserve">
+    <value>幻影寺院幻影物品仓库交互</value>
+  </data>
+  <data name="IllusionTempleIllusionStorageTalkPlugIn_Description" xml:space="preserve">
+    <value>处理玩家与幻影寺院幻影物品仓库的交互。幻影军将圣物送至此处可获得一分。</value>
+  </data>
   <data name="TalismanOfResurrectionSpawnGatePlugInConfiguration_ItemGroup_Caption" xml:space="preserve">
     <value>物品组</value>
   </data>
@@ -1955,10 +2033,10 @@
     <value>同一互斥组中同时只能使用一个物品，例如鹰雕像或山羊雕像。为 0 时，只排除同一定义的其他物品。</value>
   </data>
   <data name="MossMerchantPlugIn_Name" xml:space="preserve">
-    <value>苔藓商人</value>
+    <value>神秘商人摩斯</value>
   </data>
   <data name="MossMerchantPlugIn_Description" xml:space="preserve">
-    <value>让赌徒苔藓商人在时间表规定的时间出现，并在配置的持续时间结束后移除。他在场期间，购买其商店中的物品会获得对应类别的随机奖励。奖励和价格在此配置中折叠的“奖励与价格”区域中编辑。</value>
+    <value>让神秘商人摩斯在时间表规定的时间出现，并在配置的持续时间结束后移除。他在场期间，购买其商店中的物品会获得对应类别的随机奖励。奖励和价格在此配置中折叠的“奖励与价格”区域中编辑。</value>
   </data>
   <data name="MossMerchantConfiguration_Price_Caption" xml:space="preserve">
     <value>价格</value>
@@ -1967,25 +2045,25 @@
     <value>奖励组</value>
   </data>
   <data name="MossMerchantConfiguration_RewardGroups_Description" xml:space="preserve">
-    <value>可能的奖励，苔藓商店的每件物品对应一个组。</value>
+    <value>可能的奖励，摩斯商店的每件物品对应一个组。</value>
   </data>
   <data name="MossRewardGroup_MossItemGroup_Caption" xml:space="preserve">
-    <value>苔藓物品组</value>
+    <value>摩斯物品组</value>
   </data>
   <data name="MossRewardGroup_MossItemGroup_Description" xml:space="preserve">
-    <value>此奖励组所属的苔藓商店物品的物品组。</value>
+    <value>此奖励组所属的摩斯商店物品的物品组。</value>
   </data>
   <data name="MossRewardGroup_MossItemNumber_Caption" xml:space="preserve">
-    <value>苔藓物品编号</value>
+    <value>摩斯物品编号</value>
   </data>
   <data name="MossRewardGroup_MossItemNumber_Description" xml:space="preserve">
-    <value>此奖励组所属的苔藓商店物品的物品编号。</value>
+    <value>此奖励组所属的摩斯商店物品的物品编号。</value>
   </data>
   <data name="MossRewardGroup_Rewards_Caption" xml:space="preserve">
     <value>奖励</value>
   </data>
   <data name="MossRewardGroup_Rewards_Description" xml:space="preserve">
-    <value>购买苔藓商店物品可能获得的奖励。</value>
+    <value>购买摩斯商店物品可能获得的奖励。</value>
   </data>
   <data name="MossRewardItem_ItemGroup_Caption" xml:space="preserve">
     <value>物品组</value>
@@ -2069,19 +2147,19 @@
     <value>全服公告</value>
   </data>
   <data name="MossRewardItem_Announce_Description" xml:space="preserve">
-    <value>启用后，赢得此奖励时会向全服公告并显示烟花效果。</value>
+    <value>启用后，赢得此奖励时会向全服公告并显示爆竹效果。</value>
   </data>
   <data name="MossMerchantConfiguration_MerchantNumber_Name" xml:space="preserve">
     <value>商人编号</value>
   </data>
   <data name="MossMerchantConfiguration_MerchantNumber_Description" xml:space="preserve">
-    <value>苔藓商人的怪物编号。其刷新点为拥有该怪物且触发方式为“活动手动”的地图刷新点。</value>
+    <value>神秘商人摩斯的怪物编号。其刷新点为拥有该怪物且触发方式为“活动手动”的地图刷新点。</value>
   </data>
   <data name="MossMerchantSchedule_StartMessage" xml:space="preserve">
-    <value>苔藓商人出现了！</value>
+    <value>神秘商人摩斯出现了！</value>
   </data>
   <data name="MossMerchantSchedule_EndMessage" xml:space="preserve">
-    <value>苔藓商人离开了！</value>
+    <value>神秘商人摩斯离开了！</value>
   </data>
   <data name="MossMerchantConfiguration_Defaults_Caption" xml:space="preserve">
     <value>默认值</value>

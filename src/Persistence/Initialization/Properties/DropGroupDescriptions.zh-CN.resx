@@ -64,7 +64,7 @@
     <value>次元标识</value>
   </data>
   <data name="QuestItemBrokenSwordDarkStoneBladeKnight" xml:space="preserve">
-    <value>任务物品：断剑、黑暗之石</value>
+    <value>任务物品：断魂之剑、暗黑之石</value>
   </data>
   <data name="QuestItemScrollOfEmperorRingOfHonorBloodySummoner" xml:space="preserve">
     <value>任务物品：帝王卷轴、荣誉之戒</value>
@@ -94,7 +94,7 @@
     <value>任务物品：死亡光束骑士之炎</value>
   </data>
   <data name="QuestItemEyeOfAbyssalSummoner" xml:space="preserve">
-    <value>任务物品：深渊之眼（召唤术士）</value>
+    <value>任务物品：深渊之眼（召唤术师）</value>
   </data>
   <data name="QuestItemSoulShardOfWizardDarkWizard" xml:space="preserve">
     <value>任务物品：巫师灵魂碎片（黑暗巫师）</value>
@@ -103,7 +103,7 @@
     <value>任务物品：精灵之泪（圣射手）</value>
   </data>
   <data name="QuestItemBrokenSwordDarkStoneDarkKnight" xml:space="preserve">
-    <value>任务物品：断剑、黑暗之石</value>
+    <value>任务物品：断魂之剑、暗黑之石</value>
   </data>
   <data name="QuestItemScrollOfEmperorRingOfHonorSummoner" xml:space="preserve">
     <value>任务物品：帝王卷轴、荣誉之戒</value>

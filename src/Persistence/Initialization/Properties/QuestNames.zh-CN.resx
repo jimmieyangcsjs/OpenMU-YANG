@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
   <data name="SecretOfTheDarkStone" xml:space="preserve">
-    <value>“神秘水晶”的秘密</value>
+    <value>“暗黑之石”的秘密</value>
   </data>
   <data name="GainHeroStatusBloodySummoner" xml:space="preserve">
     <value>获得英雄资格（召唤导师）</value>

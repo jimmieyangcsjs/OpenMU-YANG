@@ -1,14 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
   <data name="AGBoostAura" xml:space="preserve">
     <value>最大AG提升光环</value>
   </data>
   <data name="AmethystRing" xml:space="preserve">
-    <value>紫水晶指环</value>
+    <value>紫水晶戒指</value>
   </data>
   <data name="BloodCastleTicket" xml:space="preserve">
     <value>血色城堡入场券</value>
@@ -50,7 +58,7 @@
     <value>[最大AG提升光环]</value>
   </data>
   <data name="BracketedAmethystRing" xml:space="preserve">
-    <value>[紫水晶指环]</value>
+    <value>[紫水晶戒指]</value>
   </data>
   <data name="BracketedBloodCastleTicket" xml:space="preserve">
     <value>[血色城堡入场券]</value>
@@ -62,10 +70,10 @@
     <value>[迷你玛雅卡片]</value>
   </data>
   <data name="BracketedCriticalRingofWizard" xml:space="preserve">
-    <value>[巫师致命指环]</value>
+    <value>[致命魔法指环]</value>
   </data>
   <data name="BracketedDemon" xml:space="preserve">
-    <value>[恶魔]</value>
+    <value>[强化恶魔]</value>
   </data>
   <data name="BracketedDevilSquareTicket" xml:space="preserve">
     <value>[恶魔广场入场券]</value>
@@ -77,7 +85,7 @@
     <value>[精华魔力药水]</value>
   </data>
   <data name="BracketedEliteSDPotion" xml:space="preserve">
-    <value>[精华SD药水]</value>
+    <value>[精华防护值药水]</value>
   </data>
   <data name="BracketedEmeraldNecklace" xml:space="preserve">
     <value>[绿宝石项链]</value>
@@ -89,7 +97,7 @@
     <value>[黄金频道入场券]</value>
   </data>
   <data name="BracketedGoldKey" xml:space="preserve">
-    <value>[黄金钥匙]</value>
+    <value>[金钥匙]</value>
   </data>
   <data name="BracketedGoldenOakCharm" xml:space="preserve">
     <value>[黄金橡木护符]</value>
@@ -98,7 +106,7 @@
     <value>[幻影寺院入场券]</value>
   </data>
   <data name="BracketedKalimaTicket" xml:space="preserve">
-    <value>[卡利玛入场券]</value>
+    <value>[卡利玛自由入场券]</value>
   </data>
   <data name="BracketedLevelupMaster" xml:space="preserve">
     <value>[升级礼包（大师）]</value>
@@ -158,7 +166,7 @@
     <value>[红宝石项链]</value>
   </data>
   <data name="BracketedRubyRing" xml:space="preserve">
-    <value>[红宝石指环]</value>
+    <value>[红宝石戒指]</value>
   </data>
   <data name="BracketedSDBoostAura" xml:space="preserve">
     <value>[最大SD提升光环]</value>
@@ -167,7 +175,7 @@
     <value>[蓝宝石项链]</value>
   </data>
   <data name="BracketedSapphireRing" xml:space="preserve">
-    <value>[蓝宝石指环]</value>
+    <value>[蓝宝石戒指]</value>
   </data>
   <data name="BracketedScrollPackageA" xml:space="preserve">
     <value>[卷轴礼包A]</value>
@@ -185,7 +193,7 @@
     <value>[幸运一击卷轴]</value>
   </data>
   <data name="BracketedScrollofHealth" xml:space="preserve">
-    <value>[生命卷轴]</value>
+    <value>[体力卷轴]</value>
   </data>
   <data name="BracketedScrollofMana" xml:space="preserve">
     <value>[魔法卷轴]</value>
@@ -194,7 +202,7 @@
     <value>[防御卷轴]</value>
   </data>
   <data name="BracketedScrollofQuickness" xml:space="preserve">
-    <value>[速度卷轴]</value>
+    <value>[加速卷轴]</value>
   </data>
   <data name="BracketedScrollofStrengthener" xml:space="preserve">
     <value>[卓越一击卷轴]</value>
@@ -203,28 +211,28 @@
     <value>[魔力卷轴]</value>
   </data>
   <data name="BracketedScrollofWrath" xml:space="preserve">
-    <value>[攻击卷轴]</value>
+    <value>[愤怒卷轴]</value>
   </data>
   <data name="BracketedSealofAscension" xml:space="preserve">
     <value>[经验印章]</value>
   </data>
   <data name="BracketedSealofDivinity" xml:space="preserve">
-    <value>[神性印章]</value>
+    <value>[神圣之印]</value>
   </data>
   <data name="BracketedSealofHealing" xml:space="preserve">
-    <value>[恢复印章]</value>
+    <value>[治愈之印]</value>
   </data>
   <data name="BracketedSealofSustenance" xml:space="preserve">
-    <value>[持续印章]</value>
+    <value>[贡献印章]</value>
   </data>
   <data name="BracketedSealofWealth" xml:space="preserve">
     <value>[神圣印章]</value>
   </data>
   <data name="BracketedSilverKey" xml:space="preserve">
-    <value>[白银钥匙]</value>
+    <value>[银钥匙]</value>
   </data>
   <data name="BracketedSkeletonTransformationRing" xml:space="preserve">
-    <value>[骨架变身指环]</value>
+    <value>[骷髅变身戒指]</value>
   </data>
   <data name="BracketedSkillbookpackageforDarkKnight" xml:space="preserve">
     <value>[剑士技能书礼包]</value>
@@ -257,7 +265,7 @@
     <value>[小恶魔之翼]</value>
   </data>
   <data name="BracketedSpiritofGuardian" xml:space="preserve">
-    <value>[守护精灵]</value>
+    <value>[强化天使]</value>
   </data>
   <data name="BracketedStatueofGoral" xml:space="preserve">
     <value>[斑羚雕像]</value>
@@ -278,40 +286,40 @@
     <value>[复活符咒]</value>
   </data>
   <data name="BracketedTopazRing" xml:space="preserve">
-    <value>[黄宝石指环]</value>
+    <value>[黄宝石戒指]</value>
   </data>
   <data name="BracketedVaultExpansionCertificate" xml:space="preserve">
     <value>[仓库扩展证书]</value>
   </data>
   <data name="BracketedWizardRing" xml:space="preserve">
-    <value>[巫师指环]</value>
+    <value>[魔法戒指]</value>
   </data>
   <data name="BracketedWornHorseshoe" xml:space="preserve">
     <value>[磨损的马蹄铁]</value>
   </data>
   <data name="BundleofJewelofBless30" xml:space="preserve">
-    <value>祝福宝石组合（30颗）</value>
+    <value>祝福石组合(30)</value>
   </data>
   <data name="BundleofJewelofHarmony10" xml:space="preserve">
     <value>再生宝石组合（10颗）</value>
   </data>
   <data name="BundleofJewelofSoul30" xml:space="preserve">
-    <value>灵魂宝石组合（30颗）</value>
+    <value>灵魂石组合(30)</value>
   </data>
   <data name="CherryBlossomPetal" xml:space="preserve">
     <value>樱花花瓣</value>
   </data>
   <data name="CherryBlossomRiceCake" xml:space="preserve">
-    <value>樱花年糕</value>
+    <value>樱花饼</value>
   </data>
   <data name="CherryBlossomWine" xml:space="preserve">
     <value>樱花酒</value>
   </data>
   <data name="CriticalRingofWizard" xml:space="preserve">
-    <value>巫师致命指环</value>
+    <value>致命魔法指环</value>
   </data>
   <data name="Demon" xml:space="preserve">
-    <value>恶魔</value>
+    <value>强化恶魔</value>
   </data>
   <data name="DevilSquareTicket" xml:space="preserve">
     <value>恶魔广场入场券</value>
@@ -323,7 +331,7 @@
     <value>精华魔力药水</value>
   </data>
   <data name="EliteSDPotion" xml:space="preserve">
-    <value>精华SD药水</value>
+    <value>精华防护值药水</value>
   </data>
   <data name="EmeraldNecklace" xml:space="preserve">
     <value>绿宝石项链</value>
@@ -350,19 +358,19 @@
     <value>[5+1][迷你玛雅卡片]</value>
   </data>
   <data name="GPBoxofKundunPlus1" xml:space="preserve">
-    <value>[GP]昆顿宝箱 +1</value>
+    <value>[小霸王币]昆顿之匣 +1</value>
   </data>
   <data name="GPBoxofkundunPlus2" xml:space="preserve">
-    <value>[GP]昆顿宝箱 +2</value>
+    <value>[小霸王币]昆顿之匣 +2</value>
   </data>
   <data name="GPBoxofkundunPlus3" xml:space="preserve">
-    <value>[GP]昆顿宝箱 +3</value>
+    <value>[小霸王币]昆顿之匣 +3</value>
   </data>
   <data name="GPBoxofkundunPlus4" xml:space="preserve">
-    <value>[GP]昆顿宝箱 +4</value>
+    <value>[小霸王币]昆顿之匣 +4</value>
   </data>
   <data name="GPBoxofkundunPlus5" xml:space="preserve">
-    <value>[GP]昆顿宝箱 +5</value>
+    <value>[小霸王币]昆顿之匣 +5</value>
   </data>
   <data name="GladiatorPackage" xml:space="preserve">
     <value>角斗士礼包</value>
@@ -383,7 +391,7 @@
     <value>生命宝石组合（10颗）</value>
   </data>
   <data name="KalimaTicket" xml:space="preserve">
-    <value>卡利玛入场券</value>
+    <value>卡利玛自由入场券</value>
   </data>
   <data name="LittleWarriorsCloak" xml:space="preserve">
     <value>小武者披风</value>
@@ -455,7 +463,7 @@
     <value>红宝石项链</value>
   </data>
   <data name="RubyRing" xml:space="preserve">
-    <value>红宝石指环</value>
+    <value>红宝石戒指</value>
   </data>
   <data name="SDBoostAura" xml:space="preserve">
     <value>最大SD提升光环</value>
@@ -464,7 +472,7 @@
     <value>蓝宝石项链</value>
   </data>
   <data name="SapphireRing" xml:space="preserve">
-    <value>蓝宝石指环</value>
+    <value>蓝宝石戒指</value>
   </data>
   <data name="ScrollPackageA" xml:space="preserve">
     <value>卷轴礼包A</value>
@@ -485,10 +493,10 @@
     <value>幸运一击卷轴（7天）</value>
   </data>
   <data name="ScrollofHealth" xml:space="preserve">
-    <value>生命卷轴</value>
+    <value>体力卷轴</value>
   </data>
   <data name="ScrollofHealth7Day" xml:space="preserve">
-    <value>生命卷轴（7天）</value>
+    <value>体力卷轴（7天）</value>
   </data>
   <data name="ScrollofMana" xml:space="preserve">
     <value>魔法卷轴</value>
@@ -503,10 +511,10 @@
     <value>防御卷轴（7天）</value>
   </data>
   <data name="ScrollofQuickness" xml:space="preserve">
-    <value>速度卷轴</value>
+    <value>加速卷轴</value>
   </data>
   <data name="ScrollofQuickness7Day" xml:space="preserve">
-    <value>速度卷轴（7天）</value>
+    <value>加速卷轴（7天）</value>
   </data>
   <data name="ScrollofStrengthener" xml:space="preserve">
     <value>卓越一击卷轴</value>
@@ -521,22 +529,22 @@
     <value>魔力卷轴（7天）</value>
   </data>
   <data name="ScrollofWrath" xml:space="preserve">
-    <value>攻击卷轴</value>
+    <value>愤怒卷轴</value>
   </data>
   <data name="ScrollofWrath7Day" xml:space="preserve">
-    <value>攻击卷轴（7天）</value>
+    <value>愤怒卷轴（7天）</value>
   </data>
   <data name="SealofAscension" xml:space="preserve">
     <value>经验印章</value>
   </data>
   <data name="SealofDivinity" xml:space="preserve">
-    <value>神性印章</value>
+    <value>神圣之印</value>
   </data>
   <data name="SealofHealing" xml:space="preserve">
-    <value>恢复印章</value>
+    <value>治愈之印</value>
   </data>
   <data name="SealofSustenance" xml:space="preserve">
-    <value>持续印章</value>
+    <value>贡献印章</value>
   </data>
   <data name="SealofWealth" xml:space="preserve">
     <value>神圣印章</value>
@@ -557,7 +565,7 @@
     <value>二代幸运装备兑换券（护腿）</value>
   </data>
   <data name="SkeletonTransformationRing" xml:space="preserve">
-    <value>骨架变身指环</value>
+    <value>骷髅变身戒指</value>
   </data>
   <data name="SmallWingsofDisaster" xml:space="preserve">
     <value>小灾难之翼</value>
@@ -572,7 +580,7 @@
     <value>小恶魔之翼</value>
   </data>
   <data name="SpiritofGuardian" xml:space="preserve">
-    <value>守护精灵</value>
+    <value>强化天使</value>
   </data>
   <data name="StatueofGoral" xml:space="preserve">
     <value>斑羚雕像</value>
@@ -602,13 +610,13 @@
     <value>[10+3][迷你玛雅卡片]</value>
   </data>
   <data name="TopazRing" xml:space="preserve">
-    <value>黄宝石指环</value>
+    <value>黄宝石戒指</value>
   </data>
   <data name="VaultExpansionCertificate" xml:space="preserve">
     <value>仓库扩展证书</value>
   </data>
   <data name="WizardRing" xml:space="preserve">
-    <value>巫师指环</value>
+    <value>魔法戒指</value>
   </data>
   <data name="WornHorseshoe" xml:space="preserve">
     <value>磨损的马蹄铁</value>

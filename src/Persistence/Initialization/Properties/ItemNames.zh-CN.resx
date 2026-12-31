@@ -307,7 +307,7 @@
     <value>神羽之弓</value>
   </data>
   <data name="AirLynBow" xml:space="preserve">
-    <value>圣天使之弓</value>
+    <value>傲视魔弓</value>
   </data>
   <data name="SkullStaff" xml:space="preserve">
     <value>骷髅杖</value>
@@ -394,7 +394,7 @@
     <value>乌鸦魔杖</value>
   </data>
   <data name="DivineStickOfArchangel" xml:space="preserve">
-    <value>大天使绝对魔杖</value>
+    <value>大天使之绝对魔杖</value>
   </data>
   <data name="SmallShield" xml:space="preserve">
     <value>圆盾</value>
@@ -910,7 +910,7 @@
     <value>远古之护腿</value>
   </data>
   <data name="BlackRosePants" xml:space="preserve">
-    <value>魔灵护腿</value>
+    <value>魔灵之护腿</value>
   </data>
   <data name="AuraPants" xml:space="preserve">
     <value>风影护腿</value>
@@ -1357,10 +1357,10 @@
     <value>圣极光卷轴</value>
   </data>
   <data name="PackedJewelOfBless" xml:space="preserve">
-    <value>祝福宝石组合</value>
+    <value>祝福石组合</value>
   </data>
   <data name="PackedJewelOfSoul" xml:space="preserve">
-    <value>灵魂宝石组合</value>
+    <value>灵魂石组合</value>
   </data>
   <data name="RedRibbonBox" xml:space="preserve">
     <value>红色圣诞箱</value>
@@ -1438,13 +1438,13 @@
     <value>荧之石（土）</value>
   </data>
   <data name="SphereMono" xml:space="preserve">
-    <value>光之石（一）</value>
+    <value>光之石（1阶）</value>
   </data>
   <data name="SphereDi" xml:space="preserve">
-    <value>光之石（二）</value>
+    <value>光之石（2阶）</value>
   </data>
   <data name="SphereTri" xml:space="preserve">
-    <value>光之石（三）</value>
+    <value>光之石（3阶）</value>
   </data>
   <data name="Sphere4" xml:space="preserve">
     <value>光之石（4阶）</value>
@@ -1594,7 +1594,7 @@
     <value>变身戒指</value>
   </data>
   <data name="LifeStone" xml:space="preserve">
-    <value>生命之石</value>
+    <value>复活石</value>
   </data>
   <data name="PendantOfLighting" xml:space="preserve">
     <value>雷之项链</value>
@@ -1618,7 +1618,7 @@
     <value>透明披风</value>
   </data>
   <data name="WeaponOfArchangel" xml:space="preserve">
-    <value>大天使武器</value>
+    <value>大天使之武器</value>
   </data>
   <data name="WizardSRing" xml:space="preserve">
     <value>魔法戒指</value>
@@ -1681,7 +1681,7 @@
     <value>骷髅战士变身指环</value>
   </data>
   <data name="JackOLanternTransformationRing" xml:space="preserve">
-    <value>南瓜变身指环</value>
+    <value>南瓜灯变身指环</value>
   </data>
   <data name="ChristmasTransformationRing" xml:space="preserve">
     <value>圣诞变身指环</value>
@@ -1753,7 +1753,7 @@
     <value>大瓶魔力药水</value>
   </data>
   <data name="PotionOfBlessPotionOfSoul" xml:space="preserve">
-    <value>祝福药水;灵魂药水</value>
+    <value>攻城药水</value>
   </data>
   <data name="Antidote" xml:space="preserve">
     <value>解毒剂</value>
@@ -1795,7 +1795,7 @@
     <value>帝王之书;荣誉戒指</value>
   </data>
   <data name="BrokenSwordDarkStone" xml:space="preserve">
-    <value>断魂之剑;神秘水晶</value>
+    <value>断魂之剑;暗黑之石</value>
   </data>
   <data name="TearOfElf" xml:space="preserve">
     <value>精灵之泪</value>
@@ -1822,19 +1822,19 @@
     <value>蓝色宝箱</value>
   </data>
   <data name="SmallShieldPotion" xml:space="preserve">
-    <value>SD恢复药水（小）</value>
+    <value>小防护药水</value>
   </data>
   <data name="MediumShieldPotion" xml:space="preserve">
-    <value>SD恢复药水（中）</value>
+    <value>中防护药水</value>
   </data>
   <data name="LargeShieldPotion" xml:space="preserve">
-    <value>SD恢复药水（大）</value>
+    <value>大防护药水</value>
   </data>
   <data name="SmallComplexPotion" xml:space="preserve">
     <value>小生命圣水</value>
   </data>
   <data name="MediumComplexPotion" xml:space="preserve">
-    <value>中瓶复合药水</value>
+    <value>中生命圣水</value>
   </data>
   <data name="LargeComplexPotion" xml:space="preserve">
     <value>大生命圣水</value>
@@ -1846,7 +1846,7 @@
     <value>再生宝石</value>
   </data>
   <data name="LowerRefineStone" xml:space="preserve">
-    <value>低级进化宝石</value>
+    <value>初级进化宝石</value>
   </data>
   <data name="HigherRefineStone" xml:space="preserve">
     <value>高级进化宝石</value>
@@ -1882,7 +1882,7 @@
     <value>炽炎魔的火种</value>
   </data>
   <data name="HornOfHellMaine" xml:space="preserve">
-    <value>炽炎魔的角</value>
+    <value>丛林召唤者的角</value>
   </data>
   <data name="FeatherOfDarkPhoenix" xml:space="preserve">
     <value>天魔菲尼斯的羽毛</value>
@@ -2080,19 +2080,19 @@
     <value>生魂广场自由入场券</value>
   </data>
   <data name="ResetFruitStrength" xml:space="preserve">
-    <value>力量重置果实</value>
+    <value>力量洗点果实</value>
   </data>
   <data name="ResetFruitAgility" xml:space="preserve">
-    <value>敏捷重置果实</value>
+    <value>敏捷洗点果实</value>
   </data>
   <data name="ResetFruitVitality" xml:space="preserve">
-    <value>体力重置果实</value>
+    <value>体力洗点果实</value>
   </data>
   <data name="ResetFruitEnergy" xml:space="preserve">
-    <value>智力重置果实</value>
+    <value>智力洗点果实</value>
   </data>
   <data name="ResetFruitCommand" xml:space="preserve">
-    <value>统率重置果实</value>
+    <value>统率洗点果实</value>
   </data>
   <data name="DevilSquareFreeTicket" xml:space="preserve">
     <value>恶魔广场自由入场券</value>
@@ -2110,16 +2110,16 @@
     <value>次元魔镜</value>
   </data>
   <data name="ShiningJewelleryCase" xml:space="preserve">
-    <value>闪耀首饰盒</value>
+    <value>闪耀的宝石盒</value>
   </data>
   <data name="ElegantJewelleryCase" xml:space="preserve">
-    <value>精致首饰盒</value>
+    <value>精炼的宝石盒</value>
   </data>
   <data name="SteelJewelleryCase" xml:space="preserve">
-    <value>钢铁首饰盒</value>
+    <value>铁制宝石盒</value>
   </data>
   <data name="OldJewelleryCase" xml:space="preserve">
-    <value>古旧首饰盒</value>
+    <value>陈旧的宝石盒</value>
   </data>
   <data name="CursedCastleWater" xml:space="preserve">
     <value>诅咒之礼</value>
@@ -2263,7 +2263,7 @@
     <value>经验印章</value>
   </data>
   <data name="SealOfWealth" xml:space="preserve">
-    <value>神圣印章</value>
+    <value>富饶的印章</value>
   </data>
   <data name="SealOfSustenance" xml:space="preserve">
     <value>贡献印章</value>
