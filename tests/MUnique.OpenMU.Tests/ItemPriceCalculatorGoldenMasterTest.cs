@@ -44,6 +44,21 @@ public class ItemPriceCalculatorGoldenMasterTest
     private static readonly HashSet<string> ChangedOnPurpose = ["Rental items", "Rental items (Skeleton)", "Small wings and capes"];
 
     /// <summary>
+    /// The jewel price definitions which now scale per piece because jewels stack up to 255. Single-piece prices
+    /// still match the <see cref="LegacyItemPriceCalculator"/>, so only multi-piece stacks are skipped.
+    /// </summary>
+    private static readonly HashSet<string> ScaledPerPieceOnPurpose =
+    [
+        "Jewel of Bless",
+        "Jewel of Soul",
+        "Jewel of Chaos",
+        "Jewel of Life",
+        "Jewel of Creation",
+        "Jewel of Guardian",
+        "Gemstone, Jewel of Harmony and Refine Stones",
+    ];
+
+    /// <summary>
     /// Tests that all prices of all items of the specified version are the same as before.
     /// </summary>
     /// <param name="version">The version of the data initialization.</param>
@@ -133,6 +148,13 @@ public class ItemPriceCalculatorGoldenMasterTest
 
             foreach (var item in CreateItems(definition))
             {
+                if (definition.PriceDefinition?.Name.ValueInNeutralLanguage is { } scaledPriceName
+                    && ScaledPerPieceOnPurpose.Contains(scaledPriceName)
+                    && item.Durability() != 1)
+                {
+                    continue;
+                }
+
                 comparedItems++;
                 Compare(item, "unrounded buying", calculator.CalculateBuyingPrice, LegacyItemPriceCalculator.CalculateBuyingPrice, differences);
                 Compare(item, "buying", calculator.CalculateFinalBuyingPrice, legacyCalculator.CalculateFinalBuyingPrice, differences);

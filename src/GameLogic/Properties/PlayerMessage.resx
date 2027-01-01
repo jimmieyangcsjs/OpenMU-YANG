@@ -1384,4 +1384,10 @@ Inventory Extensions: {18}</value>
   <data name="CastleSiegeInProgress" xml:space="preserve">
     <value>Castle Siege is in progress.</value>
   </data>
+  <data name="ItemCannotBeSplit" xml:space="preserve">
+    <value>This item cannot be split.</value>
+  </data>
+  <data name="InvalidItemSplitCount" xml:space="preserve">
+    <value>Invalid split count.</value>
+  </data>
 </root>

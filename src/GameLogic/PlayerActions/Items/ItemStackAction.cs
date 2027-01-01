@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
+using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 
 /// <summary>
@@ -34,40 +35,54 @@ public class ItemStackAction
             return;
         }
 
-        if (player.Inventory is null)
+        if (player.Inventory is null || mix.MixedJewel is null || stackSize == 0)
         {
             return;
         }
 
-        var jewels = player.Inventory.Items.Where(item => item.Definition == mix.SingleJewel).Take(stackSize).ToList();
-        if (jewels.Count == stackSize)
+        var plan = BuildDeductionPlan(player.Inventory.Items, mix.SingleJewel, stackSize);
+        if (plan is null)
         {
-            var fee = GetCombineFee(stackSize);
-            if (!player.TryRemoveMoney(fee))
-            {
-                await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.NotEnoughMoney)).ConfigureAwait(false);
-                return;
-            }
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.YouLackOfJewels)).ConfigureAwait(false);
+            return;
+        }
 
-            foreach (var jewel in jewels)
+        var depletedJewels = plan.Where(entry => entry.Remaining == 0).Select(entry => entry.Item).ToList();
+        if (!player.Inventory.FitsAfterRemoval(mix.MixedJewel, depletedJewels))
+        {
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.InventoryNotEnoughSpace)).ConfigureAwait(false);
+            return;
+        }
+
+        var fee = GetCombineFee(stackSize);
+        if (!player.TryRemoveMoney(fee))
+        {
+            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.NotEnoughMoney)).ConfigureAwait(false);
+            return;
+        }
+
+        foreach (var (jewel, _, remaining) in plan)
+        {
+            if (remaining == 0)
             {
                 await player.Inventory.RemoveItemAsync(jewel).ConfigureAwait(false);
                 await player.PersistenceContext.DeleteAsync(jewel).ConfigureAwait(false);
                 await player.InvokeViewPlugInAsync<IItemRemovedPlugIn>(p => p.RemoveItemAsync(jewel.ItemSlot)).ConfigureAwait(false);
             }
+            else
+            {
+                jewel.Durability = remaining;
+                await player.InvokeViewPlugInAsync<IItemDurabilityChangedPlugIn>(p => p.ItemDurabilityChangedAsync(jewel, false)).ConfigureAwait(false);
+            }
+        }
 
-            var stacked = player.PersistenceContext.CreateNew<Item>();
-            stacked.Definition = mix.MixedJewel;
-            stacked.Level = (byte)((stackSize / 10) - 1);
-            stacked.Durability = 1;
-            await player.Inventory.AddItemAsync(stacked).ConfigureAwait(false);
-            await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(stacked)).ConfigureAwait(false);
-            await player.InvokeViewPlugInAsync<IUpdateMoneyPlugIn>(p => p.UpdateMoneyAsync()).ConfigureAwait(false);
-        }
-        else
-        {
-            await player.ShowLocalizedBlueMessageAsync(nameof(PlayerMessage.YouLackOfJewels)).ConfigureAwait(false);
-        }
+        var stacked = player.PersistenceContext.CreateNew<Item>();
+        stacked.Definition = mix.MixedJewel;
+        stacked.Level = (byte)((stackSize / 10) - 1);
+        stacked.Durability = 1;
+        await player.Inventory.AddItemAsync(stacked).ConfigureAwait(false);
+        await player.InvokeViewPlugInAsync<IItemAppearPlugIn>(p => p.ItemAppearAsync(stacked)).ConfigureAwait(false);
+        await player.InvokeViewPlugInAsync<IUpdateMoneyPlugIn>(p => p.UpdateMoneyAsync()).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -135,6 +150,39 @@ public class ItemStackAction
     }
 
     private static int GetCombineFee(byte stackSize) => (stackSize / 10) * CombineFeePerTen;
+
+    private static int GetPieceCount(Item item) => item.IsStackable() ? item.Durability() : (item.Durability() > 0 ? 1 : 0);
+
+    private static List<(Item Item, int Take, int Remaining)>? BuildDeductionPlan(IEnumerable<Item> inventoryItems, ItemDefinition? singleJewel, int requiredCount)
+    {
+        if (singleJewel is null)
+        {
+            return null;
+        }
+
+        var candidates = inventoryItems
+            .Where(item => item.Definition == singleJewel && GetPieceCount(item) > 0)
+            .OrderBy(GetPieceCount)
+            .ThenBy(item => item.ItemSlot)
+            .ToList();
+
+        var plan = new List<(Item Item, int Take, int Remaining)>();
+        var remainingToTake = requiredCount;
+        foreach (var candidate in candidates)
+        {
+            if (remainingToTake == 0)
+            {
+                break;
+            }
+
+            var available = GetPieceCount(candidate);
+            var take = Math.Min(available, remainingToTake);
+            plan.Add((candidate, take, available - take));
+            remainingToTake -= take;
+        }
+
+        return remainingToTake == 0 ? plan : null;
+    }
 
     private bool IsCorrectNpcOpened(Player player)
     {
