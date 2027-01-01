@@ -114,16 +114,28 @@ public class CraftingFormulaBreakdownAndAutoMixTests
     public async ValueTask Plus10BreakdownReportsAncientGuardianAndSocketModifiersAsync()
     {
         var player = await this.CreatePlayerAtNpcAsync(NpcWindow.ChaosMachine, zen: 50_000_000).ConfigureAwait(false);
-        var armorDef = this._gameConfiguration.Items.First(i => i.Group == 8 && i.MaximumSockets > 0);
+        var armorDef = this._gameConfiguration.Items.First(i =>
+            i.Group == 8
+            && i.MaximumSockets > 0);
+        var guardianOptionDef = new Persistence.BasicModel.ItemOptionDefinition();
+        guardianOptionDef.PossibleOptions.Add(new Persistence.BasicModel.IncreasableItemOption { OptionType = ItemOptionTypes.GuardianOption });
+        armorDef.PossibleItemOptions.Add(guardianOptionDef);
         var armor = await this.AddInventoryItemAsync(player, armorDef, level: 9, durability: 50).ConfigureAwait(false);
         armor.SocketCount = 3;
-        AddOption(player, armor, ItemOptionTypes.AncientBonus);
-        AddOption(player, armor, ItemOptionTypes.GuardianOption);
+        armor.ItemSetGroups.Add(new Persistence.BasicModel.ItemOfItemSet { AncientSetDiscriminator = 1 });
         await this.AddStackedInInventoryAsync(player, 12, 15, 255).ConfigureAwait(false);
         await this.AddStackedInInventoryAsync(player, 14, 13, 255).ConfigureAwait(false);
         await this.AddStackedInInventoryAsync(player, 14, 14, 255).ConfigureAwait(false);
 
-        var breakdown = await new AutoMixAction().PreviewFormulaAsync(player, 3, 0, false, new byte[] { armor.ItemSlot }).ConfigureAwait(false);
+        CraftingRateBreakdown breakdown;
+        try
+        {
+            breakdown = await new AutoMixAction().PreviewFormulaAsync(player, 3, 0, false, new byte[] { armor.ItemSlot }).ConfigureAwait(false);
+        }
+        finally
+        {
+            armorDef.PossibleItemOptions.Remove(guardianOptionDef);
+        }
 
         Assert.That(breakdown.ErrorCode, Is.EqualTo(CraftingPreviewErrorCode.Ok));
         Assert.That(breakdown.ProtectedByAssemblyTalisman, Is.False);
@@ -297,8 +309,14 @@ public class CraftingFormulaBreakdownAndAutoMixTests
             await persistence.SaveChangesAsync().ConfigureAwait(false);
         }
 
-        var plugIn = new CrywolfPlugIn { Configuration = new CrywolfEventDefinition { MapNumber = 999, IsBenefitActive = true, ChaosRateBenefit = 5 } };
-        gameContext.FeaturePlugIns.AddPlugIn(plugIn, true);
+        var plugIn = gameContext.FeaturePlugIns.GetPlugIn<CrywolfPlugIn>() ?? new CrywolfPlugIn();
+        plugIn.Configuration = new CrywolfEventDefinition { MapNumber = 999, IsBenefitActive = true, ChaosRateBenefit = 5 };
+        if (gameContext.FeaturePlugIns.GetPlugIn<CrywolfPlugIn>() is null)
+        {
+            gameContext.FeaturePlugIns.AddPlugIn(plugIn, true);
+        }
+
+        Assert.That(gameContext.FeaturePlugIns.GetPlugIn<CrywolfPlugIn>(), Is.SameAs(plugIn));
         var player = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
         await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
         await gameContext.AddPlayerAsync(player).ConfigureAwait(false);
@@ -363,27 +381,40 @@ public class CraftingFormulaBreakdownAndAutoMixTests
         gameContextMock.Setup(g => g.PersistenceContextProvider).Returns(this._persistenceContextProvider);
         gameContextMock.Setup(g => g.LoggerFactory).Returns(new NullLoggerFactory());
         gameContextMock.Setup(g => g.GuildServer).Returns(guildServerMock.Object);
+        gameContextMock.Setup(g => g.MiniGames).Returns(Mock.Of<MUnique.OpenMU.GameLogic.MiniGames.IMiniGameManager>());
+        gameContextMock.Setup(g => g.ItemPowerUpFactory).Returns(new ItemPowerUpFactory(new NullLogger<ItemPowerUpFactory>(), this._gameConfiguration));
+        gameContextMock.Setup(g => g.ServerTimeZone).Returns(TimeZoneInfo.Utc);
+        gameContextMock.Setup(g => g.GetMapAsync(It.IsAny<ushort>(), It.IsAny<bool>())).Returns<ushort, bool>((num, create) => this._gameContext.GetMapAsync(num, create));
         var plugInManager = new PlugInManager(null, new NullLoggerFactory(), null, null);
         plugInManager.RegisterPlugIn<IPeriodicTaskPlugIn, CastleSiegePlugIn>();
         gameContextMock.Setup(g => g.PlugInManager).Returns(plugInManager);
         gameContextMock.Setup(g => g.FeaturePlugIns).Returns(new FeaturePlugInContainer(plugInManager));
 
         var siegePlugIn = plugInManager.GetActivePlugInsOf<IPeriodicTaskPlugIn>().OfType<CastleSiegePlugIn>().Single();
+        var siegeConfig = new Persistence.BasicModel.CastleSiegeConfiguration { Enabled = true };
+        siegeConfig.StateSchedule.Add(new Persistence.BasicModel.CastleSiegeStateScheduleEntry { State = CastleSiegeState.Ready, DayOfWeek = DayOfWeek.Monday });
+        siegeConfig.StateSchedule.Add(new Persistence.BasicModel.CastleSiegeStateScheduleEntry { State = CastleSiegeState.Start, DayOfWeek = DayOfWeek.Tuesday });
         var siegeContext = new CastleSiegeContext(
             new GameContext(this._gameConfiguration, this._persistenceContextProvider, new MapInitializer(this._gameConfiguration, new NullLogger<MapInitializer>(), NullDropGenerator.Instance, null), new NullLoggerFactory(), plugInManager, NullDropGenerator.Instance, new ConfigurationChangeMediator()),
-            new CastleSiegeConfiguration { Enabled = true });
-        siegeContext.SiegeData.IsOccupied = true;
-        siegeContext.SiegeData.OwnerGuildId = ownerGuildId;
-        siegeContext.SiegeData.TaxChaos = 3;
+            siegeConfig);
+        typeof(CastleSiegeContext).GetProperty(nameof(CastleSiegeContext.SiegeData))!.SetValue(
+            siegeContext,
+            new Persistence.BasicModel.CastleSiegeData
+            {
+                IsOccupied = true,
+                OwnerGuildId = ownerGuildId,
+                TaxChaos = 3,
+            });
 
         var contextsField = typeof(CastleSiegePlugIn).GetField("_contexts", BindingFlags.Instance | BindingFlags.NonPublic)!;
-        var contextsDict = (System.Collections.Concurrent.ConcurrentDictionary<IGameContext, CastleSiegeContext>)contextsField.GetValue(siegePlugIn)!;
-        contextsDict[gameContextMock.Object] = siegeContext;
+        var contextsTable = (System.Runtime.CompilerServices.ConditionalWeakTable<IGameContext, CastleSiegeContext>)contextsField.GetValue(siegePlugIn)!;
+        contextsTable.AddOrUpdate(gameContextMock.Object, siegeContext);
 
         var player = await PlayerTestHelper.CreatePlayerAsync(gameContextMock.Object).ConfigureAwait(false);
         player.GuildStatus = new GuildMemberStatus(1, GuildPosition.NormalMember);
         var chaosNpc = this._gameConfiguration.Monsters.First(m => m.NpcWindow == NpcWindow.ChaosMachine);
         player.OpenedNpc = new NonPlayerCharacter(null!, chaosNpc, null!);
+        await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
         await player.PlayerState.TryAdvanceToAsync(PlayerState.NpcDialogOpened).ConfigureAwait(false);
         player.TryAddMoney(10_000_000);
 
@@ -625,6 +656,7 @@ public class CraftingFormulaBreakdownAndAutoMixTests
 
         var npcDef = this._gameConfiguration.Monsters.First(m => m.NpcWindow == window);
         player.OpenedNpc = new NonPlayerCharacter(null!, npcDef, null!);
+        await player.PlayerState.TryAdvanceToAsync(PlayerState.EnteredWorld).ConfigureAwait(false);
         await player.PlayerState.TryAdvanceToAsync(PlayerState.NpcDialogOpened).ConfigureAwait(false);
         player.TryAddMoney(zen);
         return player;
