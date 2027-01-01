@@ -48,7 +48,7 @@ public class Jewels : Version097d.Items.Jewels
         itemDefinition.Group = 14;
         itemDefinition.DropsFromMonsters = false;
         itemDefinition.DropLevel = 75;
-        itemDefinition.Durability = 1;
+        itemDefinition.Durability = 255;
         itemDefinition.Width = 1;
         itemDefinition.Height = 1;
         itemDefinition.SetGuid(itemDefinition.Group, itemDefinition.Number);
@@ -68,7 +68,7 @@ public class Jewels : Version097d.Items.Jewels
         itemDefinition.Group = 14;
         itemDefinition.DropsFromMonsters = false;
         itemDefinition.DropLevel = 150;
-        itemDefinition.Durability = 1;
+        itemDefinition.Durability = 255;
         itemDefinition.Width = 1;
         itemDefinition.Height = 1;
         itemDefinition.Value = 25;
@@ -88,7 +88,7 @@ public class Jewels : Version097d.Items.Jewels
         itemDefinition.Group = 14;
         itemDefinition.DropsFromMonsters = false;
         itemDefinition.DropLevel = 150;
-        itemDefinition.Durability = 1;
+        itemDefinition.Durability = 255;
         itemDefinition.Width = 1;
         itemDefinition.Height = 1;
         itemDefinition.Value = 25;
@@ -108,7 +108,7 @@ public class Jewels : Version097d.Items.Jewels
         itemDefinition.Group = 14;
         itemDefinition.DropsFromMonsters = false;
         itemDefinition.DropLevel = 150;
-        itemDefinition.Durability = 1;
+        itemDefinition.Durability = 255;
         itemDefinition.Width = 1;
         itemDefinition.Height = 1;
         itemDefinition.Value = 25;
@@ -128,7 +128,7 @@ public class Jewels : Version097d.Items.Jewels
         itemDefinition.Group = 14;
         itemDefinition.DropsFromMonsters = false;
         itemDefinition.DropLevel = 150;
-        itemDefinition.Durability = 1;
+        itemDefinition.Durability = 255;
         itemDefinition.Width = 1;
         itemDefinition.Height = 1;
         itemDefinition.Value = 25;

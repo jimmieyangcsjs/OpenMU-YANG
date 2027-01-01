@@ -599,6 +599,7 @@ internal class SkillsInitializer : SkillsInitializerBase
         this.AddComboStep(SkillNumber.TwistingSlash, 3, bladeKnightCombo, true);
         this.AddComboStep(SkillNumber.RagefulBlow, 3, bladeKnightCombo, true);
         this.AddComboStep(SkillNumber.DeathStab, 3, bladeKnightCombo, true);
+        this.AddComboStep(SkillNumber.StrikeofDestruction, 3, bladeKnightCombo, true);
     }
 
     private void AddComboStep(SkillNumber skillNumber, int order, SkillComboDefinition comboDefinition, bool isFinal = false)

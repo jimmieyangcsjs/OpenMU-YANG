@@ -250,8 +250,10 @@ public class PickupItemAction
             return (false, null);
         }
 
+        var canStack = droppedItem.Item.IsStackable()
+                       && (player.Inventory?.Items.Any(i => i.CanCompletelyStackOn(droppedItem.Item) || droppedItem.Item.CanPartiallyStackOn(i)) ?? false);
         var slot = player.Inventory?.CheckInvSpace(droppedItem.Item);
-        if (slot < InventoryConstants.EquippableSlotsCount)
+        if (!canStack && (!slot.HasValue || slot < InventoryConstants.EquippableSlotsCount))
         {
             LogRefusal(player, droppedItem, "no free inventory space");
             return (false, null);

@@ -44,10 +44,15 @@ internal class CraftingTalismans : InitializerBase
     internal const short TalismanOfChaosAssemblyNumber = 96;
 
     /// <summary>
-    /// The maximum durability of a Talisman of Luck, which is also the maximum sum of durability which can be put into
-    /// one crafting. Each durability adds one percent. The client accepts talismans with a total durability of up to 10.
+    /// The maximum sum of Talisman of Luck durability which can be put into one crafting. Each durability adds one
+    /// percent. The client accepts talismans with a total durability of up to 10.
     /// </summary>
     internal const byte TalismanOfLuckMaximumDurability = 10;
+
+    /// <summary>
+    /// The maximum stack size (durability) of the crafting talismans in inventory.
+    /// </summary>
+    internal const byte StackSize = 255;
 
     /// <summary>
     /// The numbers of the craftings of the chaos machine which accept the Talisman of Luck: the item upgrades
@@ -87,8 +92,8 @@ internal class CraftingTalismans : InitializerBase
     /// <returns>The talismans.</returns>
     internal IReadOnlyList<ItemDefinition> CreateTalismans()
     {
-        var talismanOfLuck = this.GetOrCreateItem(TalismanOfLuckNumber, LocalizedString.FromResource(() => ItemNames.TalismanOfLuck), TalismanOfLuckMaximumDurability);
-        var talismanOfChaosAssembly = this.GetOrCreateItem(TalismanOfChaosAssemblyNumber, LocalizedString.FromResource(() => ItemNames.TalismanOfChaosAssembly), 1);
+        var talismanOfLuck = this.GetOrCreateItem(TalismanOfLuckNumber, LocalizedString.FromResource(() => ItemNames.TalismanOfLuck), StackSize);
+        var talismanOfChaosAssembly = this.GetOrCreateItem(TalismanOfChaosAssemblyNumber, LocalizedString.FromResource(() => ItemNames.TalismanOfChaosAssembly), StackSize);
 
         foreach (var crafting in this.GetCraftings(NpcWindow.ChaosMachine, ChaosMachineLuckCraftings)
                      .Concat(this.GetCraftings(NpcWindow.PetTrainer, PetTrainerLuckCraftings)))

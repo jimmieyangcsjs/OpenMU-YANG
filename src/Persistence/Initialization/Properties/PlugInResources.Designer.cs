@@ -2969,5 +2969,17 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
 
         /// <summary>Gets the localized MoveInitialItemsToConfigurationPlugIn_Description text.</summary>
         public static string MoveInitialItemsToConfigurationPlugIn_Description => ResourceManager.GetString("MoveInitialItemsToConfigurationPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AddStrikeOfDestructionComboStepUpdatePlugIn_Name text.</summary>
+        public static string AddStrikeOfDestructionComboStepUpdatePlugIn_Name => ResourceManager.GetString("AddStrikeOfDestructionComboStepUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AddStrikeOfDestructionComboStepUpdatePlugIn_Description text.</summary>
+        public static string AddStrikeOfDestructionComboStepUpdatePlugIn_Description => ResourceManager.GetString("AddStrikeOfDestructionComboStepUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized StackableJewelsUpdatePlugInBase_Name text.</summary>
+        public static string StackableJewelsUpdatePlugInBase_Name => ResourceManager.GetString("StackableJewelsUpdatePlugInBase_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized StackableJewelsUpdatePlugInBase_Description text.</summary>
+        public static string StackableJewelsUpdatePlugInBase_Description => ResourceManager.GetString("StackableJewelsUpdatePlugInBase_Description", resourceCulture)!;
     }
 }

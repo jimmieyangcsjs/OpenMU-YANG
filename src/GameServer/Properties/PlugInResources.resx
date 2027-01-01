@@ -2915,4 +2915,10 @@
   <data name="AppearanceSerializer097_Description" xml:space="preserve">
     <value>Serializer for the appearance of a player, compatible with the client of version 0.97</value>
   </data>
+  <data name="ItemSplitRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Item Split Request Handler</value>
+  </data>
+  <data name="ItemSplitRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles the extended item stack split request packet (F3 71) for splitting stackable items inside the inventory.</value>
+  </data>
 </root>

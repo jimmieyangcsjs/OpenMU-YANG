@@ -3780,5 +3780,11 @@ namespace MUnique.OpenMU.GameLogic.Properties {
                 return ResourceManager.GetString("TestRunInvalidDelayFormat", resourceCulture);
             }
         }
+
+        /// <summary>Gets the localized ItemCannotBeSplit text.</summary>
+        public static string ItemCannotBeSplit => ResourceManager.GetString("ItemCannotBeSplit", resourceCulture)!;
+
+        /// <summary>Gets the localized InvalidItemSplitCount text.</summary>
+        public static string InvalidItemSplitCount => ResourceManager.GetString("InvalidItemSplitCount", resourceCulture)!;
     }
 }

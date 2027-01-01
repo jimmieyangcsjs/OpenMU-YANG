@@ -110,8 +110,8 @@ internal class CraftingTalismansDataTest
     {
         var luck = gameConfiguration.Items.Single(item => item.Group == Group && item.Number == LuckNumber);
         var chaosAssembly = gameConfiguration.Items.Single(item => item.Group == Group && item.Number == ChaosAssemblyNumber);
-        Assert.That(luck.Durability, Is.EqualTo(10));
-        Assert.That(chaosAssembly.Durability, Is.EqualTo(1));
+        Assert.That(luck.Durability, Is.EqualTo(255));
+        Assert.That(chaosAssembly.Durability, Is.EqualTo(255));
         Assert.That(new[] { luck, chaosAssembly }, Has.All.Matches<ItemDefinition>(item => !item.IsTradable && !item.IsSellableToNpc && !item.IsPersonalStoreSellable && item.Name.ValueInNeutralLanguage.Length > 0));
         Assert.That(luck.IsDroppable, Is.False);
         Assert.That(chaosAssembly.IsDroppable, Is.True);

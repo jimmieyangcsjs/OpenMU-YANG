@@ -8429,5 +8429,11 @@ namespace MUnique.OpenMU.GameServer.Properties {
 
         /// <summary>Gets the localized AppearanceSerializer097_Description text.</summary>
         public static string AppearanceSerializer097_Description => ResourceManager.GetString("AppearanceSerializer097_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemSplitRequestHandlerPlugIn_Name text.</summary>
+        public static string ItemSplitRequestHandlerPlugIn_Name => ResourceManager.GetString("ItemSplitRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ItemSplitRequestHandlerPlugIn_Description text.</summary>
+        public static string ItemSplitRequestHandlerPlugIn_Description => ResourceManager.GetString("ItemSplitRequestHandlerPlugIn_Description", resourceCulture)!;
     }
 }
