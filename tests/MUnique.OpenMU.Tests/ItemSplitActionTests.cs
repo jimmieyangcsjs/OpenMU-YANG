@@ -237,12 +237,25 @@ public class ItemSplitActionTests
     private static async ValueTask<Player> CreatePlayerAsync(byte inventoryExtensions)
     {
         var gameContext = GameContextTestHelper.CreateGameContext();
-        var player = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
+        var player = new TestPlayer(gameContext);
         var character = PlayerTestHelper.CreateCharacter(gameContext);
         Mock.Get(character).Setup(c => c.WaitingItems).Returns(new List<WaitingItem>());
         character.InventoryExtensions = inventoryExtensions;
         await PlayerTestHelper.EnterWorldAsync(player, character).ConfigureAwait(false);
         return player;
+    }
+
+    private sealed class TestPlayer : Player
+    {
+        public TestPlayer(IGameContext gameContext)
+            : base(gameContext)
+        {
+        }
+
+        protected override MUnique.OpenMU.PlugIns.ICustomPlugInContainer<MUnique.OpenMU.GameLogic.Views.IViewPlugIn> CreateViewPlugInContainer()
+        {
+            return new MockViewPlugInContainer();
+        }
     }
 
     private static ItemDefinition CreateStackableDefinition()

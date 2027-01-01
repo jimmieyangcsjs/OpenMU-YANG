@@ -148,20 +148,20 @@ public class SeedSphereLevelTests
             .SimpleCraftingSettings!;
     }
 
-    private async ValueTask<Item> AddItemAsync(Player player, ItemDefinition definition, byte level = 0)
+    private async ValueTask<Item> AddItemAsync(Player player, ItemDefinition definition, byte level = 0, double? durability = null)
     {
         var item = player.PersistenceContext.CreateNew<Item>();
         item.Definition = definition;
         item.Level = level;
-        item.Durability = definition.Durability;
+        item.Durability = durability ?? definition.Durability;
         Assert.That(await player.TemporaryStorage!.AddItemAsync(item).ConfigureAwait(false), Is.True);
         return item;
     }
 
     private async ValueTask AddJewelsAsync(Player player)
     {
-        await this.AddItemAsync(player, this._gameConfiguration.Items.First(i => i.Name.ValueInNeutralLanguage == "Jewel of Chaos")).ConfigureAwait(false);
-        await this.AddItemAsync(player, this._gameConfiguration.Items.First(i => i.Name.ValueInNeutralLanguage == "Jewel of Creation")).ConfigureAwait(false);
+        await this.AddItemAsync(player, this._gameConfiguration.Items.First(i => i.Name.ValueInNeutralLanguage == "Jewel of Chaos"), durability: 1).ConfigureAwait(false);
+        await this.AddItemAsync(player, this._gameConfiguration.Items.First(i => i.Name.ValueInNeutralLanguage == "Jewel of Creation"), durability: 1).ConfigureAwait(false);
     }
 
     private static async ValueTask<Item> CraftWithoutSuccessChanceAsync(SimpleItemCraftingHandler handler, Player player, Func<IList<CraftingRequiredItemLink>, ValueTask<List<Item>>> createResult)

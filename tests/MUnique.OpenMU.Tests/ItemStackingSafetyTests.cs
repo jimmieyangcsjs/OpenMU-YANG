@@ -32,7 +32,7 @@ public class ItemStackingSafetyTests
         player.GameContext.PlugInManager.RegisterPlugIn<IItemConsumeHandlerPlugIn, BlessJewelConsumeHandlerPlugIn>();
         var blessDef = new ItemDefinition { Group = 14, Number = 13, Width = 1, Height = 1, Durability = 255 };
         var jewel = CreateItem(blessDef, 5);
-        var weaponDef = new ItemDefinition { Group = 0, Number = 0, Width = 1, Height = 2, Durability = 20, MaximumItemLevel = 15, ItemSlot = new ItemSlotType { ItemSlots = { InventoryConstants.LeftHandSlot } } };
+        var weaponDef = new Persistence.BasicModel.ItemDefinition { Group = 0, Number = 0, Width = 1, Height = 2, Durability = 20, MaximumItemLevel = 15, ItemSlot = new Persistence.BasicModel.ItemSlotType { ItemSlots = { InventoryConstants.LeftHandSlot } } };
         var weapon = CreateItem(weaponDef, 20);
         await player.Inventory!.AddItemAsync(12, jewel).ConfigureAwait(false);
         await player.Inventory.AddItemAsync(13, weapon).ConfigureAwait(false);

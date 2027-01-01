@@ -126,9 +126,8 @@ public class ItemSplitAction
 
     private static byte GetLastInventorySlot(Player player)
     {
-        var maxInventorySize = InventoryConstants.EquippableSlotsCount + player.InventorySize;
-        var cappedEnd = Math.Min(maxInventorySize, InventoryConstants.FirstStoreItemSlotIndex);
-        return (byte)(cappedEnd - 1);
+        var cappedEnd = Math.Min(player.InventorySize, InventoryConstants.FirstStoreItemSlotIndex);
+        return cappedEnd > 0 ? (byte)(cappedEnd - 1) : (byte)0;
     }
 
     private static byte? TryAutoPickTargetSlot(IInventoryStorage inventory, byte sourceSlot)
