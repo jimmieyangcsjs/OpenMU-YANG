@@ -8435,5 +8435,23 @@ namespace MUnique.OpenMU.GameServer.Properties {
 
         /// <summary>Gets the localized ItemSplitRequestHandlerPlugIn_Description text.</summary>
         public static string ItemSplitRequestHandlerPlugIn_Description => ResourceManager.GetString("ItemSplitRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized ShowCraftingFormulaPreviewPlugIn_Name text.</summary>
+        public static string ShowCraftingFormulaPreviewPlugIn_Name => ResourceManager.GetString("ShowCraftingFormulaPreviewPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized ShowCraftingFormulaPreviewPlugIn_Description text.</summary>
+        public static string ShowCraftingFormulaPreviewPlugIn_Description => ResourceManager.GetString("ShowCraftingFormulaPreviewPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized CraftingFormulaPreviewRequestHandlerPlugIn_Name text.</summary>
+        public static string CraftingFormulaPreviewRequestHandlerPlugIn_Name => ResourceManager.GetString("CraftingFormulaPreviewRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized CraftingFormulaPreviewRequestHandlerPlugIn_Description text.</summary>
+        public static string CraftingFormulaPreviewRequestHandlerPlugIn_Description => ResourceManager.GetString("CraftingFormulaPreviewRequestHandlerPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized AutoMixExecuteRequestHandlerPlugIn_Name text.</summary>
+        public static string AutoMixExecuteRequestHandlerPlugIn_Name => ResourceManager.GetString("AutoMixExecuteRequestHandlerPlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized AutoMixExecuteRequestHandlerPlugIn_Description text.</summary>
+        public static string AutoMixExecuteRequestHandlerPlugIn_Description => ResourceManager.GetString("AutoMixExecuteRequestHandlerPlugIn_Description", resourceCulture)!;
     }
 }

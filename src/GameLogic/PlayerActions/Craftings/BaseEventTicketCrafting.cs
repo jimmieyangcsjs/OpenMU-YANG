@@ -56,16 +56,29 @@ public abstract class BaseEventTicketCrafting : BaseItemCraftingHandler
     /// <inheritdoc />
     public override CraftingResult? TryGetRequiredItems(Player player, out IList<CraftingRequiredItemLink> items, out byte successRateByItems)
     {
-        successRateByItems = 0;
-        items = new List<CraftingRequiredItemLink>(3);
+        return this.TryGetRequiredItems(player, null, out items, out successRateByItems, out _);
+    }
 
-        var chaos = player.TemporaryStorage!.Items.FirstOrDefault(item => HasName(item, "Jewel of Chaos"));
+    /// <inheritdoc />
+    internal override CraftingResult? TryGetRequiredItems(
+        Player player,
+        IStorage? storageOverride,
+        out IList<CraftingRequiredItemLink> items,
+        out byte successRateByItems,
+        out List<CraftingRateFactor> itemFactors)
+    {
+        successRateByItems = 0;
+        itemFactors = [];
+        items = new List<CraftingRequiredItemLink>(3);
+        var storage = storageOverride ?? player.TemporaryStorage!;
+
+        var chaos = storage.Items.FirstOrDefault(item => HasName(item, "Jewel of Chaos"));
         if (chaos is null)
         {
             return this.IncorrectMixItemsResult;
         }
 
-        if (!this.TryFindIngredients(player, out var item1, out var item2, out var resultDefinition, out var error))
+        if (!this.TryFindIngredients(player, storage, out var item1, out var item2, out var resultDefinition, out var error))
         {
             return error;
         }
@@ -73,7 +86,7 @@ public abstract class BaseEventTicketCrafting : BaseItemCraftingHandler
         // The result, e.g. a 2x2 ticket, may be bigger than the ingredients: other items in the chaos machine are
         // refused when they leave it no place after the ingredients are removed, as it would end up in no storage.
         // The ingredients are right, so it's answered like the other craftings which get too many items.
-        if (!player.TemporaryStorage.FitsAfterRemoval(resultDefinition, [item1, item2, chaos]))
+        if (storageOverride is null && !storage.FitsAfterRemoval(resultDefinition, [item1, item2, chaos]))
         {
             return CraftingResult.TooManyItems;
         }
@@ -94,6 +107,7 @@ public abstract class BaseEventTicketCrafting : BaseItemCraftingHandler
                 MaximumAmount = 1,
                 MinimumAmount = 1,
             }));
+        var chaosPieces = new Dictionary<Item, int>(ReferenceEqualityComparer.Instance) { [chaos] = 1 };
         items.Add(new CraftingRequiredItemLink(
             chaos.GetAsEnumerable(),
             new TransientItemCraftingRequiredItem
@@ -101,12 +115,33 @@ public abstract class BaseEventTicketCrafting : BaseItemCraftingHandler
                 PossibleItems = { chaos.Definition! },
                 MaximumAmount = 1,
                 MinimumAmount = 1,
-            }));
+            },
+            chaosPieces));
 
-        var crywolfBenefit = CrywolfPlugIn.GetContext(player.GameContext)?.ChaosRateBenefit ?? 0;
-        successRateByItems = (byte)Math.Min(this.GetSuccessRate(item1.Level) + crywolfBenefit, this.MaximumSuccessRate);
+        var baseRate = this.GetSuccessRate(item1.Level);
+        var rawCrywolfBenefit = CrywolfPlugIn.GetContext(player.GameContext)?.ChaosRateBenefit ?? 0;
+        var attachedCrywolfBenefit = CrywolfPlugIn.GetAppliedCraftingBonus(player.GameContext, player.Attributes);
+        var unappliedCrywolfBenefit = attachedCrywolfBenefit > 0 ? 0 : rawCrywolfBenefit;
+
+        UpsertFactor(itemFactors, CraftingRateFactorKind.RecipeBaseRate, baseRate);
+        var total = baseRate + unappliedCrywolfBenefit;
+        if (unappliedCrywolfBenefit > 0)
+        {
+            UpsertFactor(itemFactors, CraftingRateFactorKind.CrywolfPeaceBenefit, unappliedCrywolfBenefit, (uint)unappliedCrywolfBenefit);
+        }
+
+        if (total > this.MaximumSuccessRate)
+        {
+            UpsertFactor(itemFactors, CraftingRateFactorKind.RecipeMaxCapClamp, this.MaximumSuccessRate - total, this.MaximumSuccessRate);
+            total = this.MaximumSuccessRate;
+        }
+
+        successRateByItems = (byte)Math.Min(100, total);
         return default;
     }
+
+    /// <inheritdoc />
+    protected override byte GetMaximumRecipeSuccessRate(IList<CraftingRequiredItemLink> requiredItems) => Math.Min((byte)100, this.MaximumSuccessRate);
 
     /// <inheritdoc />
     protected sealed override int GetPrice(byte successRate, IList<CraftingRequiredItemLink> requiredItems)
@@ -180,6 +215,7 @@ public abstract class BaseEventTicketCrafting : BaseItemCraftingHandler
     /// skipped; when no pair gives one, the reason of the first one is the error.
     /// </summary>
     /// <param name="player">The player.</param>
+    /// <param name="storage">The storage containing the candidate ingredients.</param>
     /// <param name="item1">The first ingredient.</param>
     /// <param name="item2">The second ingredient.</param>
     /// <param name="resultDefinition">The item definition of the ticket.</param>
@@ -187,12 +223,12 @@ public abstract class BaseEventTicketCrafting : BaseItemCraftingHandler
     /// <returns><c>True</c>, if a pair gives a ticket; Otherwise, <c>false</c>.</returns>
     private bool TryFindIngredients(
         Player player,
+        IStorage storage,
         [NotNullWhen(true)] out Item? item1,
         [NotNullWhen(true)] out Item? item2,
         [NotNullWhen(true)] out ItemDefinition? resultDefinition,
         [NotNullWhen(false)] out CraftingResult? error)
     {
-        var storage = player.TemporaryStorage!;
         CraftingResult? firstError = null;
         foreach (var first in storage.Items.Where(item => HasName(item, this._requiredEventItemName1)))
         {

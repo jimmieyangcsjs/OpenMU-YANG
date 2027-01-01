@@ -31,22 +31,18 @@ public class DinorantCrafting : SimpleItemCraftingHandler
     protected override bool ChecksOnlyItsSettings => false;
 
     /// <inheritdoc />
-    public override CraftingResult? TryGetRequiredItems(Player player, out IList<CraftingRequiredItemLink> items, out byte successRateByItems)
+    protected override CraftingResult? ValidateMatchedItems(Player player, IList<CraftingRequiredItemLink> items)
     {
-        var craftingResult = base.TryGetRequiredItems(player, out items, out successRateByItems);
-        if (craftingResult is null)
+        var uniriaLink = items.Where(i => i.ItemRequirement.PossibleItems.Any(item => new ItemIdentifier(item.Number, item.Group) == ItemConstants.Uniria));
+        foreach (var item in uniriaLink.First().Items)
         {
-            var uniriaLink = items.Where(i => i.ItemRequirement.PossibleItems.Any(i => new ItemIdentifier(i.Number, i.Group) == ItemConstants.Uniria));
-            foreach (var item in uniriaLink.First().Items)
+            if (item.Durability < 255)
             {
-                if (item.Durability < 255)
-                {
-                    return CraftingResult.IncorrectMixItems;
-                }
+                return CraftingResult.IncorrectMixItems;
             }
         }
 
-        return craftingResult;
+        return null;
     }
 
     /// <inheritdoc/>

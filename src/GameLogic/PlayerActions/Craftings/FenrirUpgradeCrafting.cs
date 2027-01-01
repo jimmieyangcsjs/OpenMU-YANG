@@ -15,12 +15,26 @@ using MUnique.OpenMU.GameLogic.Views.NPC;
 /// </summary>
 public class FenrirUpgradeCrafting : BaseItemCraftingHandler
 {
+    private const byte MaximumSuccessRateCap = 79;
+
     /// <inheritdoc/>
     public override CraftingResult? TryGetRequiredItems(Player player, out IList<CraftingRequiredItemLink> items, out byte successRateByItems)
     {
+        return this.TryGetRequiredItems(player, null, out items, out successRateByItems, out _);
+    }
+
+    /// <inheritdoc/>
+    internal override CraftingResult? TryGetRequiredItems(
+        Player player,
+        IStorage? storageOverride,
+        out IList<CraftingRequiredItemLink> items,
+        out byte successRateByItems,
+        out List<CraftingRateFactor> itemFactors)
+    {
         successRateByItems = 0;
+        itemFactors = [];
         items = new List<CraftingRequiredItemLink>(4);
-        var inputItems = player.TemporaryStorage!.Items.ToList();
+        var inputItems = (storageOverride ?? player.TemporaryStorage!).Items.ToList();
         var itemsLevelAndOption4 = inputItems
             .Where(item => item.Level >= 4
                 && item.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Option))
@@ -47,13 +61,19 @@ public class FenrirUpgradeCrafting : BaseItemCraftingHandler
 
         var hornOfFenrir = inputItems.FirstOrDefault(item => item.Definition?.Name.ValueInNeutralLanguage == "Horn of Fenrir");
         var chaos = inputItems.FirstOrDefault(item => item.Definition?.Name.ValueInNeutralLanguage == "Jewel of Chaos");
-        var jewelsOfLife = inputItems.Where(item => item.Definition?.Name.ValueInNeutralLanguage == "Jewel of Life").Take(5).ToList();
+        var jewelsOfLife = inputItems.Where(item => item.Definition?.Name.ValueInNeutralLanguage == "Jewel of Life").ToList();
+        var lifePieceCount = jewelsOfLife.Sum(CraftingRequiredItemLink.GetAllPieces);
 
         if (hornOfFenrir is null
             || chaos is null
-            || jewelsOfLife.Count < 5)
+            || lifePieceCount < 5)
         {
             return CraftingResult.LackingMixItems;
+        }
+
+        if (lifePieceCount > 5)
+        {
+            return CraftingResult.TooManyItems;
         }
 
         inputItems.Remove(hornOfFenrir);
@@ -68,22 +88,29 @@ public class FenrirUpgradeCrafting : BaseItemCraftingHandler
         }
 
         items.Add(new CraftingRequiredItemLink(hornOfFenrir.GetAsEnumerable(), new TransientItemCraftingRequiredItem { PossibleItems = { hornOfFenrir.Definition! }, MinimumAmount = 1, MaximumAmount = 1, Reference = 1, SuccessResult = MixResult.StaysAsIs }));
-        items.Add(new CraftingRequiredItemLink(chaos.GetAsEnumerable(), new TransientItemCraftingRequiredItem { PossibleItems = { chaos.Definition! }, MinimumAmount = 1, MaximumAmount = 1 }));
+        var chaosPieces = new Dictionary<Item, int>(ReferenceEqualityComparer.Instance) { [chaos] = 1 };
+        items.Add(new CraftingRequiredItemLink(chaos.GetAsEnumerable(), new TransientItemCraftingRequiredItem { PossibleItems = { chaos.Definition! }, MinimumAmount = 1, MaximumAmount = 1 }, chaosPieces));
         items.Add(new CraftingRequiredItemLink(jewelsOfLife, new TransientItemCraftingRequiredItem { PossibleItems = { jewelsOfLife.First().Definition! }, MinimumAmount = 5, MaximumAmount = 5 }));
         var priceCalculator = new ItemPriceCalculator(player.GameContext.Configuration);
-        if (randomWeapons.Any())
+        var fodder = randomWeapons.Any() ? randomWeapons : randomArmors;
+        items.Add(new CraftingRequiredItemLink(fodder, new TransientItemCraftingRequiredItem { MinimumAmount = 1, MaximumAmount = 1, Reference = randomWeapons.Any() ? (byte)2 : (byte)3 }));
+
+        var totalSellingPrice = fodder.Sum(priceCalculator.CalculateSellingPrice);
+        var uncappedRate = totalSellingPrice * 100 / 1_000_000;
+        var cappedRate = Math.Min(MaximumSuccessRateCap, uncappedRate);
+        UpsertFactor(itemFactors, CraftingRateFactorKind.ItemValueContribution, uncappedRate, (uint)Math.Clamp(totalSellingPrice, 0L, uint.MaxValue));
+        if (uncappedRate > MaximumSuccessRateCap)
         {
-            items.Add(new CraftingRequiredItemLink(randomWeapons, new TransientItemCraftingRequiredItem { MinimumAmount = 1, MaximumAmount = 1, Reference = 2 }));
-            successRateByItems = (byte)Math.Min(79, randomWeapons.Sum(priceCalculator.CalculateSellingPrice) * 100 / 1_000_000);
+            UpsertFactor(itemFactors, CraftingRateFactorKind.RecipeMaxCapClamp, MaximumSuccessRateCap - uncappedRate, MaximumSuccessRateCap);
         }
-        else
-        {
-            items.Add(new CraftingRequiredItemLink(randomArmors, new TransientItemCraftingRequiredItem { MinimumAmount = 1, MaximumAmount = 1, Reference = 3 }));
-            successRateByItems = (byte)Math.Min(79, randomArmors.Sum(priceCalculator.CalculateSellingPrice) * 100 / 1_000_000);
-        }
+
+        successRateByItems = (byte)cappedRate;
 
         return null;
     }
+
+    /// <inheritdoc />
+    protected override byte GetMaximumRecipeSuccessRate(IList<CraftingRequiredItemLink> requiredItems) => MaximumSuccessRateCap;
 
     /// <inheritdoc />
     protected override int GetPrice(byte successRate, IList<CraftingRequiredItemLink> requiredItems)

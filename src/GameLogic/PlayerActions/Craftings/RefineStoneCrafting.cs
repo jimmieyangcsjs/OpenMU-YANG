@@ -128,6 +128,16 @@ public class RefineStoneCrafting : SimpleItemCraftingHandler
     protected override bool ChecksOnlyItsSettings => false;
 
     /// <inheritdoc />
+    protected override CraftingFailConsequence GetFailConsequence(
+        IList<CraftingRequiredItemLink> requiredItems,
+        bool protectedByAssemblyTalisman,
+        byte finalSuccessRate)
+    {
+        // The outer roll is 100%, while each input item rolls individually (50% exc / 20% normal) inside CreateOrModifyResultItemsAsync.
+        return CraftingFailConsequence.DisappearAll;
+    }
+
+    /// <inheritdoc />
     protected override bool RequiredItemMatches(Item item, ItemCraftingRequiredItem requiredItem)
     {
         // An excellent item belongs to the higher refine stone. The required items are not ordered, so without
