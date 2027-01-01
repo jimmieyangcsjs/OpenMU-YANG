@@ -2915,4 +2915,22 @@
   <data name="AppearanceSerializer097_Description" xml:space="preserve">
     <value>Serializer for the appearance of a player, compatible with the client of version 0.97</value>
   </data>
+  <data name="ShowCraftingFormulaPreviewPlugIn_Name" xml:space="preserve">
+    <value>Show Crafting Formula Preview</value>
+  </data>
+  <data name="ShowCraftingFormulaPreviewPlugIn_Description" xml:space="preserve">
+    <value>Sends the authoritative crafting success rate formula breakdown (F3 73) to clients supporting the Mix Workbench protocol.</value>
+  </data>
+  <data name="CraftingFormulaPreviewRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Crafting Formula Preview Request Handler</value>
+  </data>
+  <data name="CraftingFormulaPreviewRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles requests (F3 74) for the authoritative crafting success rate formula breakdown without mutating player inventory.</value>
+  </data>
+  <data name="AutoMixExecuteRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>Auto Mix Execute Request Handler</value>
+  </data>
+  <data name="AutoMixExecuteRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>Handles atomic auto-mix requests (F3 72) consuming exact amounts from stacked jewels and materials across the inventory.</value>
+  </data>
 </root>

@@ -48,6 +48,11 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
     private readonly SimpleElement _experienceMultiplier = new(1.0f, AggregateType.Multiplicate);
 
     /// <summary>
+    /// The additive bonus to <see cref="Stats.CraftingBonusPercentage"/> while the fortress is in peace.
+    /// </summary>
+    private readonly SimpleElement _craftingBonusElement = new(0.0f, AggregateType.AddRaw);
+
+    /// <summary>
     /// The attribute systems of the monsters and players, to which the multipliers are attached.
     /// </summary>
     private readonly ConditionalWeakTable<object, object> _attachedAttributeSystems = new();
@@ -179,6 +184,7 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
             {
                 attributes.RemoveElement(this._experienceMultiplier, Stats.ExperienceRate);
                 attributes.RemoveElement(this._experienceMultiplier, Stats.MasterExperienceRate);
+                attributes.RemoveElement(this._craftingBonusElement, Stats.CraftingBonusPercentage);
             }
 
             return ValueTask.CompletedTask;
@@ -219,6 +225,38 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
         }
 
         this._contexts.Clear();
+    }
+
+    /// <summary>
+    /// Gets the Crywolf peace crafting bonus currently applied to the specified attribute system via <see cref="Stats.CraftingBonusPercentage"/>.
+    /// </summary>
+    /// <param name="gameContext">The game context.</param>
+    /// <param name="attributes">The player's attribute system.</param>
+    /// <returns>The applied Crywolf crafting bonus in percentage points, or 0 if not attached.</returns>
+    internal static int GetAppliedCraftingBonus(IGameContext gameContext, IAttributeSystem? attributes)
+    {
+        if (attributes is not AttributeSystem attributeSystem
+            || gameContext.FeaturePlugIns.GetPlugIn<CrywolfPlugIn>() is not { } plugIn
+            || attributeSystem.GetComposableAttribute(Stats.CraftingBonusPercentage) is not { } craftingBonus)
+        {
+            return 0;
+        }
+
+        return craftingBonus.Elements.Any(element => ReferenceEquals(element, plugIn._craftingBonusElement))
+            ? (int)plugIn._craftingBonusElement.Value
+            : 0;
+    }
+
+    /// <summary>
+    /// Determines whether the specified attribute element is the Crywolf peace crafting bonus element.
+    /// </summary>
+    /// <param name="gameContext">The game context.</param>
+    /// <param name="element">The element to inspect.</param>
+    /// <returns><c>true</c>, if <paramref name="element"/> is the Crywolf crafting bonus element; otherwise, <c>false</c>.</returns>
+    internal static bool IsCraftingBonusElement(IGameContext gameContext, IElement element)
+    {
+        return gameContext.FeaturePlugIns.GetPlugIn<CrywolfPlugIn>() is { } plugIn
+               && ReferenceEquals(element, plugIn._craftingBonusElement);
     }
 
     private static bool IsAffectedByHealthBenefit(Monster monster)
@@ -275,6 +313,7 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
         this._attachedAttributeSystems.AddOrUpdate(attributes, this);
         attributes.AddElement(this._experienceMultiplier, Stats.ExperienceRate);
         attributes.AddElement(this._experienceMultiplier, Stats.MasterExperienceRate);
+        attributes.AddElement(this._craftingBonusElement, Stats.CraftingBonusPercentage);
     }
 
     /// <summary>
@@ -321,6 +360,7 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
         // attached to the monsters and players which came in the meantime, and get their values again.
         this._monsterHealthMultiplier.Value = 1;
         this._experienceMultiplier.Value = 1;
+        this._craftingBonusElement.Value = 0;
         this._appliedEffects = null;
         this._attachedGameContexts.Clear();
     }
@@ -352,6 +392,12 @@ public sealed class CrywolfPlugIn : IFeaturePlugIn, IPeriodicTaskPlugIn, ISuppor
             if (Math.Abs(this._experienceMultiplier.Value - experienceMultiplier) > float.Epsilon)
             {
                 this._experienceMultiplier.Value = experienceMultiplier;
+            }
+
+            var chaosRateBenefit = (float)context.ChaosRateBenefit;
+            if (Math.Abs(this._craftingBonusElement.Value - chaosRateBenefit) > float.Epsilon)
+            {
+                this._craftingBonusElement.Value = chaosRateBenefit;
             }
 
             var healthMultiplier = context.MonsterHealthMultiplier;

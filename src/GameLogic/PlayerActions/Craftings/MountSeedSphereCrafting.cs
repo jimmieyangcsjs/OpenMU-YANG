@@ -39,15 +39,24 @@ public class MountSeedSphereCrafting : SimpleItemCraftingHandler
     /// </remarks>
     protected override bool ChecksOnlyItsSettings => false;
 
-    /// <inheritdoc />
-    public override CraftingResult? TryGetRequiredItems(Player player, out IList<CraftingRequiredItemLink> items, out byte successRateByItems)
+    /// <summary>
+    /// Gets the level of the socket option for the specified seed sphere definition.
+    /// </summary>
+    /// <remarks>
+    /// The item level of a seed sphere defines the kind of option (see <see cref="SeedSphereCrafting"/>),
+    /// while the level of the option is defined by the sphere which was used to create the seed sphere.
+    /// The seed spheres are ordered by their sphere level, with one seed sphere per seed type.
+    /// </remarks>
+    /// <param name="seedSphereDefinition">The seed sphere definition.</param>
+    /// <returns>The level of the socket option, starting at 1.</returns>
+    internal static int GetSphereLevel(ItemDefinition seedSphereDefinition)
     {
-        var result = base.TryGetRequiredItems(player, out items, out successRateByItems);
-        if (result != default)
-        {
-            return result;
-        }
+        return ((seedSphereDefinition.Number - SeedSphereCrafting.SeedSphereNumberStart) / SeedSphereCrafting.SeedTypes) + 1;
+    }
 
+    /// <inheritdoc />
+    protected override CraftingResult? ValidateMatchedItems(Player player, IList<CraftingRequiredItemLink> items)
+    {
         // We need to check, if the seed sphere can be mounted on the item.
         // Weapons: Fire, Lightning, Ice
         // Armors: Water, Earth, Wind
@@ -63,21 +72,6 @@ public class MountSeedSphereCrafting : SimpleItemCraftingHandler
         }
 
         return null;
-    }
-
-    /// <summary>
-    /// Gets the level of the socket option for the specified seed sphere definition.
-    /// </summary>
-    /// <remarks>
-    /// The item level of a seed sphere defines the kind of option (see <see cref="SeedSphereCrafting"/>),
-    /// while the level of the option is defined by the sphere which was used to create the seed sphere.
-    /// The seed spheres are ordered by their sphere level, with one seed sphere per seed type.
-    /// </remarks>
-    /// <param name="seedSphereDefinition">The seed sphere definition.</param>
-    /// <returns>The level of the socket option, starting at 1.</returns>
-    internal static int GetSphereLevel(ItemDefinition seedSphereDefinition)
-    {
-        return ((seedSphereDefinition.Number - SeedSphereCrafting.SeedSphereNumberStart) / SeedSphereCrafting.SeedTypes) + 1;
     }
 
     /// <inheritdoc />

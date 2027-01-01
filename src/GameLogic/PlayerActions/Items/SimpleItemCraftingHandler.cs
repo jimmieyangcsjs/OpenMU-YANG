@@ -43,7 +43,7 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
     /// describe, so that the required items of several runs can be checked together.
     /// </summary>
     /// <remarks>
-    /// A derived handler which checks more in <see cref="TryGetRequiredItems"/>, or modifies the referenced items,
+    /// A derived handler which checks more in <see cref="TryGetRequiredItems(Player, out IList{CraftingRequiredItemLink}, out byte)"/>, or modifies the referenced items,
     /// returns <c>false</c>; it then runs once.
     /// </remarks>
     protected virtual bool ChecksOnlyItsSettings => true;
@@ -51,7 +51,51 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
     /// <inheritdoc />
     public override CraftingResult? TryGetRequiredItems(Player player, out IList<CraftingRequiredItemLink> items, out byte successRateByItems)
     {
-        return this.TryGetRequiredItemsOfRuns(player, 1, out items, out successRateByItems);
+        return this.TryGetRequiredItemsOfRuns(player, null, 1, out items, out successRateByItems, out _);
+    }
+
+    /// <inheritdoc />
+    internal override CraftingResult? TryGetRequiredItems(
+        Player player,
+        IStorage? storageOverride,
+        out IList<CraftingRequiredItemLink> items,
+        out byte successRateByItems,
+        out List<CraftingRateFactor> itemFactors)
+    {
+        return this.TryGetRequiredItemsOfRuns(player, storageOverride, 1, out items, out successRateByItems, out itemFactors);
+    }
+
+    /// <inheritdoc />
+    internal override (CraftingResult? Error, IList<CraftingRequiredItemLink> Items, byte SuccessRateByItems) GetRequiredItemsOfRuns(
+        Player player,
+        byte runCount,
+        IStorage? storageOverride,
+        out List<CraftingRateFactor> itemFactors)
+    {
+        if (runCount == 1 || runCount > this.MaximumRunCount)
+        {
+            return base.GetRequiredItemsOfRuns(player, runCount, storageOverride, out itemFactors);
+        }
+
+        var error = this.TryGetRequiredItemsOfRuns(player, storageOverride, runCount, out var items, out var successRateByItems, out itemFactors);
+        return (error, items, successRateByItems);
+    }
+
+    /// <inheritdoc />
+    internal override (byte Rate, List<CraftingRateFactor> Factors) GetSuccessRateOfRunWithFactors(
+        Player player,
+        IList<CraftingRequiredItemLink> itemsOfRun,
+        byte successRateOfAllRuns)
+    {
+        var factors = new List<CraftingRateFactor>();
+        var rate = this.CalculateSuccessRate(itemsOfRun, new ItemPriceCalculator(player.GameContext.Configuration), factors);
+        return (rate, factors);
+    }
+
+    /// <inheritdoc />
+    protected override byte GetMaximumRecipeSuccessRate(IList<CraftingRequiredItemLink> requiredItems)
+    {
+        return this._settings.MaximumSuccessPercent > 0 ? this._settings.MaximumSuccessPercent : (byte)100;
     }
 
     /// <inheritdoc />
@@ -65,15 +109,23 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
             return base.GetRequiredItemsOfRuns(player, runCount);
         }
 
-        var error = this.TryGetRequiredItemsOfRuns(player, runCount, out var items, out var successRateByItems);
+        var error = this.TryGetRequiredItemsOfRuns(player, null, runCount, out var items, out var successRateByItems, out _);
         return (error, items, successRateByItems);
     }
 
     /// <inheritdoc />
     protected override byte GetSuccessRateOfRun(Player player, IList<CraftingRequiredItemLink> itemsOfRun, byte successRateOfAllRuns)
     {
-        return this.CalculateSuccessRate(itemsOfRun, new ItemPriceCalculator(player.GameContext.Configuration));
+        return this.CalculateSuccessRate(itemsOfRun, new ItemPriceCalculator(player.GameContext.Configuration), null);
     }
+
+    /// <summary>
+    /// Validates additional handler-specific rules against the matched required items.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="items">The matched required items.</param>
+    /// <returns><c>null</c>, if valid; otherwise, the error.</returns>
+    protected virtual CraftingResult? ValidateMatchedItems(Player player, IList<CraftingRequiredItemLink> items) => null;
 
     /// <inheritdoc />
     /// <remarks>
@@ -322,6 +374,11 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
         return pieces == allPieces || allPieces == 0 ? price : price * pieces / allPieces;
     }
 
+    private static bool IsTalismanOfLuckRequirement(ItemCraftingRequiredItem requiredItem)
+    {
+        return requiredItem.PossibleItems.Count > 0 && requiredItem.PossibleItems.All(item => item.Group == 14 && item.Number == 53);
+    }
+
     private static List<Item> CreateResultItems(IList<ItemDefinition> definitions, int countPerDefinition)
     {
         return Enumerable.Repeat(definitions, countPerDefinition)
@@ -446,15 +503,24 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
     /// number of runs. The success rate of each run comes from <see cref="GetSuccessRateOfRun"/>.
     /// </summary>
     /// <param name="player">The player.</param>
+    /// <param name="storageOverride">An optional virtual storage holding staged items.</param>
     /// <param name="runCount">The number of runs.</param>
     /// <param name="items">The required items of all runs.</param>
     /// <param name="successRateByItems">The success rate by the items, if there is one run; otherwise, 0.</param>
+    /// <param name="itemFactors">The itemized factors producing <paramref name="successRateByItems"/>.</param>
     /// <returns><c>null</c>, if the required items could be get; Otherwise, the corresponding error is returned.</returns>
-    private CraftingResult? TryGetRequiredItemsOfRuns(Player player, byte runCount, out IList<CraftingRequiredItemLink> items, out byte successRateByItems)
+    private CraftingResult? TryGetRequiredItemsOfRuns(
+        Player player,
+        IStorage? storageOverride,
+        byte runCount,
+        out IList<CraftingRequiredItemLink> items,
+        out byte successRateByItems,
+        out List<CraftingRateFactor> itemFactors)
     {
         successRateByItems = 0;
+        itemFactors = [];
         items = new List<CraftingRequiredItemLink>(this._settings.RequiredItems.Count);
-        var storage = player.TemporaryStorage?.Items.ToList() ?? new List<Item>();
+        var storage = (storageOverride ?? player.TemporaryStorage)?.Items.ToList() ?? new List<Item>();
         foreach (var requiredItem in this._settings.RequiredItems.OrderByDescending(i => i.MinimumAmount))
         {
             var foundItems = storage.Where(item => this.RequiredItemMatches(item, requiredItem)).ToList();
@@ -481,9 +547,14 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
             return CraftingResult.IncorrectMixItems;
         }
 
+        if (this.ValidateMatchedItems(player, items) is { } validationError)
+        {
+            return validationError;
+        }
+
         if (runCount == 1)
         {
-            successRateByItems = this.CalculateSuccessRate(items, new ItemPriceCalculator(player.GameContext.Configuration));
+            successRateByItems = this.CalculateSuccessRate(items, new ItemPriceCalculator(player.GameContext.Configuration), itemFactors);
         }
 
         return default;
@@ -494,10 +565,16 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
     /// </summary>
     /// <param name="itemsOfRun">The required items of the run.</param>
     /// <param name="priceCalculator">The price calculator.</param>
+    /// <param name="factors">An optional list which receives the itemized formula factors.</param>
     /// <returns>The success rate of the run.</returns>
-    private byte CalculateSuccessRate(IList<CraftingRequiredItemLink> itemsOfRun, ItemPriceCalculator priceCalculator)
+    private byte CalculateSuccessRate(IList<CraftingRequiredItemLink> itemsOfRun, ItemPriceCalculator priceCalculator, List<CraftingRateFactor>? factors)
     {
         int rate = this._settings.SuccessPercent;
+        if (factors is not null && this._settings.SuccessPercent > 0 && this._settings.NpcPriceDivisor == 0)
+        {
+            UpsertFactor(factors, CraftingRateFactorKind.RecipeBaseRate, this._settings.SuccessPercent);
+        }
+
         int addedRateByFixedPercentage = 0;
         long totalCraftingPrice = 0;
         foreach (var link in itemsOfRun)
@@ -510,7 +587,16 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
                 // of the rate which is based on the price of the other items.
                 if (requiredItem.AddPercentage > 0)
                 {
-                    addedRateByFixedPercentage += requiredItem.AddPercentage * (itemCount - requiredItem.MinimumAmount);
+                    var extraCount = itemCount - requiredItem.MinimumAmount;
+                    var delta = requiredItem.AddPercentage * extraCount;
+                    addedRateByFixedPercentage += delta;
+                    if (factors is not null && delta != 0)
+                    {
+                        var kind = IsTalismanOfLuckRequirement(requiredItem)
+                            ? CraftingRateFactorKind.TalismanOfLuckBonus
+                            : CraftingRateFactorKind.RecipeBaseRate;
+                        UpsertFactor(factors, kind, delta, (uint)Math.Max(0, extraCount));
+                    }
                 }
                 else
                 {
@@ -519,7 +605,7 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
             }
             else
             {
-                rate = this.AddRateOfItems(rate, link, priceCalculator);
+                rate = this.AddRateOfItems(rate, link, priceCalculator, factors);
             }
         }
 
@@ -528,15 +614,38 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
             // The rate is a byte; an expensive item (e.g. an excellent weapon with options) can be worth more
             // than 255 times the divisor, which wrapped the rate around to a small value instead of capping it.
             rate = (byte)Math.Min(byte.MaxValue, totalCraftingPrice / this._settings.NpcPriceDivisor);
+            if (factors is not null)
+            {
+                UpsertFactor(factors, CraftingRateFactorKind.ItemValueContribution, rate, (uint)Math.Min(uint.MaxValue, totalCraftingPrice));
+            }
+        }
+        else if (factors is not null && this._settings.NpcPriceDivisor > 0 && this._settings.SuccessPercent > 0)
+        {
+            UpsertFactor(factors, CraftingRateFactorKind.RecipeBaseRate, this._settings.SuccessPercent);
         }
 
         rate += addedRateByFixedPercentage;
-        if (this._settings.MaximumSuccessPercent > 0)
+        if (this._settings.MaximumSuccessPercent > 0 && rate > this._settings.MaximumSuccessPercent)
         {
-            rate = Math.Min(this._settings.MaximumSuccessPercent, rate);
+            if (factors is not null)
+            {
+                UpsertFactor(factors, CraftingRateFactorKind.RecipeMaxCapClamp, this._settings.MaximumSuccessPercent - rate, this._settings.MaximumSuccessPercent);
+            }
+
+            rate = this._settings.MaximumSuccessPercent;
         }
 
-        return (byte)Math.Min(100, rate);
+        if (rate > 100)
+        {
+            if (factors is not null)
+            {
+                UpsertFactor(factors, CraftingRateFactorKind.FinalClamp, 100 - rate, 100);
+            }
+
+            rate = 100;
+        }
+
+        return (byte)rate;
     }
 
     /// <summary>
@@ -547,19 +656,35 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
     /// <param name="rate">The rate so far.</param>
     /// <param name="link">The items of the requirement.</param>
     /// <param name="priceCalculator">The price calculator.</param>
+    /// <param name="factors">An optional list which receives the itemized formula factors.</param>
     /// <returns>The rate with the rate of the items.</returns>
-    private int AddRateOfItems(int rate, CraftingRequiredItemLink link, ItemPriceCalculator priceCalculator)
+    private int AddRateOfItems(int rate, CraftingRequiredItemLink link, ItemPriceCalculator priceCalculator, List<CraftingRateFactor>? factors)
     {
         var requiredItem = link.ItemRequirement;
-        rate += (byte)(requiredItem.AddPercentage * (link.PieceCount - requiredItem.MinimumAmount));
+        var extraCount = link.PieceCount - requiredItem.MinimumAmount;
+        var addedPercentage = (byte)(requiredItem.AddPercentage * extraCount);
+        rate += addedPercentage;
+        if (factors is not null && addedPercentage > 0)
+        {
+            var kind = IsTalismanOfLuckRequirement(requiredItem)
+                ? CraftingRateFactorKind.TalismanOfLuckBonus
+                : CraftingRateFactorKind.RecipeBaseRate;
+            UpsertFactor(factors, kind, addedPercentage, (uint)Math.Max(0, extraCount));
+        }
+
         if (requiredItem.NpcPriceDivisor > 0)
         {
             // Clamp before casting: high-value items would otherwise overflow the byte and wrap around to a low rate.
             var totalBuyingPrice = link.Items.Sum(item => GetShareOfPrice(link, item, priceCalculator.CalculateFinalBuyingPrice(item)));
-            rate += (byte)Math.Min(byte.MaxValue, totalBuyingPrice / requiredItem.NpcPriceDivisor);
+            var valueRate = (byte)Math.Min(byte.MaxValue, totalBuyingPrice / requiredItem.NpcPriceDivisor);
+            rate += valueRate;
+            if (factors is not null && valueRate > 0)
+            {
+                UpsertFactor(factors, CraftingRateFactorKind.ItemValueContribution, valueRate, (uint)Math.Min(uint.MaxValue, totalBuyingPrice));
+            }
         }
 
-        if (this.GetAddedRateByItems(link.Items) is { } addedRateByItems)
+        if (this.GetAddedRateByItems(link.Items, factors) is { } addedRateByItems)
         {
             rate = (byte)(rate + addedRateByItems);
         }
@@ -571,20 +696,34 @@ public class SimpleItemCraftingHandler : BaseItemCraftingHandler
     /// Gets the rate which luck, excellent, ancient, guardian and socket items add by the settings.
     /// </summary>
     /// <param name="items">The items.</param>
+    /// <param name="factors">An optional list which receives the itemized formula factors.</param>
     /// <returns>The added rate; <c>null</c>, if no item adds any.</returns>
-    private int? GetAddedRateByItems(IEnumerable<Item> items)
+    private int? GetAddedRateByItems(IEnumerable<Item> items, List<CraftingRateFactor>? factors)
     {
         // An item is only looked at for an addition which the settings define.
-        static int? Add(int? sum, int addition, Item item, Func<Item, bool> applies) => addition != default && applies(item) ? (sum ?? 0) + addition : sum;
+        static int? Add(int? sum, int addition, Item item, Func<Item, bool> applies, CraftingRateFactorKind kind, List<CraftingRateFactor>? factorList)
+        {
+            if (addition != default && applies(item))
+            {
+                if (factorList is not null)
+                {
+                    UpsertFactor(factorList, kind, addition, 1);
+                }
+
+                return (sum ?? 0) + addition;
+            }
+
+            return sum;
+        }
 
         int? added = null;
         foreach (var item in items)
         {
-            added = Add(added, this._settings.SuccessPercentageAdditionForLuck, item, static i => i.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Luck));
-            added = Add(added, this._settings.SuccessPercentageAdditionForExcellentItem, item, static i => i.IsExcellent());
-            added = Add(added, this._settings.SuccessPercentageAdditionForAncientItem, item, static i => i.IsAncient());
-            added = Add(added, this._settings.SuccessPercentageAdditionForGuardianItem, item, static i => i.IsGuardian());
-            added = Add(added, this._settings.SuccessPercentageAdditionForSocketItem, item, static i => i.SocketCount > 0);
+            added = Add(added, this._settings.SuccessPercentageAdditionForLuck, item, static i => i.ItemOptions.Any(o => o.ItemOption?.OptionType == ItemOptionTypes.Luck), CraftingRateFactorKind.LuckOptionBonus, factors);
+            added = Add(added, this._settings.SuccessPercentageAdditionForExcellentItem, item, static i => i.IsExcellent(), CraftingRateFactorKind.ExcellentItemModifier, factors);
+            added = Add(added, this._settings.SuccessPercentageAdditionForAncientItem, item, static i => i.IsAncient(), CraftingRateFactorKind.AncientItemModifier, factors);
+            added = Add(added, this._settings.SuccessPercentageAdditionForGuardianItem, item, static i => i.IsGuardian(), CraftingRateFactorKind.Guardian380Modifier, factors);
+            added = Add(added, this._settings.SuccessPercentageAdditionForSocketItem, item, static i => i.SocketCount > 0, CraftingRateFactorKind.SocketItemModifier, factors);
         }
 
         return added;

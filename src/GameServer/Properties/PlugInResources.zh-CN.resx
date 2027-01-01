@@ -2844,4 +2844,22 @@
   <data name="InventoryRequestHandlerPlugIn_Description" xml:space="preserve">
     <value>处理背包刷新请求（0xF3, 0x10），返回当前背包快照，支持按玩家配置限流。</value>
   </data>
+  <data name="ShowCraftingFormulaPreviewPlugIn_Name" xml:space="preserve">
+    <value>合成公式预览视图</value>
+  </data>
+  <data name="ShowCraftingFormulaPreviewPlugIn_Description" xml:space="preserve">
+    <value>向支持合成工作台协议的客户端发送服务端权威合成成功率公式明细（F3 73）。</value>
+  </data>
+  <data name="CraftingFormulaPreviewRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>合成公式预览请求处理器</value>
+  </data>
+  <data name="CraftingFormulaPreviewRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理合成公式预览请求（F3 74），在不修改背包的前提下计算权威成功率与税费明细。</value>
+  </data>
+  <data name="AutoMixExecuteRequestHandlerPlugIn_Name" xml:space="preserve">
+    <value>一键合成执行请求处理器</value>
+  </data>
+  <data name="AutoMixExecuteRequestHandlerPlugIn_Description" xml:space="preserve">
+    <value>处理一键合成执行请求（F3 72），从主背包与扩展背包的堆叠宝石及材料中精确扣除并原子执行合成。</value>
+  </data>
 </root>

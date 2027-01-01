@@ -90,4 +90,61 @@ public interface IItemCraftingHandler
     {
         return runCount == 1 ? this.GetPreview(player) : null;
     }
+
+    /// <summary>
+    /// Gets the authoritative crafting success rate breakdown, pricing, tax, and readiness flags
+    /// without mutating the player's inventory or crafting dialog.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="mixNumber">The recipe number.</param>
+    /// <param name="runCount">The number of runs to evaluate.</param>
+    /// <param name="isNpcMatched">Whether the player is currently talking to an NPC owning this recipe.</param>
+    /// <param name="applyChaosTax">Whether Castle Siege Chaos Machine tax applies to this recipe.</param>
+    /// <param name="storageOverride">An optional virtual storage holding staged items instead of <see cref="Player.TemporaryStorage"/>.</param>
+    /// <returns>The formula breakdown.</returns>
+    ValueTask<CraftingRateBreakdown> GetRateBreakdownAsync(
+        Player player,
+        ushort mixNumber,
+        byte runCount = 1,
+        bool isNpcMatched = true,
+        bool applyChaosTax = false,
+        IStorage? storageOverride = null)
+    {
+        if (storageOverride is not null)
+        {
+            return ValueTask.FromResult(CraftingRateBreakdown.Empty(mixNumber, isNpcMatched, CraftingPreviewErrorCode.InvalidSelection));
+        }
+
+        if (this.GetPreview(player, runCount) is var (successRate, price))
+        {
+            IReadOnlyList<CraftingRateFactor> factors = successRate > 0
+                ? [new CraftingRateFactor(CraftingRateFactorKind.RecipeBaseRate, CraftingRateFactor.PercentToBasisPoints(successRate))]
+                : [];
+            var basePrice = (uint)Math.Max(price, 0);
+            var canCraft = isNpcMatched && player.Money >= price;
+            var errorCode = !isNpcMatched
+                ? CraftingPreviewErrorCode.WrongNpc
+                : player.Money < price
+                    ? CraftingPreviewErrorCode.InsufficientZen
+                    : CraftingPreviewErrorCode.Ok;
+            return ValueTask.FromResult(new CraftingRateBreakdown(
+                mixNumber,
+                successRate,
+                100,
+                successRate,
+                0,
+                canCraft,
+                false,
+                false,
+                isNpcMatched,
+                basePrice,
+                basePrice,
+                runCount,
+                successRate >= 100 ? CraftingFailConsequence.NoFail100Pct : CraftingFailConsequence.DisappearAll,
+                errorCode,
+                factors));
+        }
+
+        return ValueTask.FromResult(CraftingRateBreakdown.Empty(mixNumber, isNpcMatched, CraftingPreviewErrorCode.MissingMaterials));
+    }
 }

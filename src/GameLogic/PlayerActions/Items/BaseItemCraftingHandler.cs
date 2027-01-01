@@ -4,10 +4,12 @@
 
 namespace MUnique.OpenMU.GameLogic.PlayerActions.Items;
 
+using MUnique.OpenMU.AttributeSystem;
 using MUnique.OpenMU.DataModel.Configuration.ItemCrafting;
 using MUnique.OpenMU.DataModel.Configuration.Items;
 using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.GameLogic.CastleSiege;
+using MUnique.OpenMU.GameLogic.Crywolf;
 using MUnique.OpenMU.GameLogic.PlugIns;
 using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.GameLogic.Views.NPC;
@@ -145,6 +147,143 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
         return this.GetRequiredItemsAndPrice(player, runCount) is (null, _, var successRate, var price) ? (successRate, price) : null;
     }
 
+    /// <inheritdoc/>
+    public async ValueTask<CraftingRateBreakdown> GetRateBreakdownAsync(
+        Player player,
+        ushort mixNumber,
+        byte runCount = 1,
+        bool isNpcMatched = true,
+        bool applyChaosTax = false,
+        IStorage? storageOverride = null)
+    {
+        var isTaxExempt = applyChaosTax && await this._castleSiegeTaxProvider.IsExemptAsync(player).ConfigureAwait(false);
+        var taxPercent = applyChaosTax
+            ? (byte)Math.Clamp(await this._castleSiegeTaxProvider.GetChaosTaxAsync(player).ConfigureAwait(false), 0, CastleSiegeTaxProvider.MaximumPercentageTax)
+            : (byte)0;
+
+        if (runCount == 0)
+        {
+            return CraftingRateBreakdown.Empty(mixNumber, isNpcMatched, CraftingPreviewErrorCode.InvalidSelection, taxPercent, isTaxExempt);
+        }
+
+        var (error, items, itemsOfRuns, rawSuccessRates, price) = this.GetRunsWithBreakdown(player, runCount, storageOverride, out var factorsByRun);
+        if (error is { } craftingError)
+        {
+            return CraftingRateBreakdown.Empty(mixNumber, isNpcMatched, MapCraftingError(craftingError), taxPercent, isTaxExempt);
+        }
+
+        var minRunIndex = 0;
+        for (var i = 1; i < rawSuccessRates.Length; i++)
+        {
+            if (rawSuccessRates[i] < rawSuccessRates[minRunIndex])
+            {
+                minRunIndex = i;
+            }
+        }
+
+        var rawRate = rawSuccessRates.Length > 0 ? rawSuccessRates[minRunIndex] : (byte)0;
+        var factors = factorsByRun.Length > 0 ? factorsByRun[minRunIndex] : [];
+        var baseSuccessRate = ComputeBaseSuccessRate(factors, rawRate);
+
+        var bonus = player.Attributes?[Stats.CraftingBonusPercentage] ?? 0f;
+        var finalRate = ApplyCraftingBonus(rawRate, bonus);
+        AppendPlayerBonusFactors(player, rawRate, finalRate, bonus, factors);
+
+        var maxRecipeSuccessRate = this.GetMaximumRecipeSuccessRate(items);
+        var protectedByAssemblyTalisman = items.Any(link => link.ItemRequirement.FailResult == MixResult.DisappearAndProtectReferencedItems && link.PieceCount > 0)
+                                           && items.Any(link => link.ItemRequirement.Reference > 0);
+        var failConsequence = this.GetFailConsequence(items, protectedByAssemblyTalisman, finalRate);
+
+        var basePriceLong = Math.Max(0L, price);
+        var taxZen = (basePriceLong * taxPercent) / 100L;
+        var totalPriceWithTax = basePriceLong + taxZen;
+        var basePriceZen = (uint)Math.Clamp(basePriceLong, 0L, uint.MaxValue);
+        var totalPriceWithTaxZen = (uint)Math.Clamp(totalPriceWithTax, 0L, uint.MaxValue);
+
+        var errorCode = CraftingPreviewErrorCode.Ok;
+        if (!isNpcMatched)
+        {
+            errorCode = CraftingPreviewErrorCode.WrongNpc;
+        }
+        else if (totalPriceWithTax > int.MaxValue || player.Money < totalPriceWithTax)
+        {
+            errorCode = CraftingPreviewErrorCode.InsufficientZen;
+        }
+        else if (storageOverride is null && !this.ResultItemsFit(player, items, runCount))
+        {
+            errorCode = CraftingPreviewErrorCode.InventoryFull;
+        }
+
+        if (factors.Count > CraftingRateBreakdown.MaximumFactorCount)
+        {
+            factors = factors.Take(CraftingRateBreakdown.MaximumFactorCount).ToList();
+        }
+
+        return new CraftingRateBreakdown(
+            mixNumber,
+            finalRate,
+            maxRecipeSuccessRate,
+            baseSuccessRate,
+            taxPercent,
+            errorCode == CraftingPreviewErrorCode.Ok,
+            protectedByAssemblyTalisman,
+            isTaxExempt,
+            isNpcMatched,
+            basePriceZen,
+            totalPriceWithTaxZen,
+            runCount,
+            failConsequence,
+            errorCode,
+            factors);
+    }
+
+    /// <summary>
+    /// Adds or merges a factor entry into <paramref name="factors"/> so each <see cref="CraftingRateFactorKind"/> appears at most once.
+    /// </summary>
+    /// <param name="factors">The factor list.</param>
+    /// <param name="kind">The factor kind.</param>
+    /// <param name="deltaPercent">The contribution in whole percentage points.</param>
+    /// <param name="param">The optional parameter.</param>
+    internal static void UpsertFactor(List<CraftingRateFactor> factors, CraftingRateFactorKind kind, long deltaPercent, uint param = 0)
+    {
+        if (deltaPercent == 0)
+        {
+            return;
+        }
+
+        var index = factors.FindIndex(f => f.Kind == kind);
+        if (index >= 0)
+        {
+            var existing = factors[index];
+            var combinedBp = (short)Math.Clamp(existing.DeltaBasisPoints + (deltaPercent * 100L), short.MinValue, short.MaxValue);
+            var combinedParam = param > 0 ? existing.Param + param : existing.Param;
+            factors[index] = new CraftingRateFactor(kind, combinedBp, combinedParam);
+        }
+        else
+        {
+            factors.Add(new CraftingRateFactor(kind, CraftingRateFactor.PercentToBasisPoints(deltaPercent), param));
+        }
+    }
+
+    /// <summary>
+    /// Maps a <see cref="CraftingResult"/> error into a <see cref="CraftingPreviewErrorCode"/>.
+    /// </summary>
+    /// <param name="result">The crafting result.</param>
+    /// <returns>The preview error code.</returns>
+    internal static CraftingPreviewErrorCode MapCraftingError(CraftingResult result)
+    {
+        return result switch
+        {
+            CraftingResult.LackingMixItems => CraftingPreviewErrorCode.MissingMaterials,
+            CraftingResult.NotEnoughMoney or CraftingResult.NotEnoughMoneyForBloodCastle => CraftingPreviewErrorCode.InsufficientZen,
+            CraftingResult.TooManyItems
+                or CraftingResult.IncorrectMixItems
+                or CraftingResult.IncorrectBloodCastleItems
+                or CraftingResult.InvalidItemLevel => CraftingPreviewErrorCode.InvalidSelection,
+            _ => CraftingPreviewErrorCode.InvalidSelection,
+        };
+    }
+
     /// <summary>
     /// Determines whether a <see cref="MixResult"/> removes the required items.
     /// </summary>
@@ -171,6 +310,139 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
         }
 
         return (byte)Math.Clamp(successRate + bonus, 1, 100);
+    }
+
+    /// <summary>
+    /// Gets the required items and itemized rate factors for the specified storage (or <see cref="Player.TemporaryStorage"/> when <c>null</c>).
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="storageOverride">An optional virtual storage holding staged items.</param>
+    /// <param name="items">The matched required items.</param>
+    /// <param name="successRateByItems">The success rate determined by the items.</param>
+    /// <param name="itemFactors">The itemized factors producing <paramref name="successRateByItems"/>.</param>
+    /// <returns><c>null</c>, if the items match; otherwise, the error.</returns>
+    internal virtual CraftingResult? TryGetRequiredItems(
+        Player player,
+        IStorage? storageOverride,
+        out IList<CraftingRequiredItemLink> items,
+        out byte successRateByItems,
+        out List<CraftingRateFactor> itemFactors)
+    {
+        itemFactors = [];
+        if (storageOverride is not null)
+        {
+            items = [];
+            successRateByItems = 0;
+            return CraftingResult.IncorrectMixItems;
+        }
+
+        var error = this.TryGetRequiredItems(player, out items, out successRateByItems);
+        if (error is null && successRateByItems > 0)
+        {
+            UpsertFactor(itemFactors, CraftingRateFactorKind.RecipeBaseRate, successRateByItems);
+        }
+
+        return error;
+    }
+
+    /// <summary>
+    /// Gets the required items of all runs, and the success rate by the items if there is one run.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="runCount">The number of runs.</param>
+    /// <param name="storageOverride">An optional virtual storage holding staged items.</param>
+    /// <param name="itemFactors">The itemized factors of a single run.</param>
+    /// <returns>The error, required items, and success rate by items.</returns>
+    internal virtual (CraftingResult? Error, IList<CraftingRequiredItemLink> Items, byte SuccessRateByItems) GetRequiredItemsOfRuns(
+        Player player,
+        byte runCount,
+        IStorage? storageOverride,
+        out List<CraftingRateFactor> itemFactors)
+    {
+        if (runCount == 1)
+        {
+            var error = this.TryGetRequiredItems(player, storageOverride, out var items, out var successRateByItems, out itemFactors);
+            return (error, items, successRateByItems);
+        }
+
+        itemFactors = [];
+        return (CraftingResult.IncorrectMixItems, [], 0);
+    }
+
+    /// <summary>
+    /// Gets the success rate and itemized factors of a single run.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="itemsOfRun">The required items of the run.</param>
+    /// <param name="successRateOfAllRuns">The fallback rate returned for all runs.</param>
+    /// <returns>The rate and its itemized factors.</returns>
+    internal virtual (byte Rate, List<CraftingRateFactor> Factors) GetSuccessRateOfRunWithFactors(
+        Player player,
+        IList<CraftingRequiredItemLink> itemsOfRun,
+        byte successRateOfAllRuns)
+    {
+        var rate = this.GetSuccessRateOfRun(player, itemsOfRun, successRateOfAllRuns);
+        var factors = new List<CraftingRateFactor>();
+        if (rate > 0)
+        {
+            UpsertFactor(factors, CraftingRateFactorKind.RecipeBaseRate, rate);
+        }
+
+        return (rate, factors);
+    }
+
+    /// <summary>
+    /// Gets the maximum recipe success rate cap in percent (0 to 100).
+    /// </summary>
+    /// <param name="requiredItems">The matched required items.</param>
+    /// <returns>The maximum recipe success rate cap.</returns>
+    protected virtual byte GetMaximumRecipeSuccessRate(IList<CraftingRequiredItemLink> requiredItems) => 100;
+
+    /// <summary>
+    /// Gets the failure consequence for the primary item of this recipe.
+    /// </summary>
+    /// <param name="requiredItems">The matched required items.</param>
+    /// <param name="protectedByAssemblyTalisman">Whether a Talisman of Chaos Assembly is protecting referenced items.</param>
+    /// <param name="finalSuccessRate">The final success rate in percent.</param>
+    /// <returns>The failure consequence.</returns>
+    protected virtual CraftingFailConsequence GetFailConsequence(
+        IList<CraftingRequiredItemLink> requiredItems,
+        bool protectedByAssemblyTalisman,
+        byte finalSuccessRate)
+    {
+        if (finalSuccessRate >= 100)
+        {
+            return CraftingFailConsequence.NoFail100Pct;
+        }
+
+        if (protectedByAssemblyTalisman)
+        {
+            return CraftingFailConsequence.OnlyMaterialsLost;
+        }
+
+        var referenced = requiredItems.Where(link => link.ItemRequirement.Reference > 0 && link.Items.Any()).ToList();
+        var targets = referenced.Count > 0 ? referenced : requiredItems.Where(link => link.Items.Any()).ToList();
+        if (targets.Any(link => link.ItemRequirement.FailResult == MixResult.LevelLowered))
+        {
+            return CraftingFailConsequence.KeepResetLevel0;
+        }
+
+        if (targets.Any(link => link.ItemRequirement.FailResult is MixResult.ChaosWeaponAndFirstWingsDowngradedRandom or MixResult.ThirdWingsDowngradedRandom))
+        {
+            return CraftingFailConsequence.Downgrade;
+        }
+
+        if (referenced.Count > 0 && referenced.All(link => link.ItemRequirement.FailResult == MixResult.StaysAsIs))
+        {
+            return CraftingFailConsequence.OnlyMaterialsLost;
+        }
+
+        if (targets.Count > 0 && targets.All(link => link.ItemRequirement.FailResult == MixResult.StaysAsIs))
+        {
+            return CraftingFailConsequence.NoFail100Pct;
+        }
+
+        return CraftingFailConsequence.DisappearAll;
     }
 
     /// <summary>
@@ -211,7 +483,7 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
     /// </remarks>
     /// <param name="player">The player.</param>
     /// <param name="itemsOfRun">The required items of the run.</param>
-    /// <param name="successRateOfAllRuns">The success rate which <see cref="GetRequiredItemsOfRuns"/> returned for all runs.</param>
+    /// <param name="successRateOfAllRuns">The success rate which <see cref="GetRequiredItemsOfRuns(Player, byte)"/> returned for all runs.</param>
     /// <returns>The success rate of the run by its items.</returns>
     protected virtual byte GetSuccessRateOfRun(Player player, IList<CraftingRequiredItemLink> itemsOfRun, byte successRateOfAllRuns)
     {
@@ -261,6 +533,95 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
     /// <param name="successRate">The success rate of the combination.</param>
     /// <returns>The created or modified items.</returns>
     protected abstract ValueTask<List<Item>> CreateOrModifyResultItemsAsync(IList<CraftingRequiredItemLink> requiredItems, Player player, byte socketSlot, byte successRate);
+
+    private static byte ComputeBaseSuccessRate(IReadOnlyList<CraftingRateFactor> factors, byte fallback)
+    {
+        var baseBp = 0;
+        var found = false;
+        foreach (var factor in factors)
+        {
+            if (factor.Kind is CraftingRateFactorKind.RecipeBaseRate or CraftingRateFactorKind.ItemValueContribution)
+            {
+                baseBp += factor.DeltaBasisPoints;
+                found = true;
+            }
+        }
+
+        return found ? (byte)Math.Clamp(baseBp / 100, 0, 100) : fallback;
+    }
+
+    private static void AppendPlayerBonusFactors(
+        Player player,
+        byte rawRate,
+        byte finalRate,
+        float totalBonusFloat,
+        List<CraftingRateFactor> factors)
+    {
+        var totalBonus = (int)totalBonusFloat;
+        if (rawRate is 0 or >= 100 || totalBonus == 0)
+        {
+            return;
+        }
+
+        var crywolf = 0f;
+        var global = 0f;
+        var buffOrSeal = 0f;
+        var vipOrAttribute = 0f;
+
+        if (player.Attributes is AttributeSystem attributeSystem
+            && attributeSystem.GetComposableAttribute(Stats.CraftingBonusPercentage) is { } composable)
+        {
+            var globalElements = new HashSet<IElement>(
+                player.GameContext.Configuration.GlobalBaseAttributeValues
+                    .Where(value => value.Definition == Stats.CraftingBonusPercentage)
+                    .Cast<IElement>(),
+                ReferenceEqualityComparer.Instance);
+            var buffElements = new HashSet<IElement>(
+                player.MagicEffectList.GetActiveEffectsSnapshot()
+                    .SelectMany(effect => effect.PowerUpElements)
+                    .Where(powerUp => powerUp.Target == Stats.CraftingBonusPercentage)
+                    .Select(powerUp => powerUp.Element),
+                ReferenceEqualityComparer.Instance);
+
+            foreach (var element in composable.Elements)
+            {
+                if (CrywolfPlugIn.IsCraftingBonusElement(player.GameContext, element))
+                {
+                    crywolf += element.Value;
+                }
+                else if (globalElements.Contains(element))
+                {
+                    global += element.Value;
+                }
+                else if (buffElements.Contains(element))
+                {
+                    buffOrSeal += element.Value;
+                }
+                else
+                {
+                    vipOrAttribute += element.Value;
+                }
+            }
+        }
+
+        var crywolfInt = (int)crywolf;
+        var globalInt = (int)global;
+        var buffInt = (int)buffOrSeal;
+        var otherInt = (int)vipOrAttribute;
+        var residual = totalBonus - (crywolfInt + globalInt + buffInt + otherInt);
+        otherInt += residual;
+
+        UpsertFactor(factors, CraftingRateFactorKind.CrywolfPeaceBenefit, crywolfInt, crywolfInt > 0 ? (uint)crywolfInt : 0);
+        UpsertFactor(factors, CraftingRateFactorKind.ServerGlobalCraftingBonus, globalInt);
+        UpsertFactor(factors, CraftingRateFactorKind.CharacterBuffOrSealBonus, buffInt);
+        UpsertFactor(factors, CraftingRateFactorKind.CharacterVipOrAttributeBonus, otherInt);
+
+        var uncapped = rawRate + totalBonus;
+        if (finalRate != uncapped)
+        {
+            UpsertFactor(factors, CraftingRateFactorKind.FinalClamp, finalRate - uncapped, finalRate);
+        }
+    }
 
     /// <summary>
     /// Removes an option from an item and deletes it.
@@ -350,24 +711,57 @@ public abstract class BaseItemCraftingHandler : IItemCraftingHandler
     /// </returns>
     private (CraftingResult? Error, IList<CraftingRequiredItemLink> Items, IList<CraftingRequiredItemLink>[] ItemsOfRuns, byte[] SuccessRates, int Price) GetRuns(Player player, byte runCount)
     {
-        var (runsError, items, successRate) = this.GetRequiredItemsOfRuns(player, runCount);
-        if (runsError is { } error)
+        var (error, items, itemsOfRuns, rawSuccessRates, price) = this.GetRunsWithBreakdown(player, runCount, null, out _);
+        if (error is not null)
         {
             return (error, items, [], [], 0);
         }
 
+        var bonus = player.Attributes?[Stats.CraftingBonusPercentage] ?? 0;
+        return (null, items, itemsOfRuns, rawSuccessRates.Select(rate => ApplyCraftingBonus(rate, bonus)).ToArray(), price);
+    }
+
+    private (CraftingResult? Error, IList<CraftingRequiredItemLink> Items, IList<CraftingRequiredItemLink>[] ItemsOfRuns, byte[] RawSuccessRates, int Price) GetRunsWithBreakdown(
+        Player player,
+        byte runCount,
+        IStorage? storageOverride,
+        out List<CraftingRateFactor>[] factorsByRun)
+    {
+        var (runsError, items, successRate) = this.GetRequiredItemsOfRuns(player, runCount, storageOverride, out var firstFactors);
+        if (runsError is { } error)
+        {
+            factorsByRun = [];
+            return (error, items, [], [], 0);
+        }
+
         IList<CraftingRequiredItemLink>[] itemsOfRuns = runCount == 1 ? [items] : SplitIntoRuns(items, runCount);
-        byte[] successRates = runCount == 1 ? [successRate] : itemsOfRuns.Select(run => this.GetSuccessRateOfRun(player, run, successRate)).ToArray();
+        byte[] rawSuccessRates;
+        if (runCount == 1)
+        {
+            rawSuccessRates = [successRate];
+            factorsByRun = [firstFactors];
+        }
+        else
+        {
+            rawSuccessRates = new byte[runCount];
+            factorsByRun = new List<CraftingRateFactor>[runCount];
+            for (var i = 0; i < runCount; i++)
+            {
+                var (runRate, runFactors) = this.GetSuccessRateOfRunWithFactors(player, itemsOfRuns[i], successRate);
+                rawSuccessRates[i] = runRate;
+                factorsByRun[i] = runFactors;
+            }
+        }
 
         // The price is based on the success rate of the items, so a bonus doesn't make the crafting more expensive.
-        var price = itemsOfRuns.Select((run, index) => (long)this.GetPrice(successRates[index], run)).Sum();
+        var price = itemsOfRuns.Select((run, index) => (long)this.GetPrice(rawSuccessRates[index], run)).Sum();
         if (price > int.MaxValue)
         {
+            factorsByRun = [];
             return (CraftingResult.NotEnoughMoney, items, [], [], 0);
         }
 
-        var bonus = player.Attributes?[Stats.CraftingBonusPercentage] ?? 0;
-        return (null, items, itemsOfRuns, successRates.Select(rate => ApplyCraftingBonus(rate, bonus)).ToArray(), (int)price);
+        return (null, items, itemsOfRuns, rawSuccessRates, (int)price);
     }
 
     /// <summary>

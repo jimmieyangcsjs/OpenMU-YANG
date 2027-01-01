@@ -35,13 +35,8 @@ public class GuardianOptionCrafting : SimpleItemCraftingHandler
     protected override bool ChecksOnlyItsSettings => false;
 
     /// <inheritdoc />
-    public override CraftingResult? TryGetRequiredItems(Player player, out IList<CraftingRequiredItemLink> items, out byte successRateByItems)
+    protected override CraftingResult? ValidateMatchedItems(Player player, IList<CraftingRequiredItemLink> items)
     {
-        if (base.TryGetRequiredItems(player, out items, out successRateByItems) is { } error)
-        {
-            return error;
-        }
-
         if (items.Where(i => i.ItemRequirement.Reference == ItemReference).Sum(i => i.Items.Count()) > 1)
         {
             return CraftingResult.TooManyItems;
