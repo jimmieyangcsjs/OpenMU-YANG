@@ -33,6 +33,7 @@ public class PetDurabilityPlugIn : IAttackableGotHitPlugIn
     {
         if (attackable is not Player player
             || player.Inventory?.GetItem(InventoryConstants.PetSlot) is not { Durability: > 0.0 } pet
+            || pet.IsGoldenFenrir()
             || !ItemWear.IsWearRelevant(hitInfo))
         {
             return;

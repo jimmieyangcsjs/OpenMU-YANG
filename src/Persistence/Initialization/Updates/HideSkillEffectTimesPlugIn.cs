@@ -62,7 +62,8 @@ public class HideSkillEffectTimesPlugIn : UpdatePlugInBase
     protected override ValueTask ApplyAsync(IContext context, GameConfiguration gameConfiguration)
     {
         // Both defense reductions have the number which the client knows, the one of the Fire Slash effect.
-        foreach (var effect in gameConfiguration.MagicEffects.Where(e => e.Number is (short)MagicEffectNumber.DefenseReduction or (short)MagicEffectNumber.InfiniteArrow))
+        // Infinite Arrow keeps SendDuration = true so clients can show its countdown and refresh before expiry.
+        foreach (var effect in gameConfiguration.MagicEffects.Where(e => e.Number == (short)MagicEffectNumber.DefenseReduction))
         {
             effect.SendDuration = false;
         }

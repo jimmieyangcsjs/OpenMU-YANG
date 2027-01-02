@@ -261,9 +261,9 @@ internal class Weapons : InitializerBase
         this.CreateWeapon(5, 18, 0, 0, 1, 4, true, LocalizedString.FromResource(() => ItemNames.DemonicStick), 100, 46, 48, 30, 91, 92, 0, 54, 15, 0, 0, CharacterClasses.BloodySummonerAndDimensionMaster);
         this.CreateWeapon(5, 19, 0, 0, 1, 4, true, LocalizedString.FromResource(() => ItemNames.StormBlitzStick), 110, 51, 53, 30, 95, 110, 380, 64, 15, 0, 0, CharacterClasses.BloodySummonerAndDimensionMaster);
         this.CreateWeapon(5, 20, 0, 0, 1, 4, true, LocalizedString.FromResource(() => ItemNames.EternalWingStick), 147, 66, 74, 30, 100, 106, 380, 57, 13, 0, 0, CharacterClasses.BloodySummonerAndDimensionMaster);
-        this.CreateWeapon(5, 21, 1, 223, 1, 2, true, LocalizedString.FromResource(() => ItemNames.BookOfSahamutt), 52, 0, 0, 25, 60, 46, 0, 0, 20, 135, 0, CharacterClasses.AllSummoners);
-        this.CreateWeapon(5, 22, 1, 224, 1, 2, true, LocalizedString.FromResource(() => ItemNames.BookOfNeil), 59, 0, 0, 25, 65, 59, 0, 0, 25, 168, 0, CharacterClasses.AllSummoners);
-        this.CreateWeapon(5, 23, 1, 225, 1, 2, true, LocalizedString.FromResource(() => ItemNames.BookOfLagle), 65, 0, 0, 25, 50, 72, 0, 0, 30, 201, 0, CharacterClasses.AllSummoners);
+        this.CreateWeapon(5, 21, 1, 223, 1, 2, true, LocalizedString.FromResource(() => ItemNames.BookOfSahamutt), 52, 0, 0, 53, 60, 46, 0, 0, 20, 135, 0, CharacterClasses.AllSummoners);
+        this.CreateWeapon(5, 22, 1, 224, 1, 2, true, LocalizedString.FromResource(() => ItemNames.BookOfNeil), 59, 0, 0, 53, 65, 59, 0, 0, 25, 168, 0, CharacterClasses.AllSummoners);
+        this.CreateWeapon(5, 23, 1, 225, 1, 2, true, LocalizedString.FromResource(() => ItemNames.BookOfLagle), 65, 0, 0, 53, 50, 72, 0, 0, 30, 201, 0, CharacterClasses.AllSummoners);
         this.CreateWeapon(5, 30, 0, 0, 1, 4, true, LocalizedString.FromResource(() => ItemNames.DeadlyStaff), 138, 57, 59, 30, 91, 126, 380, 47, 18, 0, 0, CharacterClasses.AllMGs);
         this.CreateWeapon(5, 31, 0, 0, 1, 4, true, LocalizedString.FromResource(() => ItemNames.ImperialStaff), 137, 57, 61, 30, 182, 124, 380, 48, 14, 0, 0, CharacterClasses.SoulMasterAndGrandMaster);
         this.CreateWeapon(5, 33, 0, 0, 1, 4, false, LocalizedString.FromResource(() => ItemNames.ChromaticStaff), 147, 55, 57, 30, 78, 124, 0, 50, 12, 0, 0, CharacterClasses.SoulMasterAndGrandMaster | CharacterClasses.AllMGs);

@@ -120,6 +120,18 @@ public static class ItemExtensions
     }
 
     /// <summary>
+    /// Determines whether this instance is a Golden Fenrir (<c>13:37</c> carrying <see cref="ItemOptionTypes.GoldFenrir"/>).
+    /// </summary>
+    /// <param name="item">The item.</param>
+    /// <returns><c>true</c> if the item is a Golden Fenrir; otherwise, <c>false</c>.</returns>
+    public static bool IsGoldenFenrir(this Item item)
+    {
+        return item.Definition is { } definition
+               && new ItemIdentifier(definition.Number, definition.Group) == ItemConstants.Fenrir
+               && item.ItemOptions.Any(link => link.ItemOption?.OptionType?.Id == ItemOptionTypes.GoldFenrir.Id);
+    }
+
+    /// <summary>
     /// Determines whether this item is a defensive item (armor or shield).
     /// </summary>
     /// <param name="item">The item.</param>

@@ -9749,5 +9749,11 @@ namespace MUnique.OpenMU.GameLogic.Properties {
 
         /// <summary>Gets the localized ImperialGuardianContextFactoryPlugIn_Description text.</summary>
         public static string ImperialGuardianContextFactoryPlugIn_Description => ResourceManager.GetString("ImperialGuardianContextFactoryPlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized InventoryUsedItemIdentifier_RequiredOptionTypeId_Name text.</summary>
+        public static string InventoryUsedItemIdentifier_RequiredOptionTypeId_Name => ResourceManager.GetString("InventoryUsedItemIdentifier_RequiredOptionTypeId_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized InventoryUsedItemIdentifier_RequiredOptionTypeId_Description text.</summary>
+        public static string InventoryUsedItemIdentifier_RequiredOptionTypeId_Description => ResourceManager.GetString("InventoryUsedItemIdentifier_RequiredOptionTypeId_Description", resourceCulture)!;
     }
 }

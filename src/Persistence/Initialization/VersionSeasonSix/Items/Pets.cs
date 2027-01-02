@@ -415,10 +415,17 @@ public class Pets : InitializerBase
         fenrirOptionDefinition.PossibleOptions.Add(this.CreateOption(ItemOptionTypes.BlackFenrir, 1, Stats.AttackDamageIncrease, 1.1f, AggregateType.Multiplicate, ItemOptionDefinitionNumbers.Fenrir));
         fenrirOptionDefinition.PossibleOptions.Add(this.CreateOption(ItemOptionTypes.BlueFenrir, 2, Stats.DamageReceiveDecrement, 0.90f, AggregateType.Multiplicate, ItemOptionDefinitionNumbers.Fenrir));
 
-        fenrirOptionDefinition.PossibleOptions.Add(this.CreateRelatedPetOption(ItemOptionTypes.GoldFenrir, 4, Stats.MaximumHealth, AggregateType.AddFinal, ItemOptionDefinitionNumbers.Fenrir, 0, (Stats.TotalLevel, 0.5f)));
-        fenrirOptionDefinition.PossibleOptions.Add(this.CreateRelatedPetOption(ItemOptionTypes.GoldFenrir, 4, Stats.MaximumMana, AggregateType.AddFinal, ItemOptionDefinitionNumbers.Fenrir, 0, (Stats.TotalLevel, 0.5f)));
-        fenrirOptionDefinition.PossibleOptions.Add(this.CreateRelatedPetOption(ItemOptionTypes.GoldFenrir, 4, Stats.PhysicalBaseDmg, AggregateType.AddFinal, ItemOptionDefinitionNumbers.Fenrir, 0, (Stats.TotalLevel, 1f / 12f)));
-        fenrirOptionDefinition.PossibleOptions.Add(this.CreateRelatedPetOption(ItemOptionTypes.GoldFenrir, 4, Stats.WizardryBaseDmg, AggregateType.AddRaw, ItemOptionDefinitionNumbers.Fenrir, 0, (Stats.TotalLevel, 1f / 25f)));
+        // Keep subNumber = 0 on the 4 original GoldFenrir options to preserve their GUIDs for existing database ItemOptionLinks;
+        // use subNumber = 4 on the 5 new GoldFenrir options so AttackDamageIncrease/DamageReceiveDecrement do not collide with Black/Blue Fenrir.
+        fenrirOptionDefinition.PossibleOptions.Add(this.CreateOption(ItemOptionTypes.GoldFenrir, 4, Stats.AttackDamageIncrease, 1.15f, AggregateType.Multiplicate, ItemOptionDefinitionNumbers.Fenrir, subNumber: 4));
+        fenrirOptionDefinition.PossibleOptions.Add(this.CreateOption(ItemOptionTypes.GoldFenrir, 4, Stats.DamageReceiveDecrement, 0.85f, AggregateType.Multiplicate, ItemOptionDefinitionNumbers.Fenrir, subNumber: 4));
+        fenrirOptionDefinition.PossibleOptions.Add(this.CreateOption(ItemOptionTypes.GoldFenrir, 4, Stats.DefenseIgnoreChance, 0.05f, AggregateType.AddRaw, ItemOptionDefinitionNumbers.Fenrir, subNumber: 4));
+        fenrirOptionDefinition.PossibleOptions.Add(this.CreateOption(ItemOptionTypes.GoldFenrir, 4, Stats.AttackSpeedAny, 10f, AggregateType.AddRaw, ItemOptionDefinitionNumbers.Fenrir, subNumber: 4));
+        fenrirOptionDefinition.PossibleOptions.Add(this.CreateRelatedPetOption(ItemOptionTypes.GoldFenrir, 4, Stats.MaximumHealth, AggregateType.AddFinal, ItemOptionDefinitionNumbers.Fenrir, 0, subNumber: 0, (Stats.TotalLevel, 1.5f)));
+        fenrirOptionDefinition.PossibleOptions.Add(this.CreateRelatedPetOption(ItemOptionTypes.GoldFenrir, 4, Stats.MaximumMana, AggregateType.AddFinal, ItemOptionDefinitionNumbers.Fenrir, 0, subNumber: 0, (Stats.TotalLevel, 1.5f)));
+        fenrirOptionDefinition.PossibleOptions.Add(this.CreateRelatedPetOption(ItemOptionTypes.GoldFenrir, 4, Stats.PhysicalBaseDmg, AggregateType.AddFinal, ItemOptionDefinitionNumbers.Fenrir, 0, subNumber: 0, (Stats.TotalLevel, 1f / 5f)));
+        fenrirOptionDefinition.PossibleOptions.Add(this.CreateRelatedPetOption(ItemOptionTypes.GoldFenrir, 4, Stats.WizardryBaseDmg, AggregateType.AddRaw, ItemOptionDefinitionNumbers.Fenrir, 0, subNumber: 0, (Stats.TotalLevel, 1f / 5f)));
+        fenrirOptionDefinition.PossibleOptions.Add(this.CreateRelatedPetOption(ItemOptionTypes.GoldFenrir, 4, Stats.CurseBaseDmg, AggregateType.AddRaw, ItemOptionDefinitionNumbers.Fenrir, 0, subNumber: 4, (Stats.TotalLevel, 1f / 5f)));
 
         fenrir.PossibleItemOptions.Add(fenrirOptionDefinition);
         this.AddFenrirMovementSpeedCombinationBonuses();
@@ -462,10 +469,18 @@ public class Pets : InitializerBase
         return requirement;
     }
 
-    private IncreasableItemOption CreateOption(ItemOptionType optionType, int number, AttributeDefinition attributeDefinition, float value, AggregateType aggregateType, short optionNumber)
+    private IncreasableItemOption CreateOption(ItemOptionType optionType, int number, AttributeDefinition attributeDefinition, float value, AggregateType aggregateType, short optionNumber, byte subNumber = 0)
     {
         var itemOption = this.Context.CreateNew<IncreasableItemOption>();
-        itemOption.SetGuid(optionNumber, attributeDefinition.Id.ExtractFirstTwoBytes());
+        if (subNumber == 0)
+        {
+            itemOption.SetGuid(optionNumber, attributeDefinition.Id.ExtractFirstTwoBytes());
+        }
+        else
+        {
+            itemOption.SetGuid(optionNumber, attributeDefinition.Id.ExtractFirstTwoBytes(), subNumber);
+        }
+
         itemOption.OptionType = this.GameConfiguration.ItemOptionTypes.First(t => t == optionType);
         itemOption.Number = number;
         itemOption.PowerUpDefinition = this.CreatePowerUpDefinition(attributeDefinition, value, aggregateType);
@@ -474,8 +489,21 @@ public class Pets : InitializerBase
 
     private IncreasableItemOption CreateRelatedPetOption(ItemOptionType optionType, int number, AttributeDefinition targetAttribute, AggregateType aggregateType, short optionNumber, float baseValue = 0, params (AttributeDefinition SourceAttribute, float Multiplier)[] relatedAttributes)
     {
+        return this.CreateRelatedPetOption(optionType, number, targetAttribute, aggregateType, optionNumber, baseValue, 0, relatedAttributes);
+    }
+
+    private IncreasableItemOption CreateRelatedPetOption(ItemOptionType optionType, int number, AttributeDefinition targetAttribute, AggregateType aggregateType, short optionNumber, float baseValue, byte subNumber, params (AttributeDefinition SourceAttribute, float Multiplier)[] relatedAttributes)
+    {
         var itemOption = this.Context.CreateNew<IncreasableItemOption>();
-        itemOption.SetGuid(optionNumber, targetAttribute.Id.ExtractFirstTwoBytes());
+        if (subNumber == 0)
+        {
+            itemOption.SetGuid(optionNumber, targetAttribute.Id.ExtractFirstTwoBytes());
+        }
+        else
+        {
+            itemOption.SetGuid(optionNumber, targetAttribute.Id.ExtractFirstTwoBytes(), subNumber);
+        }
+
         itemOption.OptionType = this.GameConfiguration.ItemOptionTypes.First(t => t == optionType);
         itemOption.Number = number;
         itemOption.PowerUpDefinition = this.Context.CreateNew<PowerUpDefinition>();

@@ -2981,5 +2981,23 @@ namespace MUnique.OpenMU.Persistence.Initialization.Properties {
 
         /// <summary>Gets the localized StackableJewelsUpdatePlugInBase_Description text.</summary>
         public static string StackableJewelsUpdatePlugInBase_Description => ResourceManager.GetString("StackableJewelsUpdatePlugInBase_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized EnableInfinityArrowSendDurationUpdatePlugIn_Name text.</summary>
+        public static string EnableInfinityArrowSendDurationUpdatePlugIn_Name => ResourceManager.GetString("EnableInfinityArrowSendDurationUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized EnableInfinityArrowSendDurationUpdatePlugIn_Description text.</summary>
+        public static string EnableInfinityArrowSendDurationUpdatePlugIn_Description => ResourceManager.GetString("EnableInfinityArrowSendDurationUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BuffGoldenFenrirUpdatePlugIn_Name text.</summary>
+        public static string BuffGoldenFenrirUpdatePlugIn_Name => ResourceManager.GetString("BuffGoldenFenrirUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BuffGoldenFenrirUpdatePlugIn_Description text.</summary>
+        public static string BuffGoldenFenrirUpdatePlugIn_Description => ResourceManager.GetString("BuffGoldenFenrirUpdatePlugIn_Description", resourceCulture)!;
+
+        /// <summary>Gets the localized BuffSummonerBooksAttackSpeedUpdatePlugIn_Name text.</summary>
+        public static string BuffSummonerBooksAttackSpeedUpdatePlugIn_Name => ResourceManager.GetString("BuffSummonerBooksAttackSpeedUpdatePlugIn_Name", resourceCulture)!;
+
+        /// <summary>Gets the localized BuffSummonerBooksAttackSpeedUpdatePlugIn_Description text.</summary>
+        public static string BuffSummonerBooksAttackSpeedUpdatePlugIn_Description => ResourceManager.GetString("BuffSummonerBooksAttackSpeedUpdatePlugIn_Description", resourceCulture)!;
     }
 }

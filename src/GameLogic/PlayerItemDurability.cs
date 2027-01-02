@@ -73,6 +73,12 @@ internal sealed class PlayerItemDurability
     /// <returns>A task representing the asynchronous operation.</returns>
     public async ValueTask DecreaseItemDurabilityAsync(Item item, double decrement)
     {
+        if (item.IsGoldenFenrir())
+        {
+            // Golden Fenrir is immune to combat durability decay so its 254/255 in-inventory toggle state is never corrupted.
+            return;
+        }
+
         if (this._player.Attributes?[Stats.ItemDurabilityProtection] > 0
             && item.ItemSlot != InventoryConstants.PetSlot
             && !item.IsTrainablePet())

@@ -57,13 +57,24 @@ public class InventoryItemUseConfiguration
     public byte NotInUseDurability { get; set; } = DefaultNotInUseDurability;
 
     /// <summary>
-    /// Determines whether the item definition belongs to an item which is used inside the inventory.
+    /// Determines whether the item definition belongs to an item which is used inside the inventory without an option-type restriction.
     /// </summary>
     /// <param name="definition">The item definition.</param>
     /// <returns><c>true</c>, if items of this definition are used inside the inventory; otherwise, <c>false</c>.</returns>
     public bool Contains(ItemDefinition definition)
     {
-        return this.Items.Any(id => id.Group == definition.Group && id.Number == definition.Number);
+        return this.Items.Any(id => id.Group == definition.Group && id.Number == definition.Number && id.RequiredOptionTypeId is null);
+    }
+
+    /// <summary>
+    /// Determines whether the item instance matches an entry configured for use inside the inventory,
+    /// including any <see cref="InventoryUsedItemIdentifier.RequiredOptionTypeId"/> check.
+    /// </summary>
+    /// <param name="item">The item instance.</param>
+    /// <returns><c>true</c>, if the item can be used inside the inventory; otherwise, <c>false</c>.</returns>
+    public bool Contains(Item item)
+    {
+        return this.FindMatch(item) is not null;
     }
 
     /// <summary>
@@ -84,11 +95,55 @@ public class InventoryItemUseConfiguration
         return group != 0 && group == this.GetExclusiveGroup(otherDefinition);
     }
 
+    /// <summary>
+    /// Determines whether the two item instances exclude each other, so that only one of them can be active
+    /// (in inventory or equipped) at the same time.
+    /// </summary>
+    /// <param name="item">The item.</param>
+    /// <param name="otherItem">The other item.</param>
+    /// <returns><c>true</c>, if only one of the items can be active at the same time; otherwise, <c>false</c>.</returns>
+    public bool AreExclusive(Item item, Item otherItem)
+    {
+        if (this.FindMatch(item) is not { } match || this.FindMatch(otherItem) is not { } otherMatch)
+        {
+            return false;
+        }
+
+        if (match.Group == otherMatch.Group
+            && match.Number == otherMatch.Number
+            && match.RequiredOptionTypeId == otherMatch.RequiredOptionTypeId)
+        {
+            return true;
+        }
+
+        return match.ExclusiveGroup != 0 && match.ExclusiveGroup == otherMatch.ExclusiveGroup;
+    }
+
+    /// <summary>
+    /// Finds the configured entry matching <paramref name="item"/>, or <c>null</c> if none matches.
+    /// </summary>
+    /// <param name="item">The item instance.</param>
+    /// <returns>The matching <see cref="InventoryUsedItemIdentifier"/>, or <c>null</c>.</returns>
+    public InventoryUsedItemIdentifier? FindMatch(Item item)
+    {
+        if (item.Definition is not { } definition)
+        {
+            return null;
+        }
+
+        return this.Items.FirstOrDefault(id =>
+            id.Group == definition.Group
+            && id.Number == definition.Number
+            && (id.RequiredOptionTypeId is null
+                || item.ItemOptions.Any(option => option.ItemOption?.OptionType?.Id == id.RequiredOptionTypeId)));
+    }
+
     private static ICollection<InventoryUsedItemIdentifier> CreateDefaultItems()
     {
         const byte figurines = 1;
         const byte oakCharms = 2;
         const byte mapleCharms = 3;
+        const byte goldFenrir = 4;
         return
         [
             CreateItem(128, figurines), // Hawk Figurine
@@ -98,6 +153,13 @@ public class InventoryItemUseConfiguration
             CreateItem(132, oakCharms), // Golden Oak Charm
             CreateItem(133, mapleCharms), // Golden Maple Charm
             CreateItem(134, 0), // Worn Horseshoe
+            new InventoryUsedItemIdentifier
+            {
+                Group = ItemConstants.Fenrir.Group,
+                Number = ItemConstants.Fenrir.Number ?? 37,
+                ExclusiveGroup = goldFenrir,
+                RequiredOptionTypeId = ItemOptionTypes.GoldFenrir.Id,
+            },
         ];
 
         static InventoryUsedItemIdentifier CreateItem(short number, byte exclusiveGroup)
@@ -108,6 +170,6 @@ public class InventoryItemUseConfiguration
 
     private byte GetExclusiveGroup(ItemDefinition definition)
     {
-        return this.Items.FirstOrDefault(id => id.Group == definition.Group && id.Number == definition.Number)?.ExclusiveGroup ?? 0;
+        return this.Items.FirstOrDefault(id => id.Group == definition.Group && id.Number == definition.Number && id.RequiredOptionTypeId is null)?.ExclusiveGroup ?? 0;
     }
 }

@@ -18,8 +18,8 @@ internal class HideSkillEffectTimesTest
     private const short JackOLanternBlessingsNumber = 35;
 
     /// <summary>
-    /// The update switches off the time of Infinite Arrow and both defense reductions, which have the number of the Fire Slash effect,
-    /// and keeps the time of the other effects, e.g. of consumed items; applying it a second time changes nothing.
+    /// The update switches off the time of both defense reductions, which have the number of the Fire Slash effect,
+    /// and keeps the time of Infinite Arrow and other effects, e.g. of consumed items; applying it a second time changes nothing.
     /// </summary>
     [Test]
     public async Task UpdateHidesTheTimeOfTheSkillEffectsAsync()
@@ -40,7 +40,7 @@ internal class HideSkillEffectTimesTest
         {
             Assert.That(fireSlash.SendDuration, Is.False);
             Assert.That(beastUppercut.SendDuration, Is.False);
-            Assert.That(infiniteArrow.SendDuration, Is.False);
+            Assert.That(infiniteArrow.SendDuration, Is.True);
             Assert.That(jackOLanternBlessings.SendDuration, Is.True);
             Assert.That(gameConfiguration.MagicEffects, Has.Count.EqualTo(4));
         });

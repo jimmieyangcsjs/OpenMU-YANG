@@ -3484,4 +3484,10 @@
   <data name="InitialItem_Duration_Description" xml:space="preserve">
     <value>自角色创建起算的物品可用时长。0 表示永久有效。限时物品不可交易或存入仓库，过期后保留在背包中但失效。</value>
   </data>
+  <data name="InventoryUsedItemIdentifier_RequiredOptionTypeId_Name" xml:space="preserve">
+    <value>必需属性类型</value>
+  </data>
+  <data name="InventoryUsedItemIdentifier_RequiredOptionTypeId_Description" xml:space="preserve">
+    <value>物品实例必须携带的可选属性类型 GUID（例如黄金炎狼兽），才允许在背包内启用。留空表示匹配该分组和编号下的任意物品。</value>
+  </data>
 </root>

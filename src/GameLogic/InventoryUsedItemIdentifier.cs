@@ -30,9 +30,19 @@ public class InventoryUsedItemIdentifier
     [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.InventoryUsedItemIdentifier_ExclusiveGroup_Name), Description = nameof(PlugInResources.InventoryUsedItemIdentifier_ExclusiveGroup_Description))]
     public byte ExclusiveGroup { get; set; }
 
+    /// <summary>
+    /// Gets or sets the optional required <see cref="DataModel.Configuration.Items.ItemOptionType.Id"/>
+    /// that an item instance must carry to be usable inside the inventory.
+    /// When <c>null</c>, any item matching <see cref="Group"/> and <see cref="Number"/> is eligible.
+    /// </summary>
+    [Display(ResourceType = typeof(PlugInResources), Name = nameof(PlugInResources.InventoryUsedItemIdentifier_RequiredOptionTypeId_Name), Description = nameof(PlugInResources.InventoryUsedItemIdentifier_RequiredOptionTypeId_Description))]
+    public Guid? RequiredOptionTypeId { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {
-        return $"{this.Group}/{this.Number}";
+        return this.RequiredOptionTypeId is { } optionTypeId
+            ? $"{this.Group}/{this.Number} ({optionTypeId})"
+            : $"{this.Group}/{this.Number}";
     }
 }

@@ -46,9 +46,9 @@ public static class InventoryUsedItemExtensions
     /// <returns>The configuration, if the item is used inside the inventory; otherwise, <c>null</c>.</returns>
     internal static InventoryItemUseConfiguration? GetInventoryItemUseConfiguration(this Item item, IGameContext gameContext)
     {
-        if (item.Definition is { } definition
+        if (item.Definition is not null
             && InventoryItemUseFeaturePlugIn.GetActiveConfiguration(gameContext) is { } configuration
-            && configuration.Contains(definition))
+            && configuration.Contains(item))
         {
             return configuration;
         }

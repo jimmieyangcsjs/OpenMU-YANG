@@ -545,4 +545,22 @@
   <data name="StackableJewelsUpdatePlugInBase_Description" xml:space="preserve">
     <value>Sets the maximum durability (stack size) of the core jewels (and crafting talismans in Season 6) to 255 and enables per-piece price scaling on the jewel price definitions.</value>
   </data>
+  <data name="EnableInfinityArrowSendDurationUpdatePlugIn_Name" xml:space="preserve">
+    <value>Send Infinity Arrow buff duration</value>
+  </data>
+  <data name="EnableInfinityArrowSendDurationUpdatePlugIn_Description" xml:space="preserve">
+    <value>Enables sending the remaining duration of the Elf Infinity Arrow skill effect so clients display its countdown and MU Helper can refresh it before expiry.</value>
+  </data>
+  <data name="BuffGoldenFenrirUpdatePlugIn_Name" xml:space="preserve">
+    <value>Buff Golden Fenrir and enable in-inventory activation</value>
+  </data>
+  <data name="BuffGoldenFenrirUpdatePlugIn_Description" xml:space="preserve">
+    <value>Updates Golden Fenrir options (+15% damage, -15% damage received, +5% ignore defense, +10 attack/magic speed, +1.5*TotalLevel HP/MP, +TotalLevel/5 Phys/Wiz/Curse base damage) and adds Golden Fenrir to custom inventory item use configurations.</value>
+  </data>
+  <data name="BuffSummonerBooksAttackSpeedUpdatePlugIn_Name" xml:space="preserve">
+    <value>Buff Summoner offhand books attack speed</value>
+  </data>
+  <data name="BuffSummonerBooksAttackSpeedUpdatePlugIn_Description" xml:space="preserve">
+    <value>Increases the base weapon attack speed of Book of Sahamutt (5:21), Book of Neil (5:22), and Book of Lagle (5:23) from 25 to 53 (+14 net dual-wield attack and magic speed).</value>
+  </data>
 </root>

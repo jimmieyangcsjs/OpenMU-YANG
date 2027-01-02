@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.GameLogic;
 
 using MUnique.OpenMU.DataModel;
 using MUnique.OpenMU.GameLogic.Attributes;
+using MUnique.OpenMU.GameLogic.Views.Inventory;
 using MUnique.OpenMU.GameLogic.Views.World;
 using MUnique.OpenMU.GameLogic.WaitingItems;
 using MUnique.OpenMU.PlugIns;
@@ -149,6 +150,7 @@ public class InventoryStorage : Storage, IInventoryStorage
             var isEquippedItem = this.IsWearingSlot(slot);
             if (isEquippedItem)
             {
+                await this.DeactivateConflictingInventoryItemsAsync(convertedItem ?? item).ConfigureAwait(false);
                 await this.RaiseEquippedItemsChangedAsync(convertedItem ?? item, true).ConfigureAwait(false);
             }
             else
@@ -263,9 +265,9 @@ public class InventoryStorage : Storage, IInventoryStorage
         }
 
         if ((int)item.Durability != configuration.InUseDurability
-            || this.Items.Any(other => other != item && other.Definition is { } otherDefinition && configuration.AreExclusive(item.Definition!, otherDefinition) && other.IsInUseInsideInventory(this._gameContext)))
+            || this.HasActiveExclusiveItem(item, configuration))
         {
-            // A new item starts without being used, and only one item of the same kind or exclusive group can be used at the same time.
+            // A new item starts without being used, and only one item of the same kind or exclusive group can be active at the same time.
             item.Durability = configuration.NotInUseDurability;
         }
 
@@ -292,6 +294,56 @@ public class InventoryStorage : Storage, IInventoryStorage
         }
 
         this._player.Attributes?.RemoveInventoryUsedItemPowerUps(item);
+    }
+
+    private bool HasActiveExclusiveItem(Item item, InventoryItemUseConfiguration configuration)
+    {
+        return this.Items.Any(other =>
+            other != item
+            && configuration.AreExclusive(item, other)
+            && (other.IsInUseInsideInventory(this._gameContext) || this.IsWearingSlot(other.ItemSlot)));
+    }
+
+    /// <summary>
+    /// Deactivates any inventory-used items which are mutually exclusive with a newly equipped item
+    /// (for example, equipping a Golden Fenrir into the pet slot deactivates any Golden Fenrir active in inventory).
+    /// </summary>
+    /// <param name="equippedItem">The newly equipped item.</param>
+    private async ValueTask DeactivateConflictingInventoryItemsAsync(Item equippedItem)
+    {
+        if (this._player.Attributes is not { } attributes
+            || equippedItem.GetInventoryItemUseConfiguration(this._gameContext) is not { } configuration)
+        {
+            return;
+        }
+
+        if ((int)equippedItem.Durability == configuration.InUseDurability)
+        {
+            equippedItem.Durability = configuration.NotInUseDurability;
+        }
+
+        var conflictingItems = this.Items.Where(other =>
+            other != equippedItem
+            && other.IsInUseInsideInventory(this._gameContext)
+            && configuration.AreExclusive(equippedItem, other)).ToList();
+        if (conflictingItems.Count == 0)
+        {
+            return;
+        }
+
+        using (await this._powerUpLock.LockAsync().ConfigureAwait(false))
+        {
+            foreach (var other in conflictingItems)
+            {
+                other.Durability = configuration.NotInUseDurability;
+                attributes.RemoveInventoryUsedItemPowerUps(other);
+            }
+        }
+
+        foreach (var other in conflictingItems)
+        {
+            await this._player.InvokeViewPlugInAsync<IInventoryItemUseChangedPlugIn>(p => p.InventoryItemUseChangedAsync(other)).ConfigureAwait(false);
+        }
     }
 
     private bool IsWearingSlot(int slot)
@@ -356,13 +408,25 @@ public class InventoryStorage : Storage, IInventoryStorage
 
         if (this._gameContext?.ItemPowerUpFactory is { } factory)
         {
-            foreach (var item in this.EquippedItems)
+            var equippedItems = this.EquippedItems.ToList();
+            foreach (var item in equippedItems)
             {
                 this._player.Attributes.ItemPowerUps.Add(item, factory.GetPowerUps(item, this._player.Attributes).ToList());
             }
 
+            var activatedInventoryItems = new List<Item>();
             foreach (var item in this.Items.Where(item => item.IsInUseInsideInventory(this._gameContext)))
             {
+                var configuration = item.GetInventoryItemUseConfiguration(this._gameContext);
+                if (configuration is not null
+                    && (equippedItems.Any(equipped => equipped != item && configuration.AreExclusive(item, equipped))
+                        || activatedInventoryItems.Any(active => configuration.AreExclusive(item, active))))
+                {
+                    item.Durability = configuration.NotInUseDurability;
+                    continue;
+                }
+
+                activatedInventoryItems.Add(item);
                 this._player.Attributes.ItemPowerUps.Add(item, factory.GetPowerUps(item, this._player.Attributes, true).ToList());
             }
 

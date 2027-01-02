@@ -16,6 +16,13 @@ using MUnique.OpenMU.Persistence;
 /// </summary>
 public class ItemPowerUpFactory : IItemPowerUpFactory
 {
+    private static readonly HashSet<AttributeDefinition> EquippedOnlyMountAttributes =
+    [
+        Stats.CanFly,
+        Stats.MovementSpeed,
+        Stats.MovementSpeedUnderwater,
+    ];
+
     private static readonly HashSet<AttributeDefinition> DurabilityAffectedItemAttributes =
     [
         Stats.DefenseBase,
@@ -70,6 +77,12 @@ public class ItemPowerUpFactory : IItemPowerUpFactory
         AttributeDefinition? targetAttribute = null;
         foreach (var attribute in item.Definition.BasePowerUpAttributes)
         {
+            if (isInUseInsideInventory && attribute.TargetAttribute is not null && EquippedOnlyMountAttributes.Contains(attribute.TargetAttribute))
+            {
+                // Riding movement speed and flight only apply while mounted in the pet slot, not while activated inside the inventory.
+                continue;
+            }
+
             if (isRightWieldWeapon)
             {
                 if (attribute.TargetAttribute == Stats.StaffRise)
@@ -269,12 +282,27 @@ public class ItemPowerUpFactory : IItemPowerUpFactory
             yield break;
         }
 
+        var configuredGoldFenrirOptions = options.Any(link => link.ItemOption?.OptionType?.Id == ItemOptionTypes.GoldFenrir.Id)
+            ? item.Definition?.PossibleItemOptions
+                .SelectMany(optionDef => optionDef.PossibleOptions)
+                .Where(option => option.OptionType?.Id == ItemOptionTypes.GoldFenrir.Id)
+                .ToList()
+            : null;
+        var useConfiguredGoldFenrirOptions = configuredGoldFenrirOptions is { Count: > 0 };
+
         foreach (var optionLink in options)
         {
             var option = optionLink.ItemOption;
             if (option is null)
             {
                 this._logger.LogWarning("Item {item} (id {itemId}) has ItemOptionLink ({optionLinkId}) without option.", item, item.GetId(), optionLink.GetId());
+                continue;
+            }
+
+            if (useConfiguredGoldFenrirOptions && option.OptionType?.Id == ItemOptionTypes.GoldFenrir.Id)
+            {
+                // Gold Fenrir options are resolved from the item definition below so pre-existing database items
+                // with older ItemOptionLink subsets automatically receive the full configured Golden Fenrir option set.
                 continue;
             }
 
@@ -340,6 +368,22 @@ public class ItemPowerUpFactory : IItemPowerUpFactory
             foreach (var wrapper in PowerUpWrapper.CreateByPowerUpDefinition(powerUp, attributeHolder, aggregateType, durabilityFactor))
             {
                 yield return wrapper;
+            }
+        }
+
+        if (useConfiguredGoldFenrirOptions)
+        {
+            foreach (var goldOption in configuredGoldFenrirOptions!)
+            {
+                if (goldOption.PowerUpDefinition?.Boost is null)
+                {
+                    continue;
+                }
+
+                foreach (var wrapper in PowerUpWrapper.CreateByPowerUpDefinition(goldOption.PowerUpDefinition, attributeHolder))
+                {
+                    yield return wrapper;
+                }
             }
         }
 

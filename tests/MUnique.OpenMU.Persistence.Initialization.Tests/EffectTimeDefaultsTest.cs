@@ -17,8 +17,8 @@ using MUnique.OpenMU.PlugIns;
 internal class EffectTimeDefaultsTest
 {
     /// <summary>
-    /// In the Season 6 data, the effects of consumed items send their time, the skill effects don't, as in the original game:
-    /// e.g. not Infinite Arrow or the defense reductions of Fire Slash and Beast Uppercut.
+    /// In the Season 6 data, the effects of consumed items and Infinite Arrow send their time, while other skill effects don't:
+    /// e.g. Greater Damage, Elf Soldier Buff, and the defense reductions of Fire Slash and Beast Uppercut.
     /// </summary>
     [Test]
     public async Task SeasonSixSendsTheTimeOfItemsAndSomeSkillsAsync()
@@ -29,7 +29,7 @@ internal class EffectTimeDefaultsTest
         {
             Assert.That(defaults, Contains.Key((short)MagicEffectNumber.GreaterDamage).WithValue(false));
             Assert.That(defaults, Contains.Key((short)MagicEffectNumber.ElfSoldierBuff).WithValue(false));
-            Assert.That(defaults, Contains.Key((short)MagicEffectNumber.InfiniteArrow).WithValue(false));
+            Assert.That(defaults, Contains.Key((short)MagicEffectNumber.InfiniteArrow).WithValue(true));
             Assert.That(defaults, Contains.Key((short)MagicEffectNumber.DefenseReduction).WithValue(false));
             Assert.That(defaults.Values, Has.Some.True);
         });
@@ -55,7 +55,7 @@ internal class EffectTimeDefaultsTest
         {
             Assert.That(key, Is.EqualTo(VersionSeasonSix.DataInitialization.Id));
             Assert.That(caption, Is.EqualTo("1.04d - Season 6 Episode 3"));
-            Assert.That(defaults, Contains.Key((short)MagicEffectNumber.InfiniteArrow).WithValue(false));
+            Assert.That(defaults, Contains.Key((short)MagicEffectNumber.InfiniteArrow).WithValue(true));
         });
     }
 

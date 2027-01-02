@@ -1041,4 +1041,22 @@
   <data name="MoveInitialItemsToConfigurationPlugIn_Description" xml:space="preserve">
     <value>此更新将新角色的初始物品（如剑士的小斧）移至初始物品插件配置中以便编辑。原先各自添加单个固定物品的插件将被移除；已停用插件的物品不会被添加。已配置的物品将予以保留。</value>
   </data>
+  <data name="EnableInfinityArrowSendDurationUpdatePlugIn_Name" xml:space="preserve">
+    <value>发送无影箭持续时间</value>
+  </data>
+  <data name="EnableInfinityArrowSendDurationUpdatePlugIn_Description" xml:space="preserve">
+    <value>开启弓箭手无影箭魔法效果的持续时间下发，使客户端可显示倒计时并允许挂机助手在到期前续杯。</value>
+  </data>
+  <data name="BuffGoldenFenrirUpdatePlugIn_Name" xml:space="preserve">
+    <value>强化黄金炎狼兽并启用背包激活</value>
+  </data>
+  <data name="BuffGoldenFenrirUpdatePlugIn_Description" xml:space="preserve">
+    <value>更新黄金炎狼兽属性（+15% 最终伤害、-15% 受击伤害、+5% 无视防御、+10 攻速/魔速、+总等级×1.5 生命/魔法、+总等级/5 物攻/魔攻/诅咒基础攻击），并将黄金炎狼兽加入自定义的背包激活配置。</value>
+  </data>
+  <data name="BuffSummonerBooksAttackSpeedUpdatePlugIn_Name" xml:space="preserve">
+    <value>提升召唤师副手法书攻速</value>
+  </data>
+  <data name="BuffSummonerBooksAttackSpeedUpdatePlugIn_Description" xml:space="preserve">
+    <value>将火龙兽之书（5:21）、幻影骑士之书（5:22）和暗影骑士之书（5:23）的基础武器攻速从 25 提升至 53（双持净增 +14 物理/魔法攻速）。</value>
+  </data>
 </root>
